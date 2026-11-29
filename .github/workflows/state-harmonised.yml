@@ -1,0 +1,52 @@
+name: Harmonised hourly-state comparison
+on:
+  pull_request:
+    paths:
+      - 'src/iatonoesis/state_harmonised*.py'
+      - 'tests/test_state_harmonised*.py'
+      - 'research/protocols/T15-harmonised-hourly-state-v0.1.0.md'
+      - '.github/workflows/state-harmonised.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  harmonised-state:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.15.2'
+      - name: Execute fixed-cutoff aggregate-only comparison
+        env:
+          PYTHONPATH: src
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e '.[test]'
+          mkdir -p artifacts/harmonised-state
+          python --version > artifacts/harmonised-state/environment.txt
+          git rev-parse HEAD >> artifacts/harmonised-state/environment.txt
+          python -m pytest -q tests/test_state_harmonised.py tests/test_state_harmonised_source.py tests/test_state_harmonised_execution.py --cov=iatonoesis.state_harmonised --cov=iatonoesis.state_harmonised_source --cov-report=
+          python -m coverage run --append --source=iatonoesis.state_harmonised,iatonoesis.state_harmonised_source -m iatonoesis.state_harmonised --revision "$(git rev-parse HEAD)" --output artifacts/harmonised-state/aggregate.json
+          python -m coverage xml -o artifacts/harmonised-state/coverage.xml
+          sha256sum artifacts/harmonised-state/aggregate.json > artifacts/harmonised-state/SHA256SUMS
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: harmonised-state-${{ github.sha }}
+          path: artifacts/harmonised-state/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f
+        with:
+          files: artifacts/harmonised-state/coverage.xml
+          disable_search: true
+          flags: harmonised_state
+          use_oidc: true
+          fail_ci_if_error: true
