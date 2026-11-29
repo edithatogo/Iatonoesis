@@ -1,6 +1,6 @@
 """Passive quarterly paired capacity prediction, no intervention inference."""
 import argparse,csv,hashlib,io,json,math,random,re
-from collections import defaultdict
+from collections import Counter,defaultdict
 from datetime import datetime
 from pathlib import Path
 from statistics import mean
@@ -23,27 +23,35 @@ def quarter(value):
     raise ValueError('unrecognized snapshot date')
 
 
-def parse(raw):
+def parse(raw,*,audit=None):
     reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
     if reader.fieldnames!=HEADER:raise ValueError('unexpected source header')
-    out={}
+    out={};counts=dict(source_rows=0,empty_rows=0,null_quantities=0)
     for row in reader:
+        counts['source_rows']+=1
         if None in row or any(v is None for v in row.values()):raise ValueError('malformed CSV row')
+        # A complete empty CSV record has no observation identity or date to reconstruct.
+        if all(not v.strip() for v in row.values()):
+            counts['empty_rows']+=1;continue
         code=row['Organisation_Code'].strip();sector=row['Sector'].strip();q,date=quarter(row['Effective_Snapshot_Date']);k=(code,sector,q)
         if not code or not sector:raise ValueError('missing organisation or sector')
         if k in out:raise ValueError('duplicate organisation-sector-quarter')
         value=row['Number_Of_Beds'].strip()
-        if value.casefold() in ('','*','-','..','n/a','na','[c]','[x]','[z]'):v=None
+        counts['null_quantities']+=int(value.casefold()=='null')
+        if value.casefold() in ('','*','-','..','n/a','na','null','[c]','[x]','[z]'):v=None
         else:
             v=float(value.replace(',',''))
             if not math.isfinite(v) or v<0:raise ValueError('invalid bed quantity')
         out[k]=(date,v)
+    if audit is not None:audit.update(counts)
     return out
 
 
 def join(a,o):
-    a,o=parse(a),parse(o);shared=a.keys()&o.keys();series=defaultdict(dict)
+    available_audit,occupied_audit={},{}
+    a,o=parse(a,audit=available_audit),parse(o,audit=occupied_audit);shared=a.keys()&o.keys();series=defaultdict(dict)
     audit=dict(available_rows=len(a),occupied_rows=len(o),matched_keys=len(shared),available_only=len(a.keys()-o.keys()),occupied_only=len(o.keys()-a.keys()),missing_pairs=0,zero_capacity=0,occupied_exceeds_available=0,snapshot_date_mismatch=0)
+    audit.update({name+'_'+key:value for name,counts in (('available',available_audit),('occupied',occupied_audit)) for key,value in counts.items()})
     for code,sector,q in sorted(shared):
         date,x=a[code,sector,q];other,y=o[code,sector,q]
         if date!=other:audit['snapshot_date_mismatch']+=1;continue
@@ -73,6 +81,15 @@ def examples(series):
             f=[1.,*[x/scale for pair in past for x in pair],math.sin((q%4)*math.pi/2),math.cos((q%4)*math.pi/2)]
             rows.append(dict(features=f,target=[a/scale,o/scale],scale=scale,split=split,group=digest(code),quarter=q))
     return rows
+
+
+def preflight(series,rows):
+    counts=Counter(r['split'] for r in rows)
+    latest=max((q for values in series.values() for q in values),default=None)
+    return dict(latest_usable_source_quarter=f'{latest//4}-Q{latest%4+1}' if latest is not None else None,
+                prespecified_test_start='2025-Q1',
+                example_counts={s:counts[s] for s in ('development','calibration','later_time','heldout_org')},
+                held_out_periods_available=bool(counts['later_time'] and counts['heldout_org']))
 
 
 def forward(model,x):
@@ -118,17 +135,23 @@ def acquire(name):
 
 
 def reason(e):
-    allowed={'unrecognized snapshot date','unexpected source header','malformed CSV row','missing organisation or sector','duplicate organisation-sector-quarter','invalid bed quantity','source snapshot changed','invalid revision','development and valid width required'}
+    allowed={'unrecognized snapshot date','unexpected source header','malformed CSV row','missing organisation or sector','duplicate organisation-sector-quarter','invalid bed quantity','source snapshot changed','invalid revision','development and valid width required','prespecified held-out periods unavailable'}
     return str(e) if isinstance(e,ValueError) and str(e) in allowed else 'unclassified'
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--revision',required=True);args=p.parse_args();stage='acquisition'
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--revision',required=True);args=p.parse_args();stage='acquisition';audit=None;qualification=None
     try:
         if not re.fullmatch(r'[0-9a-f]{40}',args.revision):raise ValueError('invalid revision')
-        a,o=acquire('Available'),acquire('Occupied');stage='join';series,audit=join(a,o);stage='benchmark';rows=examples(series);result=dict(scope='passive_source_trajectory_forecast_only',source_commit=args.revision,pins=PINS,audit=audit,partition_sha256=digest(rows),results=evaluate(rows),limitations=['reported quarterly quantities not causal effect or real-time data','administrative organisation codes, not verified stable sites','revised retrospective source, no vintage validation','scale normalized by preceding four quarters only','missing/anomalous pairs excluded with counts','no clinical or institutional acceptance'])
+        a,o=acquire('Available'),acquire('Occupied');stage='join';series,audit=join(a,o)
+        stage='preflight';rows=examples(series);qualification=preflight(series,rows)
+        if not qualification['held_out_periods_available']:raise ValueError('prespecified held-out periods unavailable')
+        stage='benchmark';result=dict(scope='passive_source_trajectory_forecast_only',source_commit=args.revision,pins=PINS,audit=audit,preflight=qualification,partition_sha256=digest(rows),results=evaluate(rows),limitations=['reported quarterly quantities not causal effect or real-time data','administrative organisation codes, not verified stable sites','revised retrospective source, no vintage validation','scale normalized by preceding four quarters only','missing/anomalous pairs excluded with counts','no clinical or institutional acceptance'])
     except Exception as e:
-        args.output.write_text(json.dumps(dict(status='failed',stage=stage,error_type=type(e).__name__,reason=reason(e)))+'\n');raise SystemExit(1) from None
+        failure=dict(status='failed',stage=stage,error_type=type(e).__name__,reason=reason(e))
+        if audit is not None:failure.update(source_audit=audit,source_commit=args.revision,pins=PINS)
+        if qualification is not None:failure['preflight']=qualification
+        args.output.write_text(json.dumps(failure)+'\n');raise SystemExit(1) from None
     args.output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+'\n')
 
 
