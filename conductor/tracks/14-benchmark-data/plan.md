@@ -97,3 +97,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 #### RD02 receiving evidence and opt-in acquisition
 
 [Source qualification receipt](../../../datasets/qualification/b07-rd02.v0.1.0.json): exact original files matched publisher MD5, independently retained SHA-256 and aggregate workbook dimensions. [Hugging Face catalogue receipt](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/161976a19029fd62f5ab93092d9bdcf51c6b72c3/qualification/rd02-source-audit-v0.1.0.json). The initial PR run is preserved; future RD02 and Liquid source downloads require explicit workflow dispatch. No raw records retained, no implied cohort count from sheet rows, clinical admission or canonical acceptance.
+
+### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
+
+[Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T14.001–.004: source matrix covers 27 catalogue records; qualify individual source/rights, native OMOP 5.5 or common 5.4-compatible projection, mapping/vocabulary and time precision, task-specific denominator and outcome sufficiency, split/provenance. First reuse MIMIC OMOP demo; SPARCS and MEPS projections; no invented identities/dates or forced pool. Optional unavailable endpoints do not block original B07. Canonical task states unchanged.

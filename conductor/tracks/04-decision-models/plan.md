@@ -134,3 +134,7 @@ No completion state or acceptance claim changed.
 ### B07-J native request/replay and source preflight (not accepted)
 
 [Contract v0.2.0](../../../contracts/b07-decision.v0.2.0.json), [local receipt](../../../results/benchmarks/b07-j-transport-preflight-v0.1.0.json). One offline path for Liquid d1.3-ultra and Bison 1, exact fixture/ordered request hashes, unverified saved response replay, no live HTTP. Pinned Liquid d1-2B metadata manifest and bounded raw-pointer workflow; execution blocked pending complete rights/custom-code/dependency/weight/resource qualification. Five isolated local tests passed. No inference, patient records, canonical task acceptance or new core dependency.
+
+### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
+
+[Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T04.001–.005 methodological extension: keep original B07 readmission and B07-J; optional admission-time stay/disposition targets and supported other cohorts; compare task-appropriate models on matched cases and resources. No new requirement for a non-diabetes cohort in a diabetes-only source. Canonical task states unchanged.

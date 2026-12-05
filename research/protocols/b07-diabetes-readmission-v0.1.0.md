@@ -106,3 +106,7 @@ TabPFN 3.5 Fast and v2 metadata registered separately. 3.5 licence restricts mod
 ### RD02 receiving audit
 
 Both exact public source files matched publisher MD5 and have independent SHA-256 receipts. The workbook has three worksheet parts, one with 547 populated XML rows and up to 72 populated cells per row; no formula cells or external-link parts. This is structural evidence only, not a verified participant denominator or diabetes subgroup. See [source qualification](../../datasets/qualification/b07-rd02.v0.1.0.json) and [catalogue receipt](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/161976a19029fd62f5ab93092d9bdcf51c6b72c3/qualification/rd02-source-audit-v0.1.0.json). Both new acquisition workflows are manual-only to enforce opt-in; prior verified run retained rather than re-download for trigger-only edits. No raw-data mirror or scientific admission.
+
+## Optional wider hospital outcomes and OMOP harmonisation
+
+See [extension protocol](b07-hospital-outcomes-omop-v0.1.0.md) and [source/task contract](../../contracts/b07-hospital-outcomes.v0.1.0.json). Original frozen B07-P/B07-J unchanged; non-diabetes cohorts and alternative endpoints are optional when supported. Cross-cohort evaluation and task-specific pooling placed under T18.004. No actual data transformation or model fit.

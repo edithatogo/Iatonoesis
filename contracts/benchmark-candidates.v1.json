@@ -114,7 +114,7 @@
       ],
       "relationship": "methodological comparator or candidate extension; not equivalent clinical task",
       "metric": "readmission calibration; decision-curve net benefit",
-      "qualification": "Pinned external mirror https://huggingface.co/datasets/edithatogo/uci-diabetes-130-us-hospitals/tree/3fb7f71669f644b0e6bbd2a8069517e0c373c4bf; verify raw ZIP bytes independently; group patient IDs; freeze discharge-time inputs and split before test; historical encounter labels; no treatment-effect or preventability inference; see research/protocols/b07-diabetes-readmission-v0.1.0.md Mirror repository revision is pinned in the locator only; revision remains null pending independent source qualification.",
+      "qualification": "Pinned external mirror https://huggingface.co/datasets/edithatogo/uci-diabetes-130-us-hospitals/tree/3fb7f71669f644b0e6bbd2a8069517e0c373c4bf; verify raw ZIP bytes independently; group patient IDs; freeze discharge-time inputs and split before test; historical encounter labels; no treatment-effect or preventability inference; see research/protocols/b07-diabetes-readmission-v0.1.0.md Mirror repository revision is pinned in the locator only; revision remains null pending independent source qualification. Optional multi-cohort/multi-outcome and OMOP harmonisation extension: contracts/b07-hospital-outcomes.v0.1.0.json; original readmission task remains primary; no mandatory new cohort/outcome and no clinical or pooling admission.",
       "status": "candidate_unqualified",
       "rights": "CC BY 4.0 reported by UCI and mirror; component rights, institutional determination and acquisition gate remain open",
       "revision": null

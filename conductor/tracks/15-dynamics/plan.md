@@ -38,3 +38,7 @@ Issue [#16](https://github.com/edithatogo/Iatonoesis/issues/16). Stable task IDs
 ## Observation and simulation evidence (not accepted)
 
 [Evidence addendum](../../research-evidence-20261126-observation-simulation.md). T15.002/.004: real 2012 marked-history hazard comparison; NHS passive #69 join held; #71 separately specified action simulator executed and merged. Canonical task states unchanged.
+
+### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
+
+[Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T15.004: preserve source observation period, coverage, time precision, shifts, selection and information-availability semantics. Use genuine longitudinal data only for temporal tasks; survey/coarse dates and UCI summary fields do not establish precise sequences. Canonical task states unchanged.
