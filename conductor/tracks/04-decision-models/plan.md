@@ -98,3 +98,7 @@ Reuse cross-repository qualification and compare implementation fit with
 and [repository-standards #297](https://github.com/edithatogo/repository-standards/pull/297).
 Do not import engineering benchmark outcomes as clinical evidence.
 No completion state or acceptance claim changed.
+
+### B07-P conventional comparator engineering (not accepted)
+
+[Prediction contract](../../../contracts/b07-prediction.v0.1.0.json); [synthetic smoke receipt](../../../results/benchmarks/b07-synthetic-baseline-v0.1.0.json). Three matched generated-fixture arms; no actual UCI outcome evaluation or provider activation. T04.001–.005 unchanged. Next qualify calibration/uncertainty and CatBoost/TabICL/TabPFN runtimes; admission and hosted decision gates remain separate.
