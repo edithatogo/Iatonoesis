@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_engineering_only",
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "status": "native_local_synthetic_runtime_executed",
+  "execution": {
+    "base_commit": "998c498e40c9f4222c9a153e2ffde62caa030d8d",
+    "python": "3.13.5",
+    "catboost": "1.2.8",
+    "license_metadata": "Apache License, Version 2.0",
+    "environment": "Local isolated source copy; baseline Git blob matched main. Used exact helper definitions copied from inspected source, not full checkout. Installed native CPU CatBoost, no network or new dependency installation. Exact version pins listed separately, wheel hashes not verified.",
+    "red": "ImportError before implementation; paired bootstrap test failed before addition",
+    "green": "11 tests passed in 2.05s across subgroup/CatBoost; CatBoost 55/59 statements (93% rounded); subgroup 39/40 (98% rounded). Unit backend double; separate actual native executions below.",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_catboost --cov=iatonoesis.readmission_subgroups --cov-report=term-missing tests",
+    "result_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m iatonoesis.readmission_catboost",
+    "repeat_stdout_sha256": [
+      "ad23c43702f038e6726fc9fa5db29121df7dacffd43b7a0190bcf9d7fbca971a",
+      "ad23c43702f038e6726fc9fa5db29121df7dacffd43b7a0190bcf9d7fbca971a"
+    ],
+    "file_sha256": {
+      "module": "5b33a69f2a741cb3c52f20068adc36897c8c3c92d06fa13faa8b056e4d5e9db0",
+      "tests": "a5945b4ceb2fe81ee62736ab15686cb290d973096ab54f6e27e895a098d57396"
+    },
+    "hosted_native_qualification": "pending"
+  },
+  "partitions": {
+    "development": {
+      "groups": 127,
+      "rows": 155
+    },
+    "calibration": {
+      "groups": 58,
+      "rows": 76
+    },
+    "test": {
+      "groups": 55,
+      "rows": 69
+    }
+  },
+  "patient_group_overlap": 0,
+  "selected_metrics": {
+    "prevalence": {
+      "auroc": 0.5,
+      "average_precision": 0.2898550724637681,
+      "brier": 0.21279524649745887,
+      "ece": 0.08340345956054232
+    },
+    "admission_logistic": {
+      "auroc": 0.4969387755102041,
+      "average_precision": 0.2983660798566897,
+      "brier": 0.21569073348311543,
+      "ece": 0.08184784357081201
+    },
+    "discharge_logistic": {
+      "auroc": 0.5918367346938775,
+      "average_precision": 0.37009902377691095,
+      "brier": 0.20984257870982112,
+      "ece": 0.12550032924776874
+    },
+    "admission_catboost": {
+      "auroc": 0.6698979591836735,
+      "average_precision": 0.4340558094539991,
+      "brier": 0.200026280249888,
+      "ece": 0.09753632833926397
+    },
+    "discharge_catboost": {
+      "auroc": 0.6020408163265306,
+      "average_precision": 0.4494621941368348,
+      "brier": 0.20374569398392312,
+      "ece": 0.10319258621489635
+    }
+  },
+  "selected_paired_conditional_intervals": {
+    "admission_catboost_minus_admission_logistic": {
+      "auroc": {
+        "difference": 0.17295918367346935,
+        "lower": -0.018237082066869248,
+        "upper": 0.3725296442687747,
+        "valid_draws": 500
+      },
+      "brier": {
+        "difference": -0.015664453233227432,
+        "lower": -0.03446915255623226,
+        "upper": 0.001895495662091573,
+        "valid_draws": 500
+      }
+    },
+    "discharge_catboost_minus_admission_catboost": {
+      "auroc": {
+        "difference": -0.06785714285714284,
+        "lower": -0.2416666666666667,
+        "upper": 0.1185617103984451,
+        "valid_draws": 500
+      },
+      "brier": {
+        "difference": 0.003719413734035115,
+        "lower": -0.016211189211378915,
+        "upper": 0.02838424643684284,
+        "valid_draws": 500
+      }
+    },
+    "discharge_catboost_minus_discharge_logistic": {
+      "auroc": {
+        "difference": 0.010204081632653073,
+        "lower": -0.16299999999999998,
+        "upper": 0.19825708061002173,
+        "valid_draws": 500
+      },
+      "brier": {
+        "difference": -0.006096884725898005,
+        "lower": -0.024833091894737813,
+        "upper": 0.011250308145848514,
+        "valid_draws": 500
+      }
+    }
+  },
+  "limitations": [
+    "Selected aggregate transcript of native local output; full deterministic output regenerable; all selected intervals include zero.",
+    "Synthetic-only candidate, no model tuning, clinical fit, recalibration or training uncertainty. Native runtime package hashes, institutional rights and full-size performance not qualified.",
+    "No real patient data, hosted model inference or paid compute."
+  ]
+}
