@@ -1,0 +1,224 @@
+{
+  "schema_version": "0.1.0",
+  "repo": "LiquidAI/d1-2B",
+  "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+  "scope": "Root runtime/config/license metadata only. Verify Git blobs and raw LFS pointers; no weights or tokenizer binary acquired. Not security approval.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 1570,
+      "oid": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "lfs": false
+    },
+    {
+      "path": "api.py",
+      "size": 11734,
+      "oid": "265c7ccddf1afbf029853b7bc71b9ece1f474271",
+      "lfs": false
+    },
+    {
+      "path": "attention.py",
+      "size": 19450,
+      "oid": "e32bcb395c0f78d5504edc9965fbedbea4dc74de",
+      "lfs": false
+    },
+    {
+      "path": "box.py",
+      "size": 7747,
+      "oid": "557c2383a9f5283fa1f6af0b28ea3fadf1a3576a",
+      "lfs": false
+    },
+    {
+      "path": "calibration.json",
+      "size": 4924,
+      "oid": "2f8209e2d018aa686b3b421db0e8e3ca2c68335e",
+      "lfs": false
+    },
+    {
+      "path": "calibration.py",
+      "size": 2867,
+      "oid": "d073c97bb22912def140abc6992b6d72bec80768",
+      "lfs": false
+    },
+    {
+      "path": "chat_template.jinja",
+      "size": 12748,
+      "oid": "621a9586b77a73ae2fbb0dec1f528263c14f8901",
+      "lfs": false
+    },
+    {
+      "path": "config.json",
+      "size": 2903,
+      "oid": "b931aa74238ea7f53329de2852031348073b87c8",
+      "lfs": false
+    },
+    {
+      "path": "configuration_lfm3_vl.py",
+      "size": 9892,
+      "oid": "94d3b91a89c7f6f3cb7e56b9a02e7e547bea11b5",
+      "lfs": false
+    },
+    {
+      "path": "configuration_lfm3.py",
+      "size": 7136,
+      "oid": "b819fbc141cfc5fce395796ed11909566ae8dc06",
+      "lfs": false
+    },
+    {
+      "path": "depthwise.py",
+      "size": 3119,
+      "oid": "e4e71ba9c7f1e8e5c33a67fc3b41bbc0477b6dc5",
+      "lfs": false
+    },
+    {
+      "path": "grid.py",
+      "size": 1714,
+      "oid": "6c0dffb4312df2ac08367fb22f89cf04454ae6e6",
+      "lfs": false
+    },
+    {
+      "path": "image_processing_lfm3_vl.py",
+      "size": 13085,
+      "oid": "c7d532fe5e6270c4f21f1dc8e60192750ff40860",
+      "lfs": false
+    },
+    {
+      "path": "integrations_lfm3.py",
+      "size": 8739,
+      "oid": "d94304387f0293940fc43301453d5150450b21d2",
+      "lfs": false
+    },
+    {
+      "path": "json_spans.py",
+      "size": 2060,
+      "oid": "6c1beb857264514e4254084892c8a071c8136b37",
+      "lfs": false
+    },
+    {
+      "path": "lfm3.py",
+      "size": 11046,
+      "oid": "12d62822cf168d3d2253ef6dc3638ba8e2622818",
+      "lfs": false
+    },
+    {
+      "path": "LICENSE",
+      "size": 10574,
+      "oid": "25e731c697c4fe4c52ee654cedf7106a827748d2",
+      "lfs": false
+    },
+    {
+      "path": "media.py",
+      "size": 13064,
+      "oid": "b04bda21bb89e56289570a3f87f15f9283ae1d15",
+      "lfs": false
+    },
+    {
+      "path": "model.safetensors",
+      "size": 3836417920,
+      "oid": "6bdba6ff34ca3bb7fe7b8518b2ce252c4e585f59",
+      "lfs": true
+    },
+    {
+      "path": "modeling_d1_lfm3_vl.py",
+      "size": 369,
+      "oid": "9b04189d6998523dd31b5a300dd9ae6fef656e5f",
+      "lfs": false
+    },
+    {
+      "path": "modeling_d1.py",
+      "size": 3914,
+      "oid": "ac833b12e5dcccfd88b0c972a3a0c2fe8aea7cbf",
+      "lfs": false
+    },
+    {
+      "path": "modeling_lfm3_vl.py",
+      "size": 46052,
+      "oid": "645e76a12f9a68aa339d050ac20d925f70ef9137",
+      "lfs": false
+    },
+    {
+      "path": "modeling_lfm3.py",
+      "size": 43385,
+      "oid": "39c7bd1df17762c4d4dde4e099bf8b18725f41f9",
+      "lfs": false
+    },
+    {
+      "path": "native_lfm3_vl.py",
+      "size": 1383,
+      "oid": "d8e16a161eab6d0b7f6bfb85e6f958436cb3a6e0",
+      "lfs": false
+    },
+    {
+      "path": "native_lfm3.py",
+      "size": 1573,
+      "oid": "3e843ca86c41e4722175c2685f9df0b8b8fdc5e0",
+      "lfs": false
+    },
+    {
+      "path": "parsing.py",
+      "size": 16157,
+      "oid": "374585e9c1e04682e2c54b025913812c70da6e55",
+      "lfs": false
+    },
+    {
+      "path": "pointer.py",
+      "size": 7700,
+      "oid": "32050b50c1dbf0b4174f2421bbe39ed088d9acfd",
+      "lfs": false
+    },
+    {
+      "path": "processing_lfm3_vl.py",
+      "size": 13012,
+      "oid": "4ada79babf0080d4e16fae915253058cadf0a3cd",
+      "lfs": false
+    },
+    {
+      "path": "processor_config.json",
+      "size": 1254,
+      "oid": "95b03f77cb9ad9011e33cb17bed765cb393d219c",
+      "lfs": false
+    },
+    {
+      "path": "prompt.py",
+      "size": 34780,
+      "oid": "2aee9fac7bf269fac5968f321c461143aaff622a",
+      "lfs": false
+    },
+    {
+      "path": "README.md",
+      "size": 43633,
+      "oid": "e4eaad853f9d22f173f2d84e5062cd894f73556f",
+      "lfs": false
+    },
+    {
+      "path": "runner.py",
+      "size": 22950,
+      "oid": "681ed9b38f15dc19143c27496d454804b0f46bb2",
+      "lfs": false
+    },
+    {
+      "path": "slots.py",
+      "size": 2463,
+      "oid": "1e679ec6811531261bcb2bccfd296840f878c9e9",
+      "lfs": false
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size": 623,
+      "oid": "42a71ec485fb54bdaa97a7088ed4c548029fbd5a",
+      "lfs": false
+    },
+    {
+      "path": "tokenizer.json",
+      "size": 17908258,
+      "oid": "2ad6ecfda312be128ac878a61f3ee84dfe1134f8",
+      "lfs": true
+    },
+    {
+      "path": "video_processing_lfm3_vl.py",
+      "size": 18210,
+      "oid": "ad34d7061b7c0ee31574fd06ab307781ba5a81ea",
+      "lfs": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-J",
+  "scope": "offline_request_replay_and_metadata_preflight_engineering",
+  "native_execution": false,
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "base_commit": "a2955e65e76cef0699c4aa6503f59b987e4d789e",
+  "tests": {
+    "red": "ModuleNotFoundError before module created",
+    "green": "5 passed in 0.15s; 78/79 statements (99% rounded)",
+    "python": "3.13.5",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_decision_transport --cov-report=term-missing tests/test_readmission_decision_transport.py",
+    "environment": "Isolated local copy of receiving-main readmission_decisions.py (Git blob b38509e8ad200cfcf5bd5a973200cb0f1e4c2bb5) and new source/tests; local DNS for GitHub/HF unavailable, not a full checkout.",
+    "sha256": {
+      "source": "e7ba0f3e8fc26f5cf8b3a0566b509af54b55e138282915dd72a1ecb40d7349e9",
+      "tests": "f19b56ff03ff316693aafb5296a330c7c712f8c9bd558bf85be43739e6ca9fb1"
+    }
+  },
+  "plans": [
+    {
+      "model": "liquid/d1.3-ultra",
+      "requests": 54,
+      "questions": 216,
+      "total_compact_body_bytes": 84546,
+      "plan_sha256": "0fd9f880ee24642b54ae06a424ff300df5a2ff8245134600c53d8423b4b5ecbc"
+    },
+    {
+      "model": "baseten/bison-1",
+      "requests": 54,
+      "questions": 216,
+      "total_compact_body_bytes": 84438,
+      "plan_sha256": "9287f040462ed86baed14700a0e81c9a415eb987f3aa0edf2a54e45227e950ae"
+    }
+  ],
+  "source_manifest_members": 36,
+  "source_manifest_lfs_pointers": 2,
+  "actual_provider_calls": 0,
+  "metadata_workflow": "pending",
+  "limitations": [
+    "Request replay tests use deterministic template responses; no authentic provider predictions or cost receipts.",
+    "Pinned Git IDs are publisher metadata, not a completed byte audit or security review. Raw pointer preflight does not qualify weight bytes or execution. No native loader invoked.",
+    "No patient data, paid compute, hosted calls or scientific acceptance."
+  ]
+}
