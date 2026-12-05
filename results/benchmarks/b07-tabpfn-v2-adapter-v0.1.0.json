@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_adapter_engineering_only",
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "native_execution": "pending",
+  "attribution": "Built with PriorLabs-TabPFN",
+  "execution": {
+    "base_commit": "56978669fb0c45ae31e1997f5db428431df13e7a",
+    "python": "3.13.5",
+    "environment": "Isolated copy of prior tested TabICL module and used helper definitions; fixture, backend and metric routing test doubles; GitHub local DNS unavailable. Not full checkout or native inference.",
+    "red": "ImportError during collection before module implementation",
+    "green": "7 passed in 0.19s; 69/70 statements (99% rounded)",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_tabpfn --cov-report=term-missing tests/test_readmission_tabpfn.py",
+    "file_sha256": {
+      "module": "b8333f9e7e1aedc252cfc828e503fc3531eee18e1675660fb97c7b10e3993bdc",
+      "tests": "fbe8ca73242dc68bc368c12cc12108f77999bdda3dbbcc63183a918ac48d6bc9"
+    }
+  },
+  "candidate": {
+    "id": "tabpfn_v2",
+    "repo": "Prior-Labs/TabPFN-v2-clf",
+    "revision": "275f19d2add9c2c0de38f9ebaded3856599fa2e7",
+    "filename": "tabpfn-v2-classifier-v2_default.ckpt",
+    "bytes": 29009539,
+    "license": "Prior Labs License 1.1 (May 2025), derivative of Apache-2.0 with additional attribution provision",
+    "license_url": "https://huggingface.co/Prior-Labs/TabPFN-v2-clf/blob/275f19d2add9c2c0de38f9ebaded3856599fa2e7/LICENSE.txt",
+    "restriction": "Comply with section 10 attribution when applicable. Confirm checkpoint/model implementation version, bytes/digest and runtime safety before download/execute; not interchangeable with v3.5.",
+    "sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+    "digest_source": "https://huggingface.co/Prior-Labs/TabPFN-v2-clf/blob/main/tabpfn-v2-classifier-v2_default.ckpt; actual pinned revision bytes not verified",
+    "runtime": {
+      "library": "tabpfn==10.3.0",
+      "code_commit": "9ecf22a1cb397cec94a8c58c69b6412ae5779642",
+      "code_license": "Apache-2.0",
+      "weight_license": "Prior Labs License v1.1; enhanced attribution",
+      "attribution": "Built with PriorLabs-TabPFN",
+      "checkpoint_mode": "Legacy PyTorch checkpoint; exact filename, size and SHA-256; no unsafe globals or weights-only override",
+      "torch": "2.10.0+cpu",
+      "python": "3.13.5",
+      "params": {
+        "n_estimators": 4,
+        "device": "cpu",
+        "n_preprocessing_jobs": 1,
+        "random_state": 20261205,
+        "fit_mode": "fit_preprocessors",
+        "ignore_pretraining_limits": false,
+        "enable_torch_compile": false,
+        "show_progress_bar": false
+      },
+      "workflow": ".github/workflows/readmission-tabpfn.yml",
+      "receipt": "results/benchmarks/b07-tabpfn-v2-adapter-v0.1.0.json",
+      "scope": "Same generated cases and dense encoder as TabICLv2; reuse matched metrics, paired whole-group bootstrap and aggregate repeatability tolerance 2^-20. No real records or weight redistribution. Record resolved dependency versions and artifact hashes; not complete prehashed lock."
+    }
+  },
+  "limitations": [
+    "No native scores until workflow completes safely. Do not relax serialization protections or substitute newer models.",
+    "TabPFN 3.5/3.5 Fast noncommercial terms not accepted; no weights downloaded for those versions.",
+    "No real patient data, hosted model calls, licence attestation on behalf of an institution or canonical acceptance."
+  ]
+}

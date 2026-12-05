@@ -77,3 +77,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 ### B07-P TabICLv2 CPU and TabPFN candidate rights (not accepted)
 
 [Versioned candidate contract v0.6.0](../../../contracts/b07-prediction.v0.6.0.json); [adapter receipt](../../../results/benchmarks/b07-tabicl-adapter-v0.1.0.json). T04/T10/T14: CatBoost hosted CPU receipt reconciled, TabICLv2 author checkpoint/version/hash and weights-only source pinned, eight isolated adapter tests passed; native workflow pending. TabPFN v3.5 Fast explicitly rights-gated; v2 separate attribution-licensed candidate. No clinical fit, checkpoint redistribution, hosted AI calls, canonical task acceptance or scientific superiority. Preserve unavailable arms and qualify actual runtime before comparison.
+
+### B07-P TabPFN v2 CPU comparator (candidate, not accepted)
+
+[Contract v0.7.0](../../../contracts/b07-prediction.v0.7.0.json); [adapter receipt](../../../results/benchmarks/b07-tabpfn-v2-adapter-v0.1.0.json). T04/T10/T14: reconcile TabICLv2 native repeatability, pin distinct v2 model and code/weight licence, reuse dense development-only encoding, metrics and repeatability; weights-only loading and reject unsafe globals. Seven isolated adapter tests passed, native workflow pending. Preserve failures without unsafe fallback. No v3.5 licence acceptance/download, model redistribution, clinical fit or canonical acceptance.
