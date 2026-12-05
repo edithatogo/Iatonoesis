@@ -47,3 +47,15 @@ def test_synthetic_receipt_is_paired_and_reproducible():
     assert r['arms']['prevalence']['n'] == r['partitions']['test']['rows']
     assert r['arms']['prevalence']['auroc'] == .5
     assert 'predictions' not in r and 'patient_ids' not in r
+
+
+def test_synthetic_empty_partition_rejected(monkeypatch):
+    from iatonoesis import readmission_baseline
+    monkeypatch.setattr(readmission_baseline, 'group_partition', lambda _: 'test')
+    with pytest.raises(ValueError, match='empty synthetic partition'):
+        run_synthetic()
+
+
+def test_average_precision_reversed_and_mixed_ties():
+    assert metrics([1, 0], [.1, .9])['average_precision'] == .5
+    assert metrics([1, 0, 1], [.9, .9, .1])['average_precision'] == pytest.approx((.5 + 2/3)/2)

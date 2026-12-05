@@ -8,11 +8,12 @@
     "environment": "isolated local copy of exact used helper definitions from inspected main; not full checkout",
     "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_baseline --cov-report=term-missing tests/test_readmission_baseline.py",
     "red": "collection failed: new module absent",
-    "green": "4 passed; 124 statements, 6 missed (95% rounded)",
-    "module_sha256": "d297264718677249a4898de5e9bbf219aeca7fb416c96ebf7063646a9f5844b6",
-    "test_sha256": "a3bb716c1b5b754367c4399280c12ef715770446e569264b6bec80c0ebd12d1f",
+    "green": "6 passed; 128 statements, 7 missed (95% rounded)",
+    "module_sha256": "c6f69c107bc09b98649c0d8c8457b5188099bb0dd67a8204f18591bb5a6dd089",
+    "test_sha256": "f8e4c265d3907935979a3e8e16d7fd1f9062759ac040126f9a13accc6e327da1",
     "result_command": "PYTHONPATH=src python -m iatonoesis.readmission_baseline",
-    "stdout_sha256": "925a5faa0ad2052d9234de03326f553b17a7878370419748d55e9c34a7155524"
+    "stdout_sha256": "925a5faa0ad2052d9234de03326f553b17a7878370419748d55e9c34a7155524",
+    "review_red": "empty synthetic partition regression failed before guard; ZeroDivisionError"
   },
   "partitions": {
     "development": {

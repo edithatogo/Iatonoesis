@@ -88,7 +88,7 @@ def fit_logistic(rows, labels):
     step = 1 / (.25 * (1 + sum(sum(v*v for v in r.values()) for r in rows) / n) + L2)
     for _ in range(ITERATIONS):
         gradient = {k: L2*w[k] for k in keys}
-        gradient['__bias__'] = 0.
+        gradient['__bias__'] = 0.  # Intercept is intentionally unpenalised.
         for row, y in zip(rows, labels, strict=True):
             error = (probability(w, row) - y) / n
             gradient['__bias__'] += error
@@ -109,8 +109,9 @@ def metrics(labels, probabilities):
         area += q * (tp + p / 2)
         tp += p
         fp += q
+        # Non-interpolated average precision: recall increment times precision at the block end.
         ap += p * tp / (tp + fp)
-    out.update(positives=positives, prevalence=positives/n,
+    out.update(n=n, positives=positives, prevalence=positives/n,
                auroc=area/(positives*(n-positives)) if 0 < positives < n else None,
                average_precision=ap/positives if positives else None,
                decision_curve=[])
@@ -144,6 +145,10 @@ def run_synthetic():
             parts[group_partition(patient)].append((patient, raw, y))
     groups = {p: {g for g, _, _ in rows} for p, rows in parts.items()}
     overlap = sum(len(groups[a] & groups[b]) for a, b in (('development', 'calibration'), ('development', 'test'), ('calibration', 'test')))
+    if not all(parts.values()):
+        raise ValueError('empty synthetic partition')
+    if overlap:
+        raise ValueError('synthetic patient groups overlap')
     development, test = parts['development'], parts['test']
     labels = [y for _, _, y in development]
     test_labels = [y for _, _, y in test]
