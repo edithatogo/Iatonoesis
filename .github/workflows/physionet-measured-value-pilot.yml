@@ -37,7 +37,7 @@ jobs:
           git rev-parse HEAD >> artifacts/measured/environment.txt
           python -m iatonoesis.measured_pilot --revision "$(git rev-parse HEAD)" --output artifacts/measured/aggregate.json
           sha256sum artifacts/measured/aggregate.json > artifacts/measured/SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: physionet-measured-aggregate-${{ github.sha }}

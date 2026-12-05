@@ -106,7 +106,7 @@ jobs:
           python -m coverage run --append --source=iatonoesis.cql_extended -m iatonoesis.cql_extended freeze upstream-cql/test/spec-tests/xml artifacts/extended
           python -m coverage run --append --source=iatonoesis.cql_extended -m iatonoesis.cql_extended frame artifacts/extended/freeze.json artifacts/extended/framing.json
           python -m coverage xml -o artifacts/extended/coverage.xml
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: extended-${{ matrix.mode }}-${{ github.sha }}

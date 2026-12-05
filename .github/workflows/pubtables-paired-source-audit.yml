@@ -43,7 +43,7 @@ jobs:
           python -m coverage run --append --source=iatonoesis.pubtables_pairs -m iatonoesis.pubtables_pairs --output artifacts/pubtables/aggregate.json
           python -m coverage xml -o artifacts/pubtables/coverage.xml
           sha256sum artifacts/pubtables/aggregate.json > artifacts/pubtables/SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: pubtables-pair-audit-${{ github.sha }}
