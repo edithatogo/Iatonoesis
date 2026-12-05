@@ -42,3 +42,7 @@ Issue [#11](https://github.com/edithatogo/Iatonoesis/issues/11). Stable task IDs
 ## Observation and simulation evidence (not accepted)
 
 [Evidence addendum](../../research-evidence-20261126-observation-simulation.md). T10: six framing results preserved, independently admitted biomedical cross still held; source qualification #66 and concurrent ontology #67. Canonical task states unchanged.
+
+### B07-P CatBoost CPU challenger (synthetic; not accepted)
+
+[Candidate contract v0.5.0](../../../contracts/b07-prediction.v0.5.0.json), [native local receipt](../../../results/benchmarks/b07-synthetic-catboost-v0.1.0.json). T04/T10/T14: actual pinned local CatBoost native synthetic run, matched field views, fixed parameters, paired grouped comparisons and repeated output identity. Optional isolated free-runner qualification pending; no core dependency change, clinical fit, scientific superiority, rights admission or canonical task acceptance. Next TabICL/TabPFN and dedicated local model qualification; keep actual source gate blocked.

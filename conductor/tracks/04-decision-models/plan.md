@@ -114,3 +114,7 @@ No completion state or acceptance claim changed.
 ### B07-P subgroup assurance (synthetic; not accepted)
 
 [Candidate contract v0.4.0](../../../contracts/b07-prediction.v0.4.0.json), [subgroup receipt](../../../results/benchmarks/b07-synthetic-subgroups-v0.1.0.json). T11.002/.004, T04 and T14: fixed panels; distinct patient/class support, all-or-nothing withholding, descriptive calibration and paired clustered uncertainty. Both original generated-fixture panels withheld; positive/negative controls pass. No actual subgroup release, clinical fit, disclosure guarantee or canonical acceptance. Independent real-data subgroup/precision/governance gates unchanged.
+
+### B07-P CatBoost CPU challenger (synthetic; not accepted)
+
+[Candidate contract v0.5.0](../../../contracts/b07-prediction.v0.5.0.json), [native local receipt](../../../results/benchmarks/b07-synthetic-catboost-v0.1.0.json). T04/T10/T14: actual pinned local CatBoost native synthetic run, matched field views, fixed parameters, paired grouped comparisons and repeated output identity. Optional isolated free-runner qualification pending; no core dependency change, clinical fit, scientific superiority, rights admission or canonical task acceptance. Next TabICL/TabPFN and dedicated local model qualification; keep actual source gate blocked.

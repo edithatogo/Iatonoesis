@@ -1,0 +1,53 @@
+name: B07 CatBoost CPU qualification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/iatonoesis/readmission_catboost.py'
+      - 'tests/test_readmission_catboost.py'
+      - 'research/runtime/b07-catboost-cpu-v0.1.0.txt'
+      - '.github/workflows/readmission-catboost.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+      - name: Install isolated version-pinned binary runtime
+        run: |
+          python -m pip install --only-binary=:all: --no-deps -r research/runtime/b07-catboost-cpu-v0.1.0.txt
+          python -m pip check
+      - name: Record installed package versions and execute generated fixture twice
+        run: |
+          python -m pip freeze > b07-runtime.txt
+          python -m iatonoesis.readmission_catboost > b07-catboost.json
+          python -m iatonoesis.readmission_catboost > b07-catboost-repeat.json
+          cmp b07-catboost.json b07-catboost-repeat.json
+          sha256sum b07-catboost.json b07-catboost-repeat.json b07-runtime.txt
+      - name: Retain aggregate evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: b07-catboost-cpu-aggregate
+          path: |
+            b07-catboost.json
+            b07-catboost-repeat.json
+            b07-runtime.txt
+          if-no-files-found: warn
+          retention-days: 30
