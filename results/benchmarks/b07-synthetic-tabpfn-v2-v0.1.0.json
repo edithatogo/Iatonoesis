@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_engineering_only",
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "status": "native_synthetic_runtime_executed",
+  "attribution": "Built with PriorLabs-TabPFN",
+  "execution": {
+    "head": "3730e2ea8b76f2cbf9cca35dc4369d96c16f8246",
+    "receiving_main": "8039fceca460c542a789420bc5fe2d575a2aea32",
+    "run": 47514920496,
+    "job": 145658207202,
+    "artifact": 15929678815,
+    "artifact_bytes": 351991,
+    "artifact_sha256": "3d3f42610f924f9e7e55588303706cf13151490360d8b7d0a217f016dd61f75c",
+    "verification": "Downloaded artifact; exact ZIP digest matched GitHub; both result files independently hashed and parsed.",
+    "output_sha256": [
+      "d3795db295151a42549d27f02234ba6dbc571bc8a3085a4e06381d20c46a273c",
+      "d3795db295151a42549d27f02234ba6dbc571bc8a3085a4e06381d20c46a273c"
+    ],
+    "byte_identical": true,
+    "exact_values": true,
+    "float_differences": 0,
+    "max_absolute_difference": 0,
+    "discrete_or_structural_mismatches": 0,
+    "absolute_tolerance": 9.5367431640625e-7,
+    "unsafe_global_count": 0,
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "tabpfn": "10.3.0",
+    "checkpoint_integrity": {
+      "bytes": 29009539,
+      "sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49"
+    },
+    "patch_coverage": 98.25
+  },
+  "partitions": {
+    "development": {
+      "groups": 127,
+      "rows": 155
+    },
+    "calibration": {
+      "groups": 58,
+      "rows": 76
+    },
+    "test": {
+      "groups": 55,
+      "rows": 69
+    }
+  },
+  "selected_metrics": {
+    "admission_logistic": {
+      "auroc": 0.4969387755102041,
+      "average_precision": 0.2983660798566897,
+      "brier": 0.21569073348311543,
+      "ece": 0.08184784357081201
+    },
+    "admission_tabpfn_v2": {
+      "auroc": 0.49489795918367346,
+      "average_precision": 0.292658106362352,
+      "brier": 0.21528664859487753,
+      "ece": 0.09816979670870132
+    },
+    "discharge_logistic": {
+      "auroc": 0.5918367346938775,
+      "average_precision": 0.37009902377691095,
+      "brier": 0.20984257870982112,
+      "ece": 0.12550032924776874
+    },
+    "discharge_tabpfn_v2": {
+      "auroc": 0.5244897959183673,
+      "average_precision": 0.32694538974359455,
+      "brier": 0.21562891479710405,
+      "ece": 0.10030824485896288
+    },
+    "prevalence": {
+      "auroc": 0.5,
+      "average_precision": 0.2898550724637681,
+      "brier": 0.21279524649745887,
+      "ece": 0.08340345956054232
+    }
+  },
+  "selected_paired_intervals": {
+    "admission_tabpfn_v2_minus_admission_logistic": {
+      "auroc": {
+        "difference": -0.0020408163265306367,
+        "lower": -0.13584905660377355,
+        "upper": 0.1404255319148936,
+        "valid_draws": 500
+      },
+      "brier": {
+        "difference": -0.0004040848882378989,
+        "lower": -0.012895970053614259,
+        "upper": 0.012472969473441897,
+        "valid_draws": 500
+      }
+    },
+    "discharge_tabpfn_v2_minus_admission_tabpfn_v2": {
+      "auroc": {
+        "difference": 0.029591836734693844,
+        "lower": -0.12406015037593981,
+        "upper": 0.2200226244343892,
+        "valid_draws": 500
+      },
+      "brier": {
+        "difference": 0.00034226620222652104,
+        "lower": -0.0017338241589731074,
+        "upper": 0.0024810127841534135,
+        "valid_draws": 500
+      }
+    },
+    "discharge_tabpfn_v2_minus_discharge_logistic": {
+      "auroc": {
+        "difference": -0.06734693877551023,
+        "lower": -0.19363395225464186,
+        "upper": 0.06813417190775684,
+        "valid_draws": 500
+      },
+      "brier": {
+        "difference": 0.005786336087282934,
+        "lower": -0.006713403186976302,
+        "upper": 0.021001205625709618,
+        "valid_draws": 500
+      }
+    }
+  },
+  "limitations": [
+    "Selected aggregate transcript; full metrics, package install reports and repeatability receipt are in exact workflow artifact.",
+    "All selected intervals include zero; no superiority or full-size clinical validation.",
+    "No v3.5 acquisition or licence acceptance, no clinical records or hosted model calls."
+  ]
+}

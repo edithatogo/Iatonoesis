@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-J",
+  "state": "synthetic_fixture_and_adapter_implemented_not_admitted",
+  "fixture": {
+    "families": 27,
+    "renderings_per_family": 2,
+    "cases": 54,
+    "questions_per_case": 4,
+    "sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+    "source": "src/iatonoesis/readmission_decisions.py",
+    "reference": "Constructed from factorial template assignment, not independent clinical adjudication. Two renderings jointly change phrasing and option order; changes cannot be separately attributed.",
+    "inputs": "Generated statements and typed questions only. Reference labels and family identifiers are not passed to backend."
+  },
+  "questions": {
+    "medication": "choice: evidence of access to prescribed medicines",
+    "followup": "choice: evidence of booked follow-up",
+    "monitoring": "choice: evidence of access to glucose-monitoring supplies",
+    "all_assessed": "noul: all three facts explicitly established present or absent"
+  },
+  "labels": {
+    "choice": [
+      "supported",
+      "contradicted",
+      "unknown"
+    ],
+    "noul": "p_yes threshold >= 0.5; unknown is a semantic choice, not backend failure"
+  },
+  "validation": "Exact named answers and types; finite probabilities [0,1], categorical probabilities sum to one within 1e-6 and confidence matches selected probability; native usage input_tokens nonnegative integer, output_tokens zero. Malformed or failed responses mark whole case unavailable; never treat failure as semantic unknown.",
+  "metrics": [
+    "coverage and accuracy conditional on available answers",
+    "Brier (categorical sum of squared errors; binary squared error)",
+    "unsupported assurance count",
+    "paired label disagreements across paraphrase plus option-order changes",
+    "input tokens on valid responses"
+  ],
+  "control": {
+    "id": "deterministic_template_control",
+    "state": "executed",
+    "receipt": "results/benchmarks/b07-j-template-control-v0.1.0.json",
+    "limitation": "Control knows template vocabulary; perfect result tests harness only."
+  },
+  "candidate_models": [
+    {
+      "id": "d1-2b",
+      "repository": "LiquidAI/d1-2B",
+      "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+      "weights": {
+        "filename": "model.safetensors",
+        "bytes": 3836417920,
+        "parameters": 1918181888,
+        "dtype": "BF16"
+      },
+      "license": "LFM Open License v1.0; section 5 commercial use limitation, USD 10 million threshold; nonprofit research exception; no institutional determination made.",
+      "license_url": "https://huggingface.co/LiquidAI/d1-2B/blob/8d1a2371d74692795ed438fef5c425f2978c80f0/LICENSE",
+      "interface": "system_one(state, questions), model card/source api.py confirms noul and choice response shapes",
+      "runtime_candidate": "Transformers 5.19.0; pinned custom Python code required; offline local inference only after complete source/dependency integrity review, rights and resource qualification.",
+      "state": "metadata_and_interface_verified_not_downloaded"
+    },
+    {
+      "id": "d1.3-ultra",
+      "state": "hosted_native_api_not_executed_separate_permission_and_cost_gate"
+    },
+    {
+      "id": "bison",
+      "state": "native_interface_and_model_revision_not_qualified"
+    }
+  ],
+  "claims": "Research-only synthetic evidence-state judgments; not a discharge readiness decision, patient triage, readmission forecast, or clinical safety assessment. No native model inference, provider calls, clinical admission or canonical T04/T14 acceptance."
+}
