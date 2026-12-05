@@ -47,7 +47,7 @@ jobs:
           cp upstream-cql/LICENSE artifacts/extended/LICENSE-upstream
           printf '%s\n' '920843bd12efb3e51c0ecd8b0bcccd55f59c8d0dea950e9c6e9c1c515a0765a6  artifacts/extended/freeze.json' '3186c15cc60556f184b2d33805467dd9ff611f95c9665a65fbb05c976ac1f776  artifacts/extended/IatonoesisExtendedCases.cql' | sha256sum -c -
           sha256sum artifacts/extended/freeze.json artifacts/extended/IatonoesisExtendedCases.cql > artifacts/extended/FROZEN-SHA256SUMS
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         if: matrix.mode == 'runtime'
         with:
           node-version: '24'
