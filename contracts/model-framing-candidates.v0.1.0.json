@@ -138,6 +138,38 @@
       "source": "src/iatonoesis/neural_core.py",
       "reported_licence": "MIT repository code",
       "comparison": "same prior features and labels, architecture effect only; post-hoc synthetic replay"
+    },
+    {
+      "id": "M15",
+      "role": "dedicated_decision",
+      "model": "liquid/d1.3-ultra",
+      "source": "https://openrouter.ai/liquid/d1.3-ultra-20261130",
+      "reported_licence": "Hosted Decisions API; provider terms and routing/data retention not qualified",
+      "comparison": "Typed yes/no, choice and score; fixed release identifier and provider receipt required; synthetic inputs only until hosted processing separately authorized"
+    },
+    {
+      "id": "M16",
+      "role": "dedicated_decision_local",
+      "model": "LiquidAI/d1-2B",
+      "source": "https://huggingface.co/LiquidAI/d1-2B/tree/8d1a2371d74692795ed438fef5c425f2978c80f0",
+      "reported_licence": "Other/custom; exact licence and runtime qualification pending",
+      "comparison": "Local typed decision vs M15 and prompted generalist; report checkpoint hash and native probability semantics"
+    },
+    {
+      "id": "M17",
+      "role": "tabular_foundation",
+      "model": "TabICL / TabICLv2",
+      "source": "https://github.com/soda-inria/tabicl",
+      "reported_licence": "Qualify exact code and checkpoint separately",
+      "comparison": "Matched structured input; few-shot and fitted prediction vs M09; model revision pending"
+    },
+    {
+      "id": "M18",
+      "role": "tabular_foundation",
+      "model": "TabPFN",
+      "source": "https://github.com/PriorLabs/TabPFN",
+      "reported_licence": "Version-specific weight and code terms; qualify before downloading",
+      "comparison": "Matched structured input; fit/calibrate on development/calibration only; model revision pending"
     }
   ],
   "framings": [

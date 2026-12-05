@@ -54,3 +54,7 @@ Issue [#5](https://github.com/edithatogo/Iatonoesis/issues/5). Stable task IDs; 
   - Depends on: T04.012, T11.001.
   - Accept: unsupported exoneration; clinical reviewer checks contemporaneous evidence; paired uncertainty, calibration/abstentions, review effort and actionable findings; retain negative findings.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+
+## B07 diabetes readmission demonstrator (not accepted)
+
+[Protocol](../../../research/protocols/b07-diabetes-readmission-v0.1.0.md). T04.001: M15–M18 candidates; T04.002–.005: methodological B07 extension only, not E10 urgency gold; independent grouped validation and abstention/calibration. No original task acceptance changed. T12/T17 causal and economic experiments require separate intervention evidence.
