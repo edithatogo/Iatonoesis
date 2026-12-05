@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.15.2'
       - name: Execute fixed-cutoff aggregate-only comparison
@@ -36,14 +36,14 @@ jobs:
           python -m coverage run --append --source=iatonoesis.state_harmonised,iatonoesis.state_harmonised_source -m iatonoesis.state_harmonised --revision "$(git rev-parse HEAD)" --output artifacts/harmonised-state/aggregate.json
           python -m coverage xml -o artifacts/harmonised-state/coverage.xml
           sha256sum artifacts/harmonised-state/aggregate.json > artifacts/harmonised-state/SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: harmonised-state-${{ github.sha }}
           path: artifacts/harmonised-state/
           if-no-files-found: error
           retention-days: 30
-      - uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
         with:
           files: artifacts/harmonised-state/coverage.xml
           disable_search: true
