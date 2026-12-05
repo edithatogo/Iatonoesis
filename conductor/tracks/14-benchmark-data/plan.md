@@ -101,3 +101,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 ### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
 
 [Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T14.001–.004: source matrix covers 27 catalogue records; qualify individual source/rights, native OMOP 5.5 or common 5.4-compatible projection, mapping/vocabulary and time precision, task-specific denominator and outcome sufficiency, split/provenance. First reuse MIMIC OMOP demo; SPARCS and MEPS projections; no invented identities/dates or forced pool. Optional unavailable endpoints do not block original B07. Canonical task states unchanged.
+
+### B07 source projection and OMOP demo subset audit (not accepted)
+
+[Contract v0.2.0](../../../contracts/b07-hospital-outcomes.v0.2.0.json), [engineering receipt](../../../results/benchmarks/b07-omop-projection-engineering-v0.1.0.json), [RD27 qualification](../../../datasets/qualification/b07-rd27.v0.1.0.json). T14.001–.004: internal UCI projection retains original grouped splits, source code/unknown/date semantics and separate endpoint eligibility; manual aggregate-only UCI/RD27 integrity and limited relational/date checks. 17 local synthetic tests passed; actual source dispatch, vocabulary mapping and complete CDM/task qualification pending. No canonical acceptance.

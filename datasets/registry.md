@@ -44,3 +44,7 @@ See [machine-readable B01–B16](../contracts/benchmark-candidates.v1.json), [st
 ## Optional B07 multi-cohort/outcome sources and OMOP
 
 [Source/task matrix](../contracts/b07-hospital-outcomes.v0.1.0.json), [catalogue v0.3.0](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/tree/4f17e98d241abaf8de0c741bd032ce034db9c040). RD26 SPARCS 2024 and RD27 MIMIC-IV OMOP demo are new metadata pointers; no raw files acquired. Existing source families, rights, granularity and temporal limitations preserved. Non-readmission outcomes and non-diabetes cohorts optional. No pooling admission.
+
+### B07 OMOP source mapping implementation
+
+[RD27 v0.9 qualification](qualification/b07-rd27.v0.1.0.json) records the matching historical ETL release, native subset audit scope and explicit rights/vocabulary gaps. [B07 projection receipt](../results/benchmarks/b07-omop-projection-engineering-v0.1.0.json) records tested non-CDM encounter representation. No new raw archives or mapped concepts.
