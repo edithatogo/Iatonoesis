@@ -9,16 +9,20 @@
   "horizons": "5 and 18 weeks; not a 30-day equivalent endpoint",
   "files": {
     "2015_inpatient_survey_data.xlsx": {
-      "publisher_md5": "949c7061c2440acdec2883494f64a150"
+      "bytes": 158582,
+      "publisher_md5": "949c7061c2440acdec2883494f64a150",
+      "sha256": "b6c63f344ae228e198056531612e0af5145e0add1f683c26a1e8bb5b72ecbbe0"
     },
     "README_for_2015_HANDOVER_INPATIENT_DATA_FILES.txt": {
-      "publisher_md5": "aac3003952916510b49c28572beb764f"
+      "bytes": 10179,
+      "publisher_md5": "aac3003952916510b49c28572beb764f",
+      "sha256": "572547b1c91edf8e8281508ea0296b53eebda39b62fbe3352a5ba138550335ab"
     }
   },
   "workflow": ".github/workflows/readmission-external-audit.yml",
   "scope": "Pinned two-file public-source integrity and aggregate workbook structure only; no participant row, cell content, header or sheet-name publication; no raw file upload.",
-  "state": "candidate_not_admitted",
-  "next": "Verify actual bytes, then privately inspect codebook, identifiers, schema and diabetes-specific eligibility; institutional/privacy determination and redistribution approval separate; no model fit.",
+  "state": "source_bytes_verified_aggregate_structure_only_not_admitted",
+  "next": "Privately inspect codebook, identifiers, schema and diabetes-specific eligibility; institutional/privacy determination and redistribution approval separate; no model fit.",
   "local_tests": {
     "red": "ModuleNotFoundError",
     "green": "6 passed in 0.09s; 70/71 statements covered (99% rounded)",
@@ -28,5 +32,31 @@
       "module": "6b03df4b8abd41b28ddf0a6114325644b4ab07e3f5f4a5256bd5e982f920be0e",
       "tests": "86e3315a4466baa6d1647f5e0b17c6c051f4b17b1cdd2894117811ed932de51b"
     }
-  }
+  },
+  "source_audit": {
+    "head": "78f1cee30882c3c27b487be3cc6a800e1b1f48e1",
+    "run": 47521650189,
+    "artifact": 15933048140,
+    "artifact_bytes": 840,
+    "artifact_sha256": "e8c09eac8738951fa9b5dd1efafa3712464c165677729fe230c46957bb747aaa",
+    "status": "structural_audit_passed",
+    "workbook": {
+      "worksheets": 3,
+      "nonempty_rows_per_sheet": [
+        547,
+        0,
+        0
+      ],
+      "max_populated_cells_per_row": [
+        72,
+        0,
+        0
+      ],
+      "formula_cells": 0,
+      "external_link_parts": 0
+    },
+    "verification": "Independent download of aggregate artifact and exact SHA-256 match; both source MD5 checks passed; no raw files retained.",
+    "trigger": "Original same-repository PR run retained as historical evidence. Future source retrieval is explicit workflow_dispatch only; no repeated retrieval for documentation/trigger changes."
+  },
+  "catalogue_receipt": "https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/161976a19029fd62f5ab93092d9bdcf51c6b72c3/qualification/rd02-source-audit-v0.1.0.json"
 }

@@ -93,3 +93,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 ### B07 RD02 independent source qualification (not accepted)
 
 [RD02 candidate qualification](../../../datasets/qualification/b07-rd02.v0.1.0.json): verify two exact public-source files and workbook structure on bounded free CPU workflow; no raw artifact, clinical inference or endpoint equivalence. Six local tests pass, actual source workflow pending. Source licence does not substitute for privacy or institutional review. No canonical acceptance.
+
+#### RD02 receiving evidence and opt-in acquisition
+
+[Source qualification receipt](../../../datasets/qualification/b07-rd02.v0.1.0.json): exact original files matched publisher MD5, independently retained SHA-256 and aggregate workbook dimensions. [Hugging Face catalogue receipt](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/161976a19029fd62f5ab93092d9bdcf51c6b72c3/qualification/rd02-source-audit-v0.1.0.json). The initial PR run is preserved; future RD02 and Liquid source downloads require explicit workflow dispatch. No raw records retained, no implied cohort count from sheet rows, clinical admission or canonical acceptance.
