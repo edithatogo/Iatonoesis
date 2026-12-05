@@ -61,3 +61,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 ### B07-P calibration and paired cluster uncertainty (synthetic; not accepted)
 
 [Versioned prediction contract](../../../contracts/b07-prediction.v0.2.0.json) and [synthetic assurance receipt](../../../results/benchmarks/b07-synthetic-assurance-v0.1.0.json). T04/T11.002/T14.002–.004: calibration-only adjustment, descriptive test slope/intercept, paired patient-cluster conditional bootstrap and explicit undefined comparisons. Local tests and preserved prior raw-output hash. No canonical task acceptance, clinical fit, external calls or cohort admission. Full-scale runtime, selective prediction, subgroup safeguards and institutional/privacy determination remain pending.
+
+### B07-P patient-cluster conformal and selective prediction (synthetic; not accepted)
+
+[Versioned contract](../../../contracts/b07-prediction.v0.3.0.json), [aggregate synthetic receipt](../../../results/benchmarks/b07-synthetic-selective-v0.1.0.json). T11.002/T04/T14: patient-max conformal nonconformity on raw development-only scores; group/encounter coverage, singleton error and abstention, confidence curves; no recalibrator/conformal label reuse. Coverage guarantee conditional on exchangeability, no clinical conclusion or task acceptance. Real cohort gates unchanged.
