@@ -46,3 +46,7 @@ Issue [#11](https://github.com/edithatogo/Iatonoesis/issues/11). Stable task IDs
 ### B07-P CatBoost CPU challenger (synthetic; not accepted)
 
 [Candidate contract v0.5.0](../../../contracts/b07-prediction.v0.5.0.json), [native local receipt](../../../results/benchmarks/b07-synthetic-catboost-v0.1.0.json). T04/T10/T14: actual pinned local CatBoost native synthetic run, matched field views, fixed parameters, paired grouped comparisons and repeated output identity. Optional isolated free-runner qualification pending; no core dependency change, clinical fit, scientific superiority, rights admission or canonical task acceptance. Next TabICL/TabPFN and dedicated local model qualification; keep actual source gate blocked.
+
+### B07-P TabICLv2 CPU and TabPFN candidate rights (not accepted)
+
+[Versioned candidate contract v0.6.0](../../../contracts/b07-prediction.v0.6.0.json); [adapter receipt](../../../results/benchmarks/b07-tabicl-adapter-v0.1.0.json). T04/T10/T14: CatBoost hosted CPU receipt reconciled, TabICLv2 author checkpoint/version/hash and weights-only source pinned, eight isolated adapter tests passed; native workflow pending. TabPFN v3.5 Fast explicitly rights-gated; v2 separate attribution-licensed candidate. No clinical fit, checkpoint redistribution, hosted AI calls, canonical task acceptance or scientific superiority. Preserve unavailable arms and qualify actual runtime before comparison.
