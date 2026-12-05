@@ -70,7 +70,7 @@ jobs:
           (cd upstream-cql && npm ci --ignore-scripts && npm run build)
           node research/tools/cql-runtime.cjs replay "$GITHUB_WORKSPACE/upstream-cql" "$work/spec-tests/cql" "$GITHUB_WORKSPACE/datasets/fixtures/cql-external-holdout-v0.1.0" "$work/mutation-reference.json" artifacts/cql/result.json
           sha256sum artifacts/cql/result.json > artifacts/cql/SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: cql-runtime-conformance-${{ github.sha }}

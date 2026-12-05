@@ -37,7 +37,7 @@ jobs:
           node research/tools/flusight-transport.cjs "$RUNNER_TEMP/locations.csv" "$RUNNER_TEMP/rates.csv" artifacts/flusight/result.json
           cmp results/benchmarks/flusight-geographic-temporal-v0.1.0.json artifacts/flusight/result.json
           sha256sum artifacts/flusight/result.json > artifacts/flusight/SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: flusight-transport-replay-${{ github.sha }}
           path: artifacts/flusight/
