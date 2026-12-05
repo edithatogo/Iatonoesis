@@ -53,7 +53,7 @@ jobs:
           python -m iatonoesis.counterexample_followup --output /tmp/counterexample-v2-repeat.json
           cmp artifacts/counterexample/v0.2.0.json /tmp/counterexample-v2-repeat.json
           sha256sum artifacts/counterexample/*.json > artifacts/counterexample/SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: synthetic-counterexample-${{ github.sha }}
           path: artifacts/counterexample/

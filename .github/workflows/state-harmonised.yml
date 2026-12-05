@@ -36,7 +36,7 @@ jobs:
           python -m coverage run --append --source=iatonoesis.state_harmonised,iatonoesis.state_harmonised_source -m iatonoesis.state_harmonised --revision "$(git rev-parse HEAD)" --output artifacts/harmonised-state/aggregate.json
           python -m coverage xml -o artifacts/harmonised-state/coverage.xml
           sha256sum artifacts/harmonised-state/aggregate.json > artifacts/harmonised-state/SHA256SUMS
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: harmonised-state-${{ github.sha }}
