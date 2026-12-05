@@ -30,3 +30,7 @@ Contracted, implemented, executed, scientifically validated and externally autho
 ## B07 diabetes readmission demonstrator (candidate; not accepted)
 
 [Protocol and acquisition gates](../research/protocols/b07-diabetes-readmission-v0.1.0.md); T04/#5 and T14/#15 coordinate existing B07, no new canonical task IDs or clinical validation. [Pinned source catalogue](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/tree/a92bd454bb4f8b6e03619e098a4e92412df753d8).
+
+## B07 optional hospital outcomes, OMOP and cross-cohort extension (not accepted)
+
+[Protocol](../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [source/task contract](../contracts/b07-hospital-outcomes.v0.1.0.json). Original B07-P/B07-J preserved. Optional outcomes/cohorts only when qualified; no dependency on missing endpoints. T14 qualifies source-specific OMOP/projections, T18.004 compares transport and eligible pooling, T04/T11/T15/T12 consume qualified evidence. Catalogue v0.3.0 (27 source pointers). No clinical admission or canonical task acceptance.

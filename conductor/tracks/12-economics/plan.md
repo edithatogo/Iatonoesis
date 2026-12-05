@@ -26,3 +26,7 @@ Issue [#13](https://github.com/edithatogo/Iatonoesis/issues/13). Stable task IDs
 ## Published workflow time sensitivity (not accepted)
 
 [T12/T16 observation bundle resource-use protocol](../../../research/protocols/T12-bundled-observation-costs-v0.1.0.md), [aggregate receipt](../../../results/benchmarks/physionet-bundle-cost-v0.1.0.json). T12.001 draft prospective resource-use instrument and T12.002 counterfactual arithmetic-mean bundle-time analysis consuming exact #57 receipt. Forced acquisition worsened descriptive MSE; stop improves only 0.05742 squared bpm over none, 132–252 of 252 cases may trigger a bundle. Whole set timing is not marginal measurement time; HR may be collected directly. T12.003/.004 local timing, travel, staffing, governance remain open; T12.005 synthesis remains held. No task acceptance.
+
+### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
+
+[Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T12.001/.002/.005: optional LOS, utilisation, expenditure and resource outcomes; harmonise currency, price year and perspective, separate charges from costs and observed utilisation from causal benefit. Independent intervention evidence required for policy or economic benefit claims. Canonical task states unchanged.
