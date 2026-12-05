@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import random
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
@@ -51,6 +52,8 @@ def load_runtime():
     import torch
     import numpy as np
     from tabicl import TabICLClassifier
+    random.seed(SEED)
+    np.random.seed(SEED)
     torch.set_num_threads(1)
     torch.manual_seed(SEED)
     torch.use_deterministic_algorithms(True)
@@ -88,6 +91,50 @@ def run_tabicl(checkpoint):
                 limitations=['Synthetic engineering only; in-context learning on development rows, no fine-tuning.',
                              'Shared field views and development encoder; constant columns may be dropped by the model.',
                              'Fixed four-estimator CPU smoke; not full-size qualification or clinical evidence.'])
+
+
+
+REPEAT_ATOL = 2**-20  # Eight float32 epsilons; aggregate probabilities, not a clinical margin.
+
+
+def compare_receipts(first, second):
+    """Require identical structures/discrete values; report floating-point drift separately."""
+    mismatches = float_changes = 0
+    max_delta = 0.
+
+    def visit(a, b):
+        nonlocal mismatches, float_changes, max_delta
+        if type(a) is not type(b):
+            mismatches += 1
+        elif isinstance(a, dict):
+            if a.keys() != b.keys():
+                mismatches += 1
+            else:
+                for k in a:
+                    visit(a[k], b[k])
+        elif isinstance(a, list):
+            if len(a) != len(b):
+                mismatches += 1
+            else:
+                for x, y in zip(a, b, strict=True):
+                    visit(x, y)
+        elif type(a) is float:
+            if not math.isfinite(a) or not math.isfinite(b) or not math.isfinite(a-b):
+                mismatches += 1
+            else:
+                delta = abs(a-b)
+                float_changes += delta != 0
+                max_delta = max(max_delta, delta)
+        elif a != b:
+            mismatches += 1
+
+    visit(first, second)
+    executed = all(isinstance(r, dict) and r.get('status') == 'synthetic_runtime_executed'
+                   for r in (first, second))
+    passed = executed and mismatches == 0 and max_delta <= REPEAT_ATOL
+    return dict(status='passed' if passed else 'failed', exact_values=mismatches == float_changes == 0,
+                discrete_or_structural_mismatches=mismatches, float_differences=float_changes,
+                max_absolute_difference=max_delta, absolute_tolerance=REPEAT_ATOL)
 
 
 def main():

@@ -114,10 +114,11 @@ def test_runtime_load_only_pinned_cpu(monkeypatch):
         set_num_threads=lambda x: calls.append(('threads', x)),
         manual_seed=lambda x: calls.append(('seed', x)),
         use_deterministic_algorithms=lambda x: calls.append(('deterministic', x))))
-    monkeypatch.setitem(sys.modules, 'numpy', SimpleNamespace(asarray=array))
+    monkeypatch.setitem(sys.modules, 'numpy', SimpleNamespace(asarray=array,
+        random=SimpleNamespace(seed=lambda x: calls.append(('numpy_seed', x)))))
     monkeypatch.setitem(sys.modules, 'tabicl', SimpleNamespace(TabICLClassifier=classifier))
     assert module.load_runtime() == (classifier, array)
-    assert calls == [('threads', 1), ('seed', module.SEED), ('deterministic', True)]
+    assert calls == [('numpy_seed', module.SEED), ('threads', 1), ('seed', module.SEED), ('deterministic', True)]
 
 
 def test_cli_retains_failure_and_success(tmp_path, monkeypatch):
@@ -133,3 +134,21 @@ def test_cli_retains_failure_and_success(tmp_path, monkeypatch):
     monkeypatch.setattr(module, 'run_tabicl', lambda p: {'status': 'synthetic_runtime_executed'})
     module.main()
     assert json.loads(output.read_text()) == {'status': 'synthetic_runtime_executed'}
+
+
+def test_repeatability_accepts_only_bounded_float_differences():
+    first = {'status': 'synthetic_runtime_executed', 'n': 69, 'arms': {'m': [0.25, None, 1]}}
+    second = {'status': 'synthetic_runtime_executed', 'n': 69, 'arms': {'m': [0.25000008, None, 1]}}
+    report = module.compare_receipts(first, second)
+    assert report['status'] == 'passed' and not report['exact_values']
+    assert report['float_differences'] == 1
+    assert report['max_absolute_difference'] == pytest.approx(8e-8)
+    assert report['absolute_tolerance'] == 2**-20
+    assert module.compare_receipts(first, first)['exact_values']
+    for changed in ({**second, 'n': 70}, {**second, 'n': 69.0},
+                    {**second, 'arms': {'m': [0.251, None, 1]}},
+                    {**second, 'arms': {'m': [float('nan'), None, 1]}},
+                    {**second, 'arms': {'m': [0.25, None]}},
+                    {**second, 'arms': {'other': [0.25, None, 1]}},
+                    {**second, 'status': 'unavailable_runtime'}):
+        assert module.compare_receipts(first, changed)['status'] == 'failed'

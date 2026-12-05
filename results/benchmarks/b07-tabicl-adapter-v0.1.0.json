@@ -4,18 +4,19 @@
   "scope": "synthetic_adapter_engineering_only",
   "clinical_fit": false,
   "qualification": "not_qualified",
-  "native_execution": "pending",
+  "native_execution": "first_native_execution_retained_separately_fresh_repeat_pending",
   "execution": {
     "base_commit": "f093eb47934292e07d26bc98a81c93d3424518c6",
     "python": "3.13.5",
     "environment": "Isolated local module; actual feature encoder, feature view and integrity helper definitions copied from inspected repository. Other experiment helpers and native backend stubbed in routing unit test. TabICL not installed and local network DNS unavailable.",
     "red": "ImportError during test collection before implementation",
-    "green": "8 passed in 0.15s; 70/71 statements covered (99% rounded)",
+    "green": "9 passed in 0.16s; 102/103 statements covered (99% rounded)",
     "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_tabicl --cov-report=term-missing tests/test_readmission_tabicl.py",
     "file_sha256": {
-      "module": "c6a6b95a36173bd5818ef05c041bb654a9572a4989bfc83254caf166dcc5fce0",
-      "tests": "ac504c1de075ebfa4cc746e7e72afa1789e09738fcafb668320d942b2e9c502c"
-    }
+      "module": "8fc21424d299692e2fc0430252742fb9234c28ca077fec8cf8e71adfb81de3e1",
+      "tests": "7beb092535143f43cb1d6b0dbade508f7e9d3de207c4fdb8e7adfd06051f076c"
+    },
+    "review_red": "Repeatability test initially failed because compare_receipts was absent; after implementation 9 passed."
   },
   "checkpoint_metadata": {
     "repo": "jingang/TabICL",
@@ -34,8 +35,8 @@
     "checkpoint_digest_source": "https://huggingface.co/jingang/TabICL/blob/main/tabicl-classifier-v2-20260212.ckpt"
   },
   "limitations": [
-    "No actual model predictions or comparative results in this adapter receipt.",
-    "Checkpoint bytes and native runtime pending hosted runner. Direct pins and resolved package provenance, not a fully pre-hashed dependency lock.",
+    "Adapter local unit tests use test doubles; actual native first run and failed strict byte identity separately recorded in b07-synthetic-tabicl-v0.1.0.json.",
+    "Direct pins and resolved package provenance, not fully pre-hashed dependency lock.",
     "No TabPFN downloads, licence attestations, real records or scientific admission."
   ]
 }
