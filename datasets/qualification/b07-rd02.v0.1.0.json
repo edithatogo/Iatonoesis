@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1.0",
+  "candidate": "RD02",
+  "source": "https://zenodo.org/records/5022301",
+  "doi": "10.5061/dryad.qnk98sfcm",
+  "reported_license": "CC0-1.0",
+  "license_evidence": "Publisher record rights section, version v1, published 2020-03-24",
+  "grain": "reported prospective survey of 546 mixed chronic NCD participants",
+  "horizons": "5 and 18 weeks; not a 30-day equivalent endpoint",
+  "files": {
+    "2015_inpatient_survey_data.xlsx": {
+      "publisher_md5": "949c7061c2440acdec2883494f64a150"
+    },
+    "README_for_2015_HANDOVER_INPATIENT_DATA_FILES.txt": {
+      "publisher_md5": "aac3003952916510b49c28572beb764f"
+    }
+  },
+  "workflow": ".github/workflows/readmission-external-audit.yml",
+  "scope": "Pinned two-file public-source integrity and aggregate workbook structure only; no participant row, cell content, header or sheet-name publication; no raw file upload.",
+  "state": "candidate_not_admitted",
+  "next": "Verify actual bytes, then privately inspect codebook, identifiers, schema and diabetes-specific eligibility; institutional/privacy determination and redistribution approval separate; no model fit.",
+  "local_tests": {
+    "red": "ModuleNotFoundError",
+    "green": "6 passed in 0.09s; 70/71 statements covered (99% rounded)",
+    "python": "3.13.5",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_external_audit --cov-report=term-missing tests/test_readmission_external_audit.py",
+    "sha256": {
+      "module": "6b03df4b8abd41b28ddf0a6114325644b4ab07e3f5f4a5256bd5e982f920be0e",
+      "tests": "86e3315a4466baa6d1647f5e0b17c6c051f4b17b1cdd2894117811ed932de51b"
+    }
+  }
+}

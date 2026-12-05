@@ -1,0 +1,62 @@
+name: B07 independent RD02 source qualification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/iatonoesis/readmission_external_audit.py'
+      - 'tests/test_readmission_external_audit.py'
+      - '.github/workflows/readmission-external-audit.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+      - name: Retrieve exact two public source files and retain aggregate only
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import tempfile
+          from pathlib import Path
+          from urllib.parse import quote
+          from iatonoesis.readmission_external_audit import FILES, SOURCE, DOI, audit
+
+          result = {'source': SOURCE, 'doi': DOI, 'status': 'failed_acquisition',
+                    'raw_data_retained': False, 'qualification': 'not_admitted'}
+          try:
+              with tempfile.TemporaryDirectory() as tmp:
+                  root = Path(tmp)
+                  for name in FILES:
+                      url = SOURCE + '/files/' + quote(name, safe='') + '?download=1'
+                      subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
+                                      '--proto', '=https', '--proto-redir', '=https', '--max-time', '60',
+                                      '--max-filesize', '2000000', '-o', str(root/name), url], check=True)
+                  result = audit(root)
+          except (OSError, subprocess.CalledProcessError) as exc:
+              result['error_type'] = type(exc).__name__
+          Path('b07-rd02-aggregate.json').write_text(json.dumps(result, sort_keys=True, indent=2)+'\n')
+          print(json.dumps(result, sort_keys=True))
+          raise SystemExit(result['status'] != 'structural_audit_passed')
+          PY
+      - name: Retain aggregate receipt only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: b07-rd02-aggregate
+          path: b07-rd02-aggregate.json
+          if-no-files-found: error
+          retention-days: 30
