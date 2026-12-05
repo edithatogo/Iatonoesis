@@ -65,3 +65,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 ### B07-P patient-cluster conformal and selective prediction (synthetic; not accepted)
 
 [Versioned contract](../../../contracts/b07-prediction.v0.3.0.json), [aggregate synthetic receipt](../../../results/benchmarks/b07-synthetic-selective-v0.1.0.json). T11.002/T04/T14: patient-max conformal nonconformity on raw development-only scores; group/encounter coverage, singleton error and abstention, confidence curves; no recalibrator/conformal label reuse. Coverage guarantee conditional on exchangeability, no clinical conclusion or task acceptance. Real cohort gates unchanged.
+
+### B07-P subgroup assurance (synthetic; not accepted)
+
+[Candidate contract v0.4.0](../../../contracts/b07-prediction.v0.4.0.json), [subgroup receipt](../../../results/benchmarks/b07-synthetic-subgroups-v0.1.0.json). T11.002/.004, T04 and T14: fixed panels; distinct patient/class support, all-or-nothing withholding, descriptive calibration and paired clustered uncertainty. Both original generated-fixture panels withheld; positive/negative controls pass. No actual subgroup release, clinical fit, disclosure guarantee or canonical acceptance. Independent real-data subgroup/precision/governance gates unchanged.
