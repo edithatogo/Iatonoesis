@@ -57,3 +57,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 #### B07-P candidate method and synthetic receipt
 
 [Prediction contract](../../../contracts/b07-prediction.v0.1.0.json) and [synthetic smoke receipt](../../../results/benchmarks/b07-synthetic-baseline-v0.1.0.json). T14.002–.004: development-only encoding; prevalence/admission/discharge L2-logistic matched synthetic evaluation; no real model fit, admitted cohort, canonical acceptance or independent clinical reference. Grouped uncertainty and separate institutional determination remain gates.
+
+### B07-P calibration and paired cluster uncertainty (synthetic; not accepted)
+
+[Versioned prediction contract](../../../contracts/b07-prediction.v0.2.0.json) and [synthetic assurance receipt](../../../results/benchmarks/b07-synthetic-assurance-v0.1.0.json). T04/T11.002/T14.002–.004: calibration-only adjustment, descriptive test slope/intercept, paired patient-cluster conditional bootstrap and explicit undefined comparisons. Local tests and preserved prior raw-output hash. No canonical task acceptance, clinical fit, external calls or cohort admission. Full-scale runtime, selective prediction, subgroup safeguards and institutional/privacy determination remain pending.
