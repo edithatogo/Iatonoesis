@@ -1,0 +1,271 @@
+{
+  "schema_version": "0.6.0",
+  "benchmark": "B07-P",
+  "state": "prespecified_candidate_not_admitted",
+  "source": {
+    "sha256": "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a",
+    "receipt": "results/benchmarks/b07-official-cohort-audit-v0.1.0.json",
+    "candidate_encounters": 94639,
+    "candidate_groups": 67308,
+    "endpoint": "source readmitted <30 vs >30 or NO"
+  },
+  "split": {
+    "group": "patient_nbr",
+    "seed": 20261205,
+    "algorithm": "readmission_audit.group_partition",
+    "candidate_only": true
+  },
+  "cohort": {
+    "primary": "community or other_live per readmission_cohort.classify_discharge",
+    "sensitivity": [
+      "community only",
+      "all retained source encounters",
+      "one eligible encounter per patient, deterministic outcome-independent selection",
+      "remove all encounters belonging to feature signatures crossing partitions; derive signature intersections without labels; preserve original patient assignment; report separate denominators; not automatic deduplication"
+    ],
+    "index_time": "discharge",
+    "admission_view": "proxy features; prior-year utilisation availability not verified"
+  },
+  "features": {
+    "allowlist": "readmission_cohort.ADMISSION_FEATURES / DISCHARGE_FEATURES",
+    "categorical": "training vocabulary only; separate unknown/not-measured/unseen; no identifiers or outcome",
+    "numeric": "nonnegative integer counts, log1p, development median centering, population SD floor .1, missing indicator; if no development numeric observations center 0 scale 1"
+  },
+  "arms": [
+    {
+      "id": "prevalence",
+      "state": "synthetic_smoke_executed"
+    },
+    {
+      "id": "admission_logistic",
+      "state": "synthetic_smoke_executed"
+    },
+    {
+      "id": "discharge_logistic",
+      "state": "synthetic_smoke_executed"
+    },
+    {
+      "id": "catboost",
+      "state": "native_local_and_hosted_synthetic_smoke_executed",
+      "runtime": {
+        "library": "catboost==1.2.8",
+        "python": "3.13.5 isolated runtime; no installation into normal project Python environment",
+        "license_metadata": "Apache License, Version 2.0 (installed package metadata); verify upstream and exact wheel provenance before scientific admission",
+        "pins": "research/runtime/b07-catboost-cpu-v0.1.0.txt",
+        "workflow": ".github/workflows/readmission-catboost.yml",
+        "receipt": "results/benchmarks/b07-synthetic-catboost-v0.1.0.json",
+        "views": [
+          "admission",
+          "discharge"
+        ],
+        "parameters": {
+          "iterations": 128,
+          "depth": 4,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 3,
+          "loss_function": "Logloss",
+          "random_seed": 20261205,
+          "thread_count": 1,
+          "task_type": "CPU",
+          "allow_writing_files": false,
+          "verbose": false,
+          "bootstrap_type": "No",
+          "random_strength": 0
+        },
+        "preprocessing": "Same source-defined allowlists and patient partitions as baseline, native categoricals, log1p numeric counts and NaN for unknown numeric",
+        "scope": "Synthetic only; no tuning or recalibration. Matched 500 patient-cluster conditional bootstrap contrasts. No full-size or clinical runtime approval.",
+        "hosted_receipt": {
+          "head": "4912359b698cad22108624c30027d296d4eb29f1",
+          "run": 47503483346,
+          "artifact": 15925139391,
+          "artifact_sha256": "beabcb6fd7f0717acb2e8262cef283b823b84149e98e3eb5b64bed3a04d8bd89",
+          "output_sha256": "ad23c43702f038e6726fc9fa5db29121df7dacffd43b7a0190bcf9d7fbca971a",
+          "status": "success"
+        }
+      }
+    },
+    {
+      "id": "tabicl",
+      "state": "adapter_tested_native_runner_pending",
+      "runtime": {
+        "library": "tabicl==2.2.1",
+        "source_commit": "5cbfd7911897f727e858bafab0ebc4eca513a97c",
+        "source_license": "BSD-3-Clause for classifier code; separate forecasting code Apache-2.0",
+        "checkpoint": {
+          "repo": "jingang/TabICL",
+          "revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+          "filename": "tabicl-classifier-v2-20260212.ckpt",
+          "bytes": 110368038,
+          "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+          "license": "BSD-3-Clause model card",
+          "state": "publisher_metadata_verified_bytes_pending"
+        },
+        "torch": "2.10.0+cpu",
+        "python": "3.13.5",
+        "params": {
+          "n_estimators": 4,
+          "batch_size": 2,
+          "device": "cpu",
+          "n_jobs": 1,
+          "random_state": 20261205,
+          "use_amp": false,
+          "use_fa3": false,
+          "kv_cache": false,
+          "allow_auto_download": false
+        },
+        "preprocessing": "Identical source allowlists and development-fitted baseline numeric/categorical encoder; dense fixed vocabulary; in-context labels from development only.",
+        "safety": "Verified size/SHA256 before import/load; upstream pinned source uses torch.load(weights_only=True); force weights-only and disable Hugging Face auto-download/telemetry; no secrets. Package install reports preserve resolved transitive dependency hashes, direct pins are not a complete wheel lock. Audit egress, not endpoint isolation.",
+        "workflow": ".github/workflows/readmission-tabicl.yml",
+        "receipt": "results/benchmarks/b07-tabicl-adapter-v0.1.0.json"
+      }
+    },
+    {
+      "id": "tabpfn",
+      "state": "candidate_metadata_reviewed_no_weights_downloaded",
+      "candidates": [
+        {
+          "id": "tabpfn_3_5_fast",
+          "repo": "Prior-Labs/tabpfn_3_5",
+          "revision": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+          "filename": "tabpfn-v3.5-fast-20260909.safetensors",
+          "bytes": 334181708,
+          "license": "TABPFN-3.5 Non-Commercial License v1.0 (2026-09-09)",
+          "license_url": "https://huggingface.co/Prior-Labs/tabpfn_3_5/blob/06bf2ba35c80a92a3b9abb436b99cf49e7a0365e/LICENSE",
+          "restriction": "Research/internal evaluation only; model and outputs restricted to non-commercial/non-production use. Explicit authority to accept terms and research-purpose determination required before acquisition; no operational/procurement use or hosted service."
+        },
+        {
+          "id": "tabpfn_v2",
+          "repo": "Prior-Labs/TabPFN-v2-clf",
+          "revision": "275f19d2add9c2c0de38f9ebaded3856599fa2e7",
+          "filename": "tabpfn-v2-classifier-v2_default.ckpt",
+          "bytes": 29009539,
+          "license": "Prior Labs License 1.1 (May 2025), derivative of Apache-2.0 with additional attribution provision",
+          "license_url": "https://huggingface.co/Prior-Labs/TabPFN-v2-clf/blob/275f19d2add9c2c0de38f9ebaded3856599fa2e7/LICENSE.txt",
+          "restriction": "Comply with section 10 attribution when applicable. Confirm checkpoint/model implementation version, bytes/digest and runtime safety before download/execute; not interchangeable with v3.5."
+        }
+      ]
+    },
+    {
+      "id": "d1-2b",
+      "state": "planned_runtime_unqualified"
+    },
+    {
+      "id": "d1.3-ultra",
+      "state": "planned_synthetic_only_hosted_gate"
+    }
+  ],
+  "metrics": {
+    "point": [
+      "AUROC",
+      "average precision",
+      "Brier",
+      "ECE",
+      "prespecified decision-curve screening utility"
+    ],
+    "thresholds": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "remaining": [
+      "vectorised calibration and bootstrap runtime qualification on real cohort",
+      "training/calibration uncertainty sensitivity",
+      "independent real-data conformal coverage and selective-risk uncertainty; separate groups for calibration and conformal if using adjusted scores",
+      "independent real-data subgroup definition, support/precision thresholds, release review and cross-panel disclosure control"
+    ],
+    "assurance": {
+      "state": "synthetic_implementation_only",
+      "calibration": "Unpenalised joint logistic intercept/slope on clipped logits (EPS 1e-6), intercept-only calibration-in-the-large separately. Calibration partition only for adjustment; test estimates descriptive and never applied. Constant score arm offset-only; explicit unavailable separation, single-class and bounded nonconvergence.",
+      "bootstrap": "Paired patient-cluster percentile 95% conditional intervals, whole groups sampled with replacement; encounter-weighted estimand, 500 draws seed 20261205; same draws across arms; AUROC/AP unavailable on single-class draws; interval withheld unless at least 95% valid. Conditional on training and calibration fits; no multiplicity adjustment.",
+      "contrasts": [
+        "admission_logistic minus prevalence",
+        "discharge_logistic minus prevalence",
+        "discharge_logistic minus admission_logistic",
+        "adjusted minus raw for each available arm"
+      ],
+      "metrics": [
+        "AUROC",
+        "average precision",
+        "Brier",
+        "net benefit at all original thresholds"
+      ],
+      "receipt": "results/benchmarks/b07-synthetic-assurance-v0.1.0.json"
+    },
+    "selective_prediction": {
+      "state": "synthetic_implementation_only",
+      "score_origin": "development_only_raw; do not fit recalibrator using conformal labels",
+      "group_score": "maximum of 1 - predicted probability of observed label across encounters within each calibration patient",
+      "threshold": "one score per calibration group; rank ceil((n_groups+1)*(1-alpha)); threshold 1 if rank exceeds calibration groups; include label when nonconformity <= threshold",
+      "nominal_alpha": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "confidence_thresholds": [
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95
+      ],
+      "metrics": [
+        "group simultaneous label coverage",
+        "encounter label coverage",
+        "singleton fraction",
+        "empty and two-label sets",
+        "abstention fraction",
+        "singleton error rate",
+        "fixed confidence coverage and selective classification error"
+      ],
+      "limitations": "Guarantee requires exchangeable patient clusters under fixed scoring rule; not established clinically. Singleton labels are not clinical actions. Recalibrated-score conformal needs a separate grouped holdout.",
+      "receipt": "results/benchmarks/b07-synthetic-selective-v0.1.0.json"
+    },
+    "subgroups": {
+      "state": "synthetic_implementation_only",
+      "panels": {
+        "age_band": [
+          "[40-50)",
+          "[50-60)",
+          "[60-70)"
+        ],
+        "a1c_measurement": [
+          "measured",
+          "not_measured"
+        ]
+      },
+      "scope": "Fixed categories of the generated fixture only; separately freeze real-world age, missing and demographic categories, including unknown, before any actual clinical evaluation.",
+      "support": {
+        "min_distinct_groups": 10,
+        "min_distinct_groups_with_each_outcome": 10,
+        "policy": "Withhold entire predefined panel if any cell fails; no counts, complementary cells or metrics from withheld panel. Conservative synthetic control; does not establish privacy, sufficient precision, or authorization."
+      },
+      "metrics": [
+        "AUROC",
+        "average precision",
+        "Brier",
+        "ECE",
+        "calibration gap (mean predicted minus observed)",
+        "descriptive calibration intercept and slope with explicit degenerate status",
+        "paired within-stratum conditional patient-cluster intervals"
+      ],
+      "real_release": "blocked; institutional/privacy determination, subgroup governance, minimum precision, complementary and cross-table disclosure checks, no model tuning on subgroup test outcomes",
+      "receipt": "results/benchmarks/b07-synthetic-subgroups-v0.1.0.json"
+    }
+  },
+  "real_data_gate": {
+    "state": "blocked",
+    "requirements": [
+      "institutional/privacy determination with attributable evidence",
+      "admitted source reference and frozen cohort, feature and split contract",
+      "qualified runtime and release approval"
+    ],
+    "public_cli": "synthetic only; no archive or provider argument",
+    "hosted_processing": "separate explicit approval; no real patient data submitted"
+  },
+  "claims": "Synthetic smoke is not a clinical simulator, independent clinical reference, scientific model validation or authorization.",
+  "supersedes": "contracts/b07-prediction.v0.5.0.json"
+}

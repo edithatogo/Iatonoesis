@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_adapter_engineering_only",
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "native_execution": "pending",
+  "execution": {
+    "base_commit": "f093eb47934292e07d26bc98a81c93d3424518c6",
+    "python": "3.13.5",
+    "environment": "Isolated local module; actual feature encoder, feature view and integrity helper definitions copied from inspected repository. Other experiment helpers and native backend stubbed in routing unit test. TabICL not installed and local network DNS unavailable.",
+    "red": "ImportError during test collection before implementation",
+    "green": "8 passed in 0.15s; 70/71 statements covered (99% rounded)",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_tabicl --cov-report=term-missing tests/test_readmission_tabicl.py",
+    "file_sha256": {
+      "module": "c6a6b95a36173bd5818ef05c041bb654a9572a4989bfc83254caf166dcc5fce0",
+      "tests": "ac504c1de075ebfa4cc746e7e72afa1789e09738fcafb668320d942b2e9c502c"
+    }
+  },
+  "checkpoint_metadata": {
+    "repo": "jingang/TabICL",
+    "revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+    "filename": "tabicl-classifier-v2-20260212.ckpt",
+    "bytes": 110368038,
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "license": "BSD-3-Clause model card",
+    "state": "publisher_metadata_verified_bytes_pending"
+  },
+  "upstream": {
+    "library_tag": "v2.2.1",
+    "code_commit": "5cbfd7911897f727e858bafab0ebc4eca513a97c",
+    "weights_only_load_verified_in_source": true,
+    "release_url": "https://github.com/soda-inria/tabicl/releases/tag/v2.2.1",
+    "checkpoint_digest_source": "https://huggingface.co/jingang/TabICL/blob/main/tabicl-classifier-v2-20260212.ckpt"
+  },
+  "limitations": [
+    "No actual model predictions or comparative results in this adapter receipt.",
+    "Checkpoint bytes and native runtime pending hosted runner. Direct pins and resolved package provenance, not a fully pre-hashed dependency lock.",
+    "No TabPFN downloads, licence attestations, real records or scientific admission."
+  ]
+}
