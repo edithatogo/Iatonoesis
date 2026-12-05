@@ -50,3 +50,52 @@ def test_unsafe_zip_and_count_mismatch_rejected(tmp_path):
         audit_zip(archive(tmp_path, rows, member='../diabetic_data.csv'), expected_rows=1)
     with pytest.raises(ValueError):
         audit_zip(archive(tmp_path, rows), expected_rows=2)
+
+
+@pytest.mark.parametrize('download', [False, True])
+def test_cli_emits_verified_aggregate_only(tmp_path, monkeypatch, download):
+    import hashlib
+    import json
+    import shutil
+    import sys
+
+    from iatonoesis import dataset_audit, readmission_audit
+
+    path = archive(tmp_path, [row('11', '1', '<30')])
+    output = tmp_path / 'receipt.json'
+    monkeypatch.setattr(readmission_audit, 'SIZE', path.stat().st_size)
+    monkeypatch.setattr(readmission_audit, 'SHA256', hashlib.sha256(path.read_bytes()).hexdigest())
+    monkeypatch.setattr(readmission_audit, 'audit_zip', lambda p: audit_zip(p, expected_rows=1))
+    monkeypatch.setattr(dataset_audit, '_download', lambda url, destination, cap: shutil.copyfile(path, destination))
+    args = ['--download'] if download else ['--archive', str(path)]
+    monkeypatch.setattr(sys, 'argv', ['readmission_audit', *args, '--output', str(output)])
+    readmission_audit.main()
+    receipt = json.loads(output.read_text())
+    assert receipt['status'] == 'structural_audit_only'
+    assert receipt['rows'] == 1 and receipt['integrity']['sha256'] == readmission_audit.SHA256
+    assert receipt['official_source_comparison'] == 'pending'
+    assert receipt['qualification'] == 'not_qualified'
+
+
+def test_cli_fails_closed_on_digest_mismatch(tmp_path, monkeypatch):
+    import json
+    import sys
+
+    from iatonoesis import readmission_audit
+
+    path = archive(tmp_path, [row('11', '1', '<30')])
+    output = tmp_path / 'receipt.json'
+    monkeypatch.setattr(readmission_audit, 'SIZE', path.stat().st_size)
+    monkeypatch.setattr(readmission_audit, 'SHA256', '0' * 64)
+    monkeypatch.setattr(sys, 'argv', ['readmission_audit', '--archive', str(path), '--output', str(output)])
+    with pytest.raises(SystemExit) as err:
+        readmission_audit.main()
+    assert err.value.code == 1
+    receipt = json.loads(output.read_text())
+    assert receipt['status'] == 'failed' and receipt['error_type'] == 'ValueError'
+    assert 'rows' not in receipt and 'integrity' not in receipt
+
+
+def test_bad_schema_rejected(tmp_path):
+    with pytest.raises(ValueError, match='schema'):
+        audit_zip(archive(tmp_path, [], columns=COLUMNS[:-1]), expected_rows=0)

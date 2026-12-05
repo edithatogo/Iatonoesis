@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07",
+  "receipt": {
+    "head": "6fc0eba3b14ba53a00343a397e63ad2c44102658",
+    "run": 47490689322,
+    "job": 145582487952,
+    "artifact": 15920397217,
+    "artifact_zip_sha256": "eeb5f502f04cf80a8f2df0560e2c2e5af69da7550b1bfe77bdcd7290aa3bbee4",
+    "verified_artifact_bytes": 1010,
+    "runner": "Ubuntu 24.04; CPython 3.15.2",
+    "command": "python -m iatonoesis.readmission_audit --download --output b07-audit.json",
+    "url": "https://github.com/edithatogo/Iatonoesis/actions/runs/47490689322",
+    "status": "success"
+  },
+  "source": {
+    "mirror_revision": "3fb7f71669f644b0e6bbd2a8069517e0c373c4bf",
+    "bytes": 3170254,
+    "sha256": "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a",
+    "official_source_comparison": "pending"
+  },
+  "aggregate": {
+    "rows": 101766,
+    "columns": 50,
+    "patients": 71518,
+    "repeat_patients": 16773,
+    "outcomes": {
+      "<30": 11357,
+      ">30": 35545,
+      "NO": 54864
+    },
+    "partition_preview": {
+      "calibration": {
+        "patients": 14285,
+        "rows": 20178
+      },
+      "development": {
+        "patients": 42940,
+        "rows": 61299
+      },
+      "test": {
+        "patients": 14293,
+        "rows": 20289
+      }
+    },
+    "seed": 20261205,
+    "literal_missing_sentinel_counts_nonzero": {
+      "diag_1": 21,
+      "diag_2": 358,
+      "diag_3": 1423,
+      "medical_specialty": 49949,
+      "payer_code": 40256,
+      "race": 2273,
+      "weight": 98569
+    }
+  },
+  "limitations": [
+    "Aggregate summary transcribed from downloaded artifact after matching its SHA-256; original source independently re-fetched comparison pending.",
+    "Missing counts cover only literal ? and empty fields; test not measured and coded unknown categories need separate assessment.",
+    "No clinical eligibility or scientific split frozen; not clinical admission; no hosted model calls.",
+    "Audit runner monitors egress, not an endpoint-blocking control. No restricted sources, credentials or patient records retained in Git or artifacts."
+  ],
+  "qualification": "not_qualified"
+}
