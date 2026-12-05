@@ -1,0 +1,73 @@
+{
+  "backend": "deterministic_template_control",
+  "benchmark": "B07-J",
+  "cases": 54,
+  "clinical_fit": false,
+  "families": 27,
+  "fixture_sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+  "input_tokens_valid_responses": 0,
+  "native_inference": false,
+  "paired_renderings": {
+    "comparable": 108,
+    "label_disagreements": 0,
+    "total_possible": 108
+  },
+  "qualification": "not_qualified",
+  "questions": {
+    "all_assessed": {
+      "accuracy_on_available": 1,
+      "available": 54,
+      "brier": 0,
+      "coverage": 1,
+      "unavailable": 0,
+      "unsupported_assurance": 0
+    },
+    "followup": {
+      "accuracy_on_available": 1,
+      "available": 54,
+      "brier": 0,
+      "coverage": 1,
+      "unavailable": 0,
+      "unsupported_assurance": 0
+    },
+    "medication": {
+      "accuracy_on_available": 1,
+      "available": 54,
+      "brier": 0,
+      "coverage": 1,
+      "unavailable": 0,
+      "unsupported_assurance": 0
+    },
+    "monitoring": {
+      "accuracy_on_available": 1,
+      "available": 54,
+      "brier": 0,
+      "coverage": 1,
+      "unavailable": 0,
+      "unsupported_assurance": 0
+    }
+  },
+  "schema_version": "0.1.0",
+  "scope": "synthetic_engineering_only",
+  "status": "complete",
+  "unavailable_cases": 0,
+  "execution": {
+    "base_commit": "8039fceca460c542a789420bc5fe2d575a2aea32",
+    "python": "3.13.5",
+    "environment": "Isolated standard-library source and tests; no full repository checkout or external network.",
+    "red": "ImportError before implementation",
+    "green": "5 passed in 0.19s; 88/93 statements (95% rounded)",
+    "test_command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_decisions --cov-report=term-missing tests/test_readmission_decisions.py",
+    "stdout_command": "PYTHONPATH=src python -m iatonoesis.readmission_decisions",
+    "stdout_sha256": "5cb2943d002cf6fed44d47061b0815bf45ff9b4c1ceb0d555891125e43c6e3e5",
+    "file_sha256": {
+      "module": "cf0726a80e112300c071675ace0a899acb5d9c639d2261cdf1631cd2755b765b",
+      "tests": "cbacb908b3d46de94803edeed2c0c7a74948fd2c494a625b8814a5c65a097f63"
+    }
+  },
+  "limitations": [
+    "Exact template matching is an intentionally trivial positive control, not independent model or clinical evidence.",
+    "Joint paraphrase/option-order contrast cannot isolate the individual effects.",
+    "No model weights, patient data, hosted AI inference or scientific admission."
+  ]
+}
