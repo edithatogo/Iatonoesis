@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "candidate": "RD27",
+  "source": "https://physionet.org/content/mimic-iv-demo-omop/0.9/",
+  "doi": "10.13026/p1f5-7x35",
+  "source_release": "0.9, 2021-06-21",
+  "reported_people": 100,
+  "reported_license": "ODbL-1.0",
+  "rights_boundary": "Source use and licence terms apply; no vocabulary or raw database redistribution in this increment",
+  "source_family": "MIMIC",
+  "upstream_etl": {
+    "repo": "https://github.com/OHDSI/MIMIC",
+    "matching_release": "v0.9-beta",
+    "commit": "e4d55f1e8050a99d8331cffb74299728b6e3a7ba",
+    "current_main_inspected": "d209ed37bcc533a69923dfd413fb15d53a6dad58",
+    "note": "Publisher identifies matching release; not a validated upgrade path or run of ETL"
+  },
+  "publisher_limits": [
+    "100-person demonstration, not independent external validation",
+    "Local custom concepts only; full standard vocabulary separately obtained/licensed",
+    "Notes and some clinical input/output mappings incomplete; historical prescription/administration gaps",
+    "Source dates may be shifted; verify within-person chronology and observation periods before time-dependent tasks"
+  ],
+  "required_files": [
+    "SHA256SUMS.txt",
+    "1_omop_data_csv/person.csv",
+    "1_omop_data_csv/visit_occurrence.csv",
+    "1_omop_data_csv/observation_period.csv",
+    "1_omop_data_csv/condition_occurrence.csv",
+    "1_omop_data_csv/cdm_source.csv"
+  ],
+  "audit": {
+    "implementation": "src/iatonoesis/hospital_outcomes_omop.py",
+    "workflow": ".github/workflows/b07-omop-source-audit.yml",
+    "trigger": "manual workflow_dispatch only",
+    "state": "implemented_synthetic_tests_passed_actual_source_pending",
+    "checks": [
+      "publisher manifest SHA256 and selected file checksums",
+      "reported native CDM version",
+      "100 distinct persons",
+      "required subset headers and row shape",
+      "duplicate/missing primary keys, person and visit linkage",
+      "visit and observation-period date plausibility",
+      "zero/missing condition concept IDs (not proof of standard mapping)"
+    ],
+    "limitation": "Limited subset audit, not DQD, complete CDM conformance, vocabulary mapping verification, cohort label validation, migration or clinical admission. No patient-level output. Actual source not fetched: local DNS blocked and connector has no dispatch action."
+  },
+  "qualification": "not_admitted"
+}

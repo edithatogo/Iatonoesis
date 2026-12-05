@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1.0",
+  "base_commit": "feff06b95724ee8cc8e66cb2c36a0946c7f708d5",
+  "scope": "synthetic engineering only",
+  "status": "local_focused_tests_passed",
+  "tests": {
+    "python": "3.13.5",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.hospital_outcomes_omop --cov-report=term-missing tests/test_hospital_outcomes_omop.py",
+    "red": "missing module; subsequent three regressions failed before implementing aggregate/CLI",
+    "green": "17 passed in 0.12s; 133/135 statements covered (99% rounded)",
+    "environment": "Isolated local test copy, inspected helper definitions reused; UCI archive integrity and structural boundary helpers monkeypatched in routing test. Full checkout inaccessible due DNS.",
+    "sha256": {
+      "module": "f4c6fa416df143a67bbe17cc0f8d19174107510385d07f830529c2c234b4d183",
+      "tests": "7849108d79cf6fdbb9f7de538e840f832a6496e1c5ea79433aa887e03849665e"
+    }
+  },
+  "native_execution": {
+    "uci": "pending_explicit_dispatch",
+    "mimic": "pending_explicit_dispatch",
+    "new_raw_data_downloaded": false
+  },
+  "claims": [
+    "No vocabulary mapping, full CDM conformance or migration claimed.",
+    "MIMIC source family is not independent validation.",
+    "No actual real-patient transformation or pooling, model fit, or institutional admission."
+  ]
+}

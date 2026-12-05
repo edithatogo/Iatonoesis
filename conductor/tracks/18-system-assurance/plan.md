@@ -45,3 +45,7 @@ Issue [#19](https://github.com/edithatogo/Iatonoesis/issues/19). Stable task IDs
 ### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
 
 [Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T18.004: end-stage independent source-family holdout matrix, local vs frozen transfer vs separately fitted recalibration/adaptation and eligible pooled/hierarchical models; matched target test, source-aware uncertainty and negative results. Aggregate/federated comparison when central pooling not permitted; no unqualified pooling or leaderboard across different estimands. Canonical task states unchanged.
+
+### B07 OMOP preflight receiving boundary (not accepted)
+
+[Contract v0.2.0](../../../contracts/b07-hospital-outcomes.v0.2.0.json) adds source-preserving analytical projection and selected native demo checks. RD27 remains MIMIC family interoperability only; no independent external source or harmonised labels admitted. T18.004 pooling and transportability gate unchanged.
