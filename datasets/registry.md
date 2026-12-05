@@ -32,3 +32,7 @@ See [machine-readable B01–B16](../contracts/benchmark-candidates.v1.json), [st
 ## Frontier replication extension (not accepted)
 
 [Role and dataset extension](../research/frontier-replication-extension.v0.1.0.md). Historical candidate statuses above are not current qualification claims; see dated evidence ledgers. New candidates and 2012 source adapter are registered separately.
+
+## Diabetes readmissions (B07; not accepted)
+
+[Protocol and acquisition receipt](../research/protocols/b07-diabetes-readmission-v0.1.0.md); [canonical UCI mirror](https://huggingface.co/datasets/edithatogo/uci-diabetes-130-us-hospitals/tree/3fb7f71669f644b0e6bbd2a8069517e0c373c4bf); [readmission source catalogue, 25 records](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/tree/a92bd454bb4f8b6e03619e098a4e92412df753d8). T14/#15 owns qualification; T04/#5 owns the decision benchmark. Source-specific rights and institutional gates remain open. UCI derivatives are not independent cohorts; MIMIC demo variants are the same source family. No data rows are stored here.

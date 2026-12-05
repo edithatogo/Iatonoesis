@@ -41,3 +41,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 ## Observation and simulation evidence (not accepted)
 
 [Evidence addendum](../../research-evidence-20261126-observation-simulation.md). T14: 2012 duplicate-component quarantine and pinned aggregate result; PubMedQA/BioRED source audit, EBM expansion and biomedical admission unresolved. Canonical task states unchanged.
+
+## B07 diabetes readmission demonstrator (not accepted)
+
+[Protocol and source receipt](../../../research/protocols/b07-diabetes-readmission-v0.1.0.md); T14.001–.004. [Pinned UCI mirror](https://huggingface.co/datasets/edithatogo/uci-diabetes-130-us-hospitals/tree/3fb7f71669f644b0e6bbd2a8069517e0c373c4bf) and [25-record catalogue](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/tree/a92bd454bb4f8b6e03619e098a4e92412df753d8) are metadata-level receipts, not newly byte-verified or admitted. Patient-grouped split and decision-time contract before evaluation; no clinical records in Git or public artifacts. Restricted sources are pointers only.

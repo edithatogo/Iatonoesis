@@ -26,3 +26,7 @@ Contracted, implemented, executed, scientifically validated and externally autho
 ## Observation and simulation evidence (not accepted)
 
 [Observation, source qualification and simulation evidence](research-evidence-20261126-observation-simulation.md) — T00/T10/T14–T18; verified real-data and finite simulation evidence, failed sources and next gates.
+
+## B07 diabetes readmission demonstrator (candidate; not accepted)
+
+[Protocol and acquisition gates](../research/protocols/b07-diabetes-readmission-v0.1.0.md); T04/#5 and T14/#15 coordinate existing B07, no new canonical task IDs or clinical validation. [Pinned source catalogue](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/tree/a92bd454bb4f8b6e03619e098a4e92412df753d8).
