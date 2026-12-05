@@ -1,0 +1,113 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_engineering_only",
+  "qualification": "not_qualified",
+  "clinical_fit": false,
+  "execution": {
+    "base_commit": "94ef67a52ed423998d7ced30705d4dc4d13b4340",
+    "environment": "Isolated local Python 3.13.5; exact baseline source plus copied used helper definitions (not full checkout). Local GitHub DNS failed.",
+    "red": "ImportError before implementation",
+    "green": "3 passed; 122 statements, 5 missed (96% rounded)",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_assurance --cov-report=term-missing tests/test_readmission_assurance.py",
+    "assurance_stdout_command": "PYTHONPATH=src python -m iatonoesis.readmission_assurance",
+    "assurance_stdout_sha256": "3fc0791a5975ffe1b70257d343888ae0153d2a4c9362beba542ed12c419e2e5c",
+    "baseline_stdout_sha256_before_and_after": "925a5faa0ad2052d9234de03326f553b17a7878370419748d55e9c34a7155524",
+    "file_sha256": {
+      "baseline": "2270b3fdbe48e00cc5643e34770b600b3269a23e0281f3d5ef4c6471b3ffb2c7",
+      "assurance": "7499d90cd43cfb0f1d452b1e957c64b1bb96212a7ca1cd21dbac335d450d9617",
+      "tests": "f41ad07addbcee2328f6e31591ec368296ac8d6ed28a925b74cd3dbc0ecf1563"
+    }
+  },
+  "calibration_rows": 76,
+  "test_rows": 69,
+  "test_groups": 55,
+  "draws": 500,
+  "seed": 20261205,
+  "selected_aggregate_metrics": {
+    "prevalence": {
+      "raw_brier": 0.21279524649745887,
+      "adjusted_brier": 0.20583925488779156,
+      "raw_auroc": 0.5,
+      "adjusted_auroc": 0.5,
+      "calibration_status": "constant_scores",
+      "offset_intercept": 0.4485068593667325
+    },
+    "admission_logistic": {
+      "raw_brier": 0.21569073348311543,
+      "adjusted_brier": 0.21150196425744847,
+      "raw_auroc": 0.4969387755102041,
+      "adjusted_auroc": 0.4969387755102041,
+      "calibration_intercept": 0.4019771017017342,
+      "calibration_slope": 1.0097874037665149,
+      "test_raw_slope": -0.09325207916445298
+    },
+    "discharge_logistic": {
+      "raw_brier": 0.20984257870982112,
+      "adjusted_brier": 0.20261091058739342,
+      "raw_auroc": 0.5918367346938775,
+      "adjusted_auroc": 0.5918367346938775,
+      "calibration_intercept": 0.4526625164949565,
+      "calibration_slope": 1.0804737862849667,
+      "test_raw_slope": 0.796756460002613
+    }
+  },
+  "selected_comparisons": {
+    "discharge_logistic_minus_admission_logistic": {
+      "auroc": {
+        "difference": 0.09489795918367344,
+        "lower": -0.02813299232736577,
+        "upper": 0.2229411764705883,
+        "valid_draws": 500
+      },
+      "average_precision": {
+        "difference": 0.07173294392022123,
+        "lower": -0.06667318905494635,
+        "upper": 0.21057679366667842,
+        "valid_draws": 500
+      },
+      "brier": {
+        "difference": -0.005848154773294312,
+        "lower": -0.017387234457673123,
+        "upper": 0.006469935069444266,
+        "valid_draws": 500
+      },
+      "nb_0_15": {
+        "difference": 0.01619778346121059,
+        "lower": -0.04238754325259517,
+        "upper": 0.06734867860187554,
+        "valid_draws": 500
+      }
+    },
+    "discharge_logistic_adjusted_minus_discharge_logistic": {
+      "brier": {
+        "difference": -0.0072316681224277035,
+        "lower": -0.021678317966091765,
+        "upper": 0.007110452225055686,
+        "valid_draws": 500
+      }
+    },
+    "admission_logistic_adjusted_minus_admission_logistic": {
+      "brier": {
+        "difference": -0.004188769225666966,
+        "lower": -0.022309442169816174,
+        "upper": 0.011484820383015487,
+        "valid_draws": 500
+      }
+    },
+    "prevalence_adjusted_minus_prevalence": {
+      "brier": {
+        "difference": -0.006955991609667311,
+        "lower": -0.02719837216711657,
+        "upper": 0.0117133007226429,
+        "valid_draws": 500
+      }
+    }
+  },
+  "limitations": [
+    "Selected aggregate transcript of actual local JSON output; full deterministic result regenerated with command and hash above.",
+    "Intervals conditional on fixed fitted model and calibrator, exploratory; no clinical interpretation or multiplicity correction.",
+    "The profile solver and bootstrap are bounded synthetic implementations. Real-data qualification, convergence/runtime, selective risk and subgroup audits remain gates.",
+    "No actual clinical data, paid compute, provider activation, clinical cohort admission or canonical task acceptance."
+  ]
+}

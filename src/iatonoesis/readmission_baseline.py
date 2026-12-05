@@ -124,7 +124,7 @@ def metrics(labels, probabilities):
     return out
 
 
-def run_synthetic():
+def synthetic_partitions():
     """Generated fixture, not a clinical simulator or independent clinical reference."""
     rng = random.Random(SEED)
     parts = {p: [] for p in ('development', 'calibration', 'test')}
@@ -149,15 +149,28 @@ def run_synthetic():
         raise ValueError('empty synthetic partition')
     if overlap:
         raise ValueError('synthetic patient groups overlap')
-    development, test = parts['development'], parts['test']
+    return parts, groups, overlap
+
+
+def synthetic_scores(parts):
+    development = parts['development']
     labels = [y for _, _, y in development]
-    test_labels = [y for _, _, y in test]
-    arms = {'prevalence': metrics(test_labels, [sum(labels)/len(labels)]*len(test))}
+    scores = {p: {'prevalence': [sum(labels)/len(labels)]*len(parts[p])}
+              for p in ('calibration', 'test')}
     for name, admission in (('admission_logistic', True), ('discharge_logistic', False)):
         train = [feature_vector(raw, admission_only=admission) for _, raw, _ in development]
         enc = fit_encoder(train)
         w = fit_logistic([encode(enc, x) for x in train], labels)
-        arms[name] = metrics(test_labels, [probability(w, encode(enc, feature_vector(raw, admission_only=admission))) for _, raw, _ in test])
+        for p in scores:
+            scores[p][name] = [probability(w, encode(enc, feature_vector(raw, admission_only=admission)))
+                               for _, raw, _ in parts[p]]
+    return scores
+
+
+def run_synthetic():
+    parts, groups, overlap = synthetic_partitions()
+    test_labels = [y for _, _, y in parts['test']]
+    arms = {name: metrics(test_labels, scores) for name, scores in synthetic_scores(parts)['test'].items()}
     return {'schema_version': '0.1.0', 'benchmark': 'B07', 'seed': SEED,
             'scope': 'synthetic_engineering_only', 'clinical_fit': False, 'qualification': 'not_qualified',
             'patient_group_overlap': overlap, 'partitions': {p: {'rows': len(rows), 'groups': len(groups[p])} for p, rows in parts.items()},

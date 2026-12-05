@@ -102,3 +102,7 @@ No completion state or acceptance claim changed.
 ### B07-P conventional comparator engineering (not accepted)
 
 [Prediction contract](../../../contracts/b07-prediction.v0.1.0.json); [synthetic smoke receipt](../../../results/benchmarks/b07-synthetic-baseline-v0.1.0.json). Three matched generated-fixture arms; no actual UCI outcome evaluation or provider activation. T04.001–.005 unchanged. Next qualify calibration/uncertainty and CatBoost/TabICL/TabPFN runtimes; admission and hosted decision gates remain separate.
+
+### B07-P calibration and paired cluster uncertainty (synthetic; not accepted)
+
+[Versioned prediction contract](../../../contracts/b07-prediction.v0.2.0.json) and [synthetic assurance receipt](../../../results/benchmarks/b07-synthetic-assurance-v0.1.0.json). T04/T11.002/T14.002–.004: calibration-only adjustment, descriptive test slope/intercept, paired patient-cluster conditional bootstrap and explicit undefined comparisons. Local tests and preserved prior raw-output hash. No canonical task acceptance, clinical fit, external calls or cohort admission. Full-scale runtime, selective prediction, subgroup safeguards and institutional/privacy determination remain pending.
