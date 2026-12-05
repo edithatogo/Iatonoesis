@@ -5,6 +5,8 @@ on:
     paths:
       - 'src/iatonoesis/readmission_audit.py'
       - 'tests/test_readmission_audit.py'
+      - 'src/iatonoesis/readmission_cohort.py'
+      - 'tests/test_readmission_cohort.py'
       - '.github/workflows/readmission-source-audit.yml'
 permissions:
   contents: read
@@ -12,7 +14,7 @@ jobs:
   audit:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
@@ -34,5 +36,20 @@ jobs:
         with:
           name: b07-source-audit
           path: b07-audit.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Independently retrieve official UCI archive and audit candidate eligibility
+        env:
+          PYTHONPATH: src
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 90 --max-filesize 10000000 --retry 1 'https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip' -o "$RUNNER_TEMP/b07-uci.zip"
+          python -m iatonoesis.readmission_cohort --official-archive "$RUNNER_TEMP/b07-uci.zip" --output b07-cohort-audit.json
+      - name: Retain official-source aggregate only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: b07-official-cohort-audit
+          path: b07-cohort-audit.json
           if-no-files-found: error
           retention-days: 30

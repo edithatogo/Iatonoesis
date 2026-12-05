@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07",
+  "execution": {
+    "head": "31e7e08c4c260f7c6a1e3ac9f006a87ec9a1b917",
+    "run": 47492197141,
+    "job": 145587239305,
+    "artifact": 15920816934,
+    "artifact_zip_bytes": 947,
+    "artifact_zip_sha256": "2b13e103082f0374d0e7a1552d8580dd7c7189ab0763e082d4edde23aa566d70",
+    "command": "python -m iatonoesis.readmission_cohort --official-archive \"$RUNNER_TEMP/b07-uci.zip\" --output b07-cohort-audit.json",
+    "result": "success",
+    "receipt_verification": "Downloaded aggregate artifact and independently matched SHA-256."
+  },
+  "aggregate": {
+    "admission_feature_allowlist": [
+      "age",
+      "admission_type_id",
+      "admission_source_id",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient"
+    ],
+    "benchmark": "B07",
+    "candidate_eligible_rows": 94639,
+    "candidate_partitions": {
+      "calibration": {
+        "patients": 13415,
+        "rows": 18744
+      },
+      "development": {
+        "patients": 40409,
+        "rows": 56986
+      },
+      "test": {
+        "patients": 13484,
+        "rows": 18909
+      }
+    },
+    "coded_missing": {
+      "admission_source_id": 7067,
+      "admission_type_id": 10396,
+      "discharge_disposition_id": 4680,
+      "gender": "1–9"
+    },
+    "community_only_rows": 73867,
+    "discharge_feature_allowlist": [
+      "age",
+      "admission_type_id",
+      "admission_source_id",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "max_glu_serum",
+      "A1Cresult",
+      "insulin",
+      "metformin",
+      "change",
+      "diabetesMed"
+    ],
+    "disposition_categories": {
+      "community": 73867,
+      "death": 1652,
+      "hospice": 771,
+      "not_completed": 24,
+      "other_live": 20772,
+      "unknown": 4680
+    },
+    "eligibility_and_split_frozen": false,
+    "feature_signatures_crossing_partitions": 212,
+    "feature_signatures_shared_by_patients": 389,
+    "laboratory_not_measured": {
+      "A1Cresult": 84748,
+      "max_glu_serum": 96420
+    },
+    "model_fit": false,
+    "official_integrity": {
+      "bytes": 3170254,
+      "sha256": "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a"
+    },
+    "patient_group_overlap": 0,
+    "qualification": "not_qualified",
+    "rows": 101766,
+    "schema_version": "0.1.0",
+    "seed": 20261205,
+    "source": "https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip",
+    "status": "candidate_cohort_audit_only"
+  },
+  "limitations": [
+    "Exact official and mirror archive integrity matched; no independent clinical endpoint adjudication.",
+    "Feature collisions can occur naturally; not evidence of erroneous duplicated patients. Prespecify sensitivity analysis before fitting.",
+    "Candidate groups are not frozen evaluation partitions; no test outcomes examined for model selection.",
+    "Institutional/privacy determination, numeric encoding, calibration and evaluation contracts, and model qualification still pending. No patient rows or model fitting."
+  ]
+}
