@@ -89,3 +89,11 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 ### B07-J native request/replay and source preflight (not accepted)
 
 [Contract v0.2.0](../../../contracts/b07-decision.v0.2.0.json), [local receipt](../../../results/benchmarks/b07-j-transport-preflight-v0.1.0.json). One offline path for Liquid d1.3-ultra and Bison 1, exact fixture/ordered request hashes, unverified saved response replay, no live HTTP. Pinned Liquid d1-2B metadata manifest and bounded raw-pointer workflow; execution blocked pending complete rights/custom-code/dependency/weight/resource qualification. Five isolated local tests passed. No inference, patient records, canonical task acceptance or new core dependency.
+
+### B07 RD02 independent source qualification (not accepted)
+
+[RD02 candidate qualification](../../../datasets/qualification/b07-rd02.v0.1.0.json): verify two exact public-source files and workbook structure on bounded free CPU workflow; no raw artifact, clinical inference or endpoint equivalence. Six local tests pass, actual source workflow pending. Source licence does not substitute for privacy or institutional review. No canonical acceptance.
+
+#### RD02 receiving evidence and opt-in acquisition
+
+[Source qualification receipt](../../../datasets/qualification/b07-rd02.v0.1.0.json): exact original files matched publisher MD5, independently retained SHA-256 and aggregate workbook dimensions. [Hugging Face catalogue receipt](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/161976a19029fd62f5ab93092d9bdcf51c6b72c3/qualification/rd02-source-audit-v0.1.0.json). The initial PR run is preserved; future RD02 and Liquid source downloads require explicit workflow dispatch. No raw records retained, no implied cohort count from sheet rows, clinical admission or canonical acceptance.

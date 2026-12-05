@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.1.0",
+  "scope": "metadata_integrity_only",
+  "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+  "status": "metadata_preflight_passed",
+  "run": 47521177028,
+  "head": "418d6032c09ac8d7881164bd58c84ed10ca97c4e",
+  "artifact": 15933336565,
+  "artifact_bytes": 2241,
+  "artifact_sha256": "8735b2ab1c3c43bea34253995ea4d6c01409d50afff61013a37e6d348f81af61",
+  "artifact_verification": "Downloaded ZIP independently; exact digest matched GitHub; parsed metadata receipt and counted 36 entries.",
+  "small_blob_count": 34,
+  "pointer_count": 2,
+  "pointers": {
+    "model.safetensors": {
+      "bytes": 3836417920,
+      "sha256": "b5e573687315e82ea80f4f7dd8d76b5cec3b6ee97e3509fd0493cfebb203719f"
+    },
+    "tokenizer.json": {
+      "bytes": 17908258,
+      "sha256": "a39eed58008cbcbc09e5b629b81338a654269c64cd13348aaa6090f4db75c7e7"
+    }
+  },
+  "weight_bytes_downloaded": false,
+  "custom_code_execution": false,
+  "native_execution": "blocked",
+  "rights_and_code_review": "pending",
+  "qualification": "not_admitted",
+  "limitations": [
+    "Full file-level digest inventory retained in workflow artifact; pointer hashes are not actual weight verification.",
+    "No native loader or code execution; full custom code/dependency, rights and resource qualification required."
+  ]
+}
