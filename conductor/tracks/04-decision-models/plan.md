@@ -54,3 +54,43 @@ Issue [#5](https://github.com/edithatogo/Iatonoesis/issues/5). Stable task IDs; 
   - Depends on: T04.012, T11.001.
   - Accept: unsupported exoneration; clinical reviewer checks contemporaneous evidence; paired uncertainty, calibration/abstentions, review effort and actionable findings; retain negative findings.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+
+## 5 December 2026 — paired specialist decision-model challenger amendment
+
+T04/#5 with T11/#12 and T14/#15: retain canonical E10–E12 task IDs
+and dependency gates. Add native specialist decision models as planned
+matched comparison arms, not a claim of accepted scientific results.
+Use deterministic criteria, conventional encoder/statistical classifier,
+local d1-2B, d1.2-ultra, Liquid d1.3-ultra, Base Labs Bison 31B, a
+task-matched generative model and a bounded hybrid cascade. Both hosted
+model identifiers `liquid/d1.3-ultra` and `baseten/bison-1` are
+documented at https://openrouter.ai/liquid/d1.3-ultra and
+https://openrouter.ai/baseten/bison-1; local Bison weights at
+https://huggingface.co/baselabs/bison-1 need independent rights,
+exact revision, runtime/resource qualification. No model version
+substitution, new paid calls or data egress in this planning increment.
+
+- E10 / T04.003–004: referral priority classification and abstention;
+  preserve serious under-triage as a noncompensable error and clinician
+  review. Distinguish evidence/urgency recommendation from clinical action.
+- E11 / T04.007–008: credentialing support, conditional/insufficient
+  labels; measure unsupported competency equivalence, source linkage and
+  review burden; committee and specialty review remain authoritative.
+- E12 / T04.011–012: matched contemporaneous justified-variation cases
+  and counterfactuals; measure unsupported exoneration, false deficiency,
+  contextual abstention and consistency. No retrospective leakage.
+
+Use same frozen case and permitted input view across arms; independent
+reference and grouped train/development/holdout separation. Prespecify
+critical-error gates, Brier/calibration, accuracy/coverage and utility,
+failure counts, option-order and paraphrase sensitivity, cost and latency,
+review time and incremental effects. Report paired uncertainty and negative
+findings. Synthetic and rights-cleared public only; separate approval
+before hosted execution. T11 safety and T14 independent evaluation
+remain prerequisites; T09 receives only bounded qualified results.
+
+Reuse cross-repository qualification and compare implementation fit with
+[standards_check #205](https://github.com/edithatogo/standards_check/pull/205)
+and [repository-standards #297](https://github.com/edithatogo/repository-standards/pull/297).
+Do not import engineering benchmark outcomes as clinical evidence.
+No completion state or acceptance claim changed.
