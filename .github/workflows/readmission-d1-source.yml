@@ -1,0 +1,70 @@
+name: B07 Liquid source metadata preflight
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/iatonoesis/readmission_decision_transport.py'
+      - 'tests/test_readmission_decision_transport.py'
+      - 'research/runtime/b07-d1-2b-source-manifest-v0.1.0.json'
+      - '.github/workflows/readmission-d1-source.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+      - name: Verify small pinned blobs and raw pointers only
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import tempfile
+          from pathlib import Path
+          from urllib.parse import quote
+          from iatonoesis.readmission_decision_transport import audit_snapshot, REVISION
+
+          manifest = json.loads(Path('research/runtime/b07-d1-2b-source-manifest-v0.1.0.json').read_text())
+          receipt = {'revision': REVISION, 'status': 'failed_metadata_preflight',
+                     'native_execution': 'blocked', 'weight_bytes_downloaded': False}
+          try:
+              if manifest['revision'] != REVISION or manifest['repo'] != 'LiquidAI/d1-2B':
+                  raise ValueError('unexpected source')
+              with tempfile.TemporaryDirectory() as tmp:
+                  root = Path(tmp)
+                  for member in manifest['files']:
+                      name = member['path']
+                      if not name or Path(name).name != name or name in ('.', '..'):
+                          raise ValueError('unexpected filename')
+                      url = 'https://huggingface.co/LiquidAI/d1-2B/raw/'+REVISION+'/'+quote(name, safe='')
+                      subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
+                                      '--proto', '=https', '--proto-redir', '=https',
+                                      '--max-time', '20', '--max-filesize', '100000',
+                                      '-o', str(root/name), url], check=True)
+                  receipt = dict(audit_snapshot(root, manifest), status='metadata_preflight_passed')
+          except Exception as exc:
+              receipt['error_type'] = type(exc).__name__
+          Path('b07-d1-source-metadata.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
+          print(json.dumps(receipt, sort_keys=True))
+          raise SystemExit(receipt['status'] != 'metadata_preflight_passed')
+          PY
+      - name: Retain only metadata receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: b07-d1-source-metadata
+          path: b07-d1-source-metadata.json
+          if-no-files-found: error
+          retention-days: 30

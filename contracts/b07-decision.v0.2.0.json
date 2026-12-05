@@ -1,0 +1,97 @@
+{
+  "schema_version": "0.2.0",
+  "benchmark": "B07-J",
+  "state": "offline_provider_replay_and_source_preflight_implemented_not_admitted",
+  "fixture": {
+    "families": 27,
+    "renderings_per_family": 2,
+    "cases": 54,
+    "questions_per_case": 4,
+    "sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+    "source": "src/iatonoesis/readmission_decisions.py",
+    "reference": "Constructed from factorial template assignment, not independent clinical adjudication. Two renderings jointly change phrasing and option order; changes cannot be separately attributed.",
+    "inputs": "Generated statements and typed questions only. Reference labels and family identifiers are not passed to backend."
+  },
+  "questions": {
+    "medication": "choice: evidence of access to prescribed medicines",
+    "followup": "choice: evidence of booked follow-up",
+    "monitoring": "choice: evidence of access to glucose-monitoring supplies",
+    "all_assessed": "noul: all three facts explicitly established present or absent"
+  },
+  "labels": {
+    "choice": [
+      "supported",
+      "contradicted",
+      "unknown"
+    ],
+    "noul": "p_yes threshold >= 0.5; unknown is a semantic choice, not backend failure"
+  },
+  "validation": "Exact named answers and types; finite probabilities [0,1], categorical probabilities sum to one within 1e-6 and confidence matches selected probability; native usage input_tokens nonnegative integer, output_tokens zero. Malformed or failed responses mark whole case unavailable; never treat failure as semantic unknown.",
+  "metrics": [
+    "coverage and accuracy conditional on available answers",
+    "Brier (categorical sum of squared errors; binary squared error)",
+    "unsupported assurance count",
+    "paired label disagreements across paraphrase plus option-order changes",
+    "input tokens on valid responses"
+  ],
+  "control": {
+    "id": "deterministic_template_control",
+    "state": "executed",
+    "receipt": "results/benchmarks/b07-j-template-control-v0.1.0.json",
+    "limitation": "Control knows template vocabulary; perfect result tests harness only."
+  },
+  "candidate_models": [
+    {
+      "id": "d1-2b",
+      "repository": "LiquidAI/d1-2B",
+      "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+      "weights": {
+        "filename": "model.safetensors",
+        "bytes": 3836417920,
+        "parameters": 1918181888,
+        "dtype": "BF16"
+      },
+      "license": "LFM Open License v1.0; section 5 commercial use limitation, USD 10 million threshold; nonprofit research exception; no institutional determination made.",
+      "license_url": "https://huggingface.co/LiquidAI/d1-2B/blob/8d1a2371d74692795ed438fef5c425f2978c80f0/LICENSE",
+      "interface": "system_one(state, questions), model card/source api.py confirms noul and choice response shapes",
+      "runtime_candidate": "Transformers 5.19.0; pinned custom Python code required; offline local inference only after complete source/dependency integrity review, rights and resource qualification.",
+      "state": "source_manifest_pinned_metadata_preflight_pending_execution_blocked",
+      "source_manifest": "research/runtime/b07-d1-2b-source-manifest-v0.1.0.json",
+      "source_preflight": ".github/workflows/readmission-d1-source.yml",
+      "native_gate": "Complete exact-source custom-code review and dependency/rights/resource determination; verify actual model and tokenizer bytes against publisher pointers; no native loader or trust_remote_code invocation in this increment."
+    },
+    {
+      "id": "d1.3-ultra",
+      "state": "offline_request_and_unverified_response_replay_tested_no_live_transport",
+      "model_slug": "liquid/d1.3-ultra",
+      "published_release_date": "2026-11-30",
+      "endpoint": "https://openrouter.ai/api/alpha/decisions",
+      "documentation": "https://openrouter.ai/liquid/d1.3-ultra",
+      "gate": "No network client, secret, execution permission or charge. Provider routing/retention, exact release identity, returned usage/cost and authorization must be verified before live execution."
+    },
+    {
+      "id": "bison",
+      "state": "offline_request_and_unverified_response_replay_tested_no_live_transport",
+      "model_slug": "baseten/bison-1",
+      "published_release_date": "2026-11-20",
+      "endpoint": "https://openrouter.ai/api/alpha/decisions",
+      "documentation": "https://openrouter.ai/baseten/bison-1",
+      "gate": "No network client, secret, execution permission or charge. Provider routing/retention, exact release identity, returned usage/cost and authorization must be verified before live execution."
+    }
+  ],
+  "claims": "Research-only synthetic evidence-state judgments; not a discharge readiness decision, patient triage, readmission forecast, or clinical safety assessment. No native model inference, provider calls, clinical admission or canonical T04/T14 acceptance.",
+  "supersedes": "contracts/b07-decision.v0.1.0.json",
+  "transport": {
+    "source": "src/iatonoesis/readmission_decision_transport.py",
+    "requests_per_model": 54,
+    "questions_per_model": 216,
+    "request_hash": "SHA256 of compact JSON body preserving option order",
+    "fixture_sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+    "plan_digests": {
+      "liquid/d1.3-ultra": "0fd9f880ee24642b54ae06a424ff300df5a2ff8245134600c53d8423b4b5ecbc",
+      "baseten/bison-1": "9287f040462ed86baed14700a0e81c9a415eb987f3aa0edf2a54e45227e950ae"
+    },
+    "replay_boundary": "Records are unverified externally supplied responses, not proof of provider identity or authentic inference. Reject unknown/duplicate requests and mismatched model label. Count missing/malformed cases. Never submit real records.",
+    "receipt": "results/benchmarks/b07-j-transport-preflight-v0.1.0.json"
+  }
+}
