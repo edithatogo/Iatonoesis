@@ -8,15 +8,22 @@
     "base_commit": "94ef67a52ed423998d7ced30705d4dc4d13b4340",
     "environment": "Isolated local Python 3.13.5; exact baseline source plus copied used helper definitions (not full checkout). Local GitHub DNS failed.",
     "red": "ImportError before implementation",
-    "green": "3 passed; 122 statements, 5 missed (96% rounded)",
+    "green": "4 passed; 122 statements, 4 missed (97% rounded)",
     "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_assurance --cov-report=term-missing tests/test_readmission_assurance.py",
     "assurance_stdout_command": "PYTHONPATH=src python -m iatonoesis.readmission_assurance",
     "assurance_stdout_sha256": "3fc0791a5975ffe1b70257d343888ae0153d2a4c9362beba542ed12c419e2e5c",
     "baseline_stdout_sha256_before_and_after": "925a5faa0ad2052d9234de03326f553b17a7878370419748d55e9c34a7155524",
     "file_sha256": {
       "baseline": "2270b3fdbe48e00cc5643e34770b600b3269a23e0281f3d5ef4c6471b3ffb2c7",
-      "assurance": "7499d90cd43cfb0f1d452b1e957c64b1bb96212a7ca1cd21dbac335d450d9617",
-      "tests": "f41ad07addbcee2328f6e31591ec368296ac8d6ed28a925b74cd3dbc0ecf1563"
+      "assurance": "6cabacbeab4347c894e41e0211a400e7167ec705f876d2df83976302700bfe3c",
+      "tests": "da93249edfa852a0c069c5ac841c7f9be037bde087c7e7f360eab66866d3452c"
+    },
+    "review_red": "mismatched-score-length test failed before explicit pre-metric guard; shared metric validator already checked lengths",
+    "independent_numeric_check": {
+      "method": "Local SciPy 1.17.0 root solve of unpenalised logistic score equations with analytic Jacobian; NumPy arrays converted to Python lists for existing stdlib interface. Both arms on calibration and descriptive test fits; all four converged.",
+      "max_absolute_coefficient_error": 4.3580694608635895e-12,
+      "tolerance": 1e-7,
+      "repository_dependency_added": false
     }
   },
   "calibration_rows": 76,

@@ -51,3 +51,15 @@ def test_assurance_preserves_prior_raw_scores_and_recalibration_is_separate():
     assert set(result['calibration_fit']) == set(result['raw_metrics'])
     assert all(x['n'] == result['bootstrap']['encounters'] for x in result['recalibrated_metrics'].values())
     assert 'predictions' not in result and 'patient_ids' not in result
+
+
+def test_bootstrap_rejects_mismatched_score_lengths_before_metrics(monkeypatch):
+    from iatonoesis import readmission_assurance
+
+    def unexpected(*args):
+        raise AssertionError('metric calculation must not start with mismatched inputs')
+
+    monkeypatch.setattr(readmission_assurance, '_measures', unexpected)
+    with pytest.raises(ValueError, match='invalid paired bootstrap inputs'):
+        paired_cluster_intervals([0, 1], ['a', 'b'], {'base': [.2, .8], 'bad': [.4]},
+                                 [('base', 'bad')], draws=100)

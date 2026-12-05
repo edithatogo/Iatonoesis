@@ -98,7 +98,8 @@ def paired_cluster_intervals(labels, groups, scores, pairs, *, draws=DRAWS, seed
     """Conditional paired 95% percentile intervals, encounter-weighted, resampling whole groups."""
     if (not labels or len(labels) != len(groups) or not all(isinstance(g, str) and g for g in groups)
             or type(draws) is not int or not 20 <= draws <= 2000 or not pairs
-            or any(a == b or a not in scores or b not in scores for a, b in pairs)):
+            or any(a == b or a not in scores or b not in scores for a, b in pairs)
+            or any(len(p) != len(labels) for p in scores.values())):
         raise ValueError('invalid paired bootstrap inputs')
     point = {name: _measures(labels, p) for name, p in scores.items()}
     clustered = defaultdict(list)
