@@ -145,7 +145,8 @@
       "model": "liquid/d1.3-ultra",
       "source": "https://openrouter.ai/liquid/d1.3-ultra-20261130",
       "reported_licence": "Hosted Decisions API; provider terms and routing/data retention not qualified",
-      "comparison": "Typed yes/no, choice and score; fixed release identifier and provider receipt required; synthetic inputs only until hosted processing separately authorized"
+      "comparison": "Typed yes/no, choice and score; fixed release identifier and provider receipt required; synthetic inputs only until hosted processing separately authorized",
+      "restriction": "synthetic_only_until_separate_hosted_processing_authorization; provider terms, routing, retention and runtime qualification required; no patient records, even from public sources, before authorization; no autonomous use"
     },
     {
       "id": "M16",
