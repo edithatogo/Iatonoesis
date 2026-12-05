@@ -1,0 +1,11 @@
+# Isolated CPU candidate runtime; torch from official CPU index.
+tabpfn==10.3.0
+torch==2.10.0+cpu
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+safetensors==0.7.0
+pandas==2.2.3
+einops==0.8.2
+huggingface-hub==1.16.1
+# Remaining dependencies resolve within upstream constraints and are recorded by pip report.
