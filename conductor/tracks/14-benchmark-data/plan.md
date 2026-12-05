@@ -53,3 +53,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 #### Official-source execution receipt (candidate only)
 
 [Aggregate receipt](../../../results/benchmarks/b07-official-cohort-audit-v0.1.0.json) (workflow [47492197141](https://github.com/edithatogo/Iatonoesis/actions/runs/47492197141), artifact 15920816934, SHA-256 independently matched). The publisher ZIP matches the mirror digest exactly; dictionary validation passed. Candidate 94,639 encounters, 67,308 patient groups, zero overlap; 212 candidate-feature signatures cross partitions. No canonical task acceptance, evaluation split freeze, model fit or institutional authorization. Next: prespecify encoding and duplicate-signature sensitivity, complete institutional determination and freeze cohort/reference before real fit.
+
+#### B07-P candidate method and synthetic receipt
+
+[Prediction contract](../../../contracts/b07-prediction.v0.1.0.json) and [synthetic smoke receipt](../../../results/benchmarks/b07-synthetic-baseline-v0.1.0.json). T14.002–.004: development-only encoding; prevalence/admission/discharge L2-logistic matched synthetic evaluation; no real model fit, admitted cohort, canonical acceptance or independent clinical reference. Grouped uncertainty and separate institutional determination remain gates.

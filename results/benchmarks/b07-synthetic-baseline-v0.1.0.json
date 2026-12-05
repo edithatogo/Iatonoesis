@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_engineering_only",
+  "execution": {
+    "base_commit": "e971dd5ecffeb1960025096abca023ddff5e0663",
+    "python": "3.13.5",
+    "environment": "isolated local copy of exact used helper definitions from inspected main; not full checkout",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_baseline --cov-report=term-missing tests/test_readmission_baseline.py",
+    "red": "collection failed: new module absent",
+    "green": "4 passed; 124 statements, 6 missed (95% rounded)",
+    "module_sha256": "d297264718677249a4898de5e9bbf219aeca7fb416c96ebf7063646a9f5844b6",
+    "test_sha256": "a3bb716c1b5b754367c4399280c12ef715770446e569264b6bec80c0ebd12d1f",
+    "result_command": "PYTHONPATH=src python -m iatonoesis.readmission_baseline",
+    "stdout_sha256": "925a5faa0ad2052d9234de03326f553b17a7878370419748d55e9c34a7155524"
+  },
+  "partitions": {
+    "development": {
+      "groups": 127,
+      "rows": 155
+    },
+    "calibration": {
+      "groups": 58,
+      "rows": 76
+    },
+    "test": {
+      "groups": 55,
+      "rows": 69
+    }
+  },
+  "patient_group_overlap": 0,
+  "test_positives": 20,
+  "arms": {
+    "prevalence": {
+      "auroc": 0.5,
+      "average_precision": 0.2898550724637681,
+      "brier": 0.21279524649745887,
+      "ece": 0.08340345956054232
+    },
+    "admission_logistic": {
+      "auroc": 0.4969387755102041,
+      "average_precision": 0.2983660798566897,
+      "brier": 0.21569073348311543,
+      "ece": 0.08184784357081201
+    },
+    "discharge_logistic": {
+      "auroc": 0.5918367346938775,
+      "average_precision": 0.37009902377691095,
+      "brier": 0.20984257870982112,
+      "ece": 0.12550032924776874
+    }
+  },
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "limitations": [
+    "Generated outcomes deliberately depend on prior admissions and length of stay; metric differences cannot establish clinical performance.",
+    "Calibration partition reserved; no recalibration or cluster intervals run.",
+    "Fixed-budget standard-library optimizer is a software comparator, not qualified convergence or large-cohort runtime.",
+    "No real data accessed, model provider contacted, or clinical split frozen. Hosted full checkout checks pending."
+  ]
+}
