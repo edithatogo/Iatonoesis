@@ -1,0 +1,120 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_engineering_only",
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "execution": {
+    "base_commit": "5ede75f5d30accd9d12932294529e211412913fa",
+    "python": "3.13.5",
+    "environment": "Isolated local copy; baseline Git blob matched receiving main, used helper definitions copied from inspected source. Full checkout unavailable due to local DNS.",
+    "red": "ModuleNotFoundError before implementation",
+    "green": "4 passed; 65 statements, 2 missed (97% rounded)",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_selective --cov-report=term-missing tests/test_readmission_selective.py",
+    "result_command": "PYTHONPATH=src python -m iatonoesis.readmission_selective",
+    "stdout_sha256": "18d96c046411a116d841e63369d398d827c2f3ed8a313b57a432822680bf542b",
+    "file_sha256": {
+      "module": "a523c78a4c7cf3ba5a7f7e6e0766b0fdcf56fb6f0cb20676cf170579a0554ef2",
+      "tests": "82057693e6955b368e1875e77622eec7c436c3fb1129c50bd937f39441bf9733"
+    }
+  },
+  "calibration_groups": 58,
+  "test_groups": 55,
+  "test_encounters": 69,
+  "score_origin": "development_only_raw",
+  "patient_group_overlap": 0,
+  "selected_conformal": {
+    "prevalence": [
+      {
+        "alpha": 0.05,
+        "threshold": 0.7935483870967742,
+        "group_coverage": 1,
+        "encounter_coverage": 1,
+        "singleton_count": 0,
+        "abstention_fraction": 1,
+        "singleton_error_rate": null
+      },
+      {
+        "alpha": 0.1,
+        "threshold": 0.7935483870967742,
+        "group_coverage": 1,
+        "encounter_coverage": 1,
+        "singleton_count": 0,
+        "abstention_fraction": 1,
+        "singleton_error_rate": null
+      },
+      {
+        "alpha": 0.2,
+        "threshold": 0.7935483870967742,
+        "group_coverage": 1,
+        "encounter_coverage": 1,
+        "singleton_count": 0,
+        "abstention_fraction": 1,
+        "singleton_error_rate": null
+      }
+    ],
+    "admission_logistic": [
+      {
+        "alpha": 0.05,
+        "threshold": 0.8507411456510634,
+        "group_coverage": 0.9636363636363636,
+        "encounter_coverage": 0.9710144927536232,
+        "singleton_count": 7,
+        "abstention_fraction": 0.8985507246376812,
+        "singleton_error_rate": 0.2857142857142857
+      },
+      {
+        "alpha": 0.1,
+        "threshold": 0.8205857279980157,
+        "group_coverage": 0.8727272727272727,
+        "encounter_coverage": 0.8985507246376812,
+        "singleton_count": 26,
+        "abstention_fraction": 0.6231884057971014,
+        "singleton_error_rate": 0.2692307692307692
+      },
+      {
+        "alpha": 0.2,
+        "threshold": 0.7551944840493465,
+        "group_coverage": 0.7454545454545455,
+        "encounter_coverage": 0.782608695652174,
+        "singleton_count": 48,
+        "abstention_fraction": 0.30434782608695654,
+        "singleton_error_rate": 0.3125
+      }
+    ],
+    "discharge_logistic": [
+      {
+        "alpha": 0.05,
+        "threshold": 0.8682542272184948,
+        "group_coverage": 0.9454545454545454,
+        "encounter_coverage": 0.9565217391304348,
+        "singleton_count": 17,
+        "abstention_fraction": 0.7536231884057971,
+        "singleton_error_rate": 0.17647058823529413
+      },
+      {
+        "alpha": 0.1,
+        "threshold": 0.8265800084780531,
+        "group_coverage": 0.9272727272727272,
+        "encounter_coverage": 0.9420289855072463,
+        "singleton_count": 29,
+        "abstention_fraction": 0.5797101449275363,
+        "singleton_error_rate": 0.13793103448275862
+      },
+      {
+        "alpha": 0.2,
+        "threshold": 0.764596735725066,
+        "group_coverage": 0.7454545454545455,
+        "encounter_coverage": 0.782608695652174,
+        "singleton_count": 54,
+        "abstention_fraction": 0.21739130434782608,
+        "singleton_error_rate": 0.2777777777777778
+      }
+    ]
+  },
+  "limitations": [
+    "Selected aggregate output; full deterministic receipt includes fixed confidence curves and set counts; regenerate using command/hash.",
+    "Synthetic coverage fluctuations and nonmonotonic selective error retained; no clinical risk or coverage guarantee.",
+    "No reuse of fitted recalibrators on conformal calibration labels, no actual patient inputs, no external models, no canonical acceptance."
+  ]
+}
