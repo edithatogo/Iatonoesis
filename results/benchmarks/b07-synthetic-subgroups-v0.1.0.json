@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-P",
+  "scope": "synthetic_engineering_only",
+  "clinical_fit": false,
+  "qualification": "not_qualified",
+  "execution": {
+    "base_commit": "989578b23e5d9899f4bfc5d7fbdb555581fd323f",
+    "python": "3.13.5",
+    "environment": "Local isolated copy; complete baseline Git blob verified (bd46777787fc8b0e056c9cbda42b1f7c7217be92); exact used helper definitions copied from inspected source; not full checkout (GitHub DNS unavailable).",
+    "red": "ModuleNotFoundError before implementation",
+    "green": "4 passed in 0.59s; 40 statements, 1 missed (98% rounded)",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_subgroups --cov-report=term-missing tests/test_readmission_subgroups.py",
+    "result_command": "PYTHONPATH=src python -m iatonoesis.readmission_subgroups",
+    "stdout_sha256": "8514d313c195303cf484a90ec34552ad1295292b05001ee6d09df1ce4e7bb92e",
+    "baseline_stdout_sha256": "925a5faa0ad2052d9234de03326f553b17a7878370419748d55e9c34a7155524",
+    "file_sha256": {
+      "module": "e4580146ea3538961226eb16af9d4eb9838c6ef47a7f45b9a63c99ee3ebd11d6",
+      "tests": "5f01ef9e43abce45a5a0773a7e27674cc185515d184ce8aa1ba0eeca086e4aff"
+    }
+  },
+  "min_groups": 10,
+  "min_class_groups": 10,
+  "panels": {
+    "age_band": {
+      "status": "withheld_insufficient_group_or_class_support"
+    },
+    "a1c_measurement": {
+      "status": "withheld_insufficient_group_or_class_support"
+    }
+  },
+  "positive_control": "Separate 48 synthetic independent groups with two predefined strata: aggregate release, known Brier difference and calibration gap checked; no evidence of subgroup performance.",
+  "negative_controls": "Sparse complement, repeated patient inflation, mismatched predictions, unknown categories, duplicates and invalid probabilities checked.",
+  "limitations": [
+    "Both original synthetic panels withheld; no subgroup metric claim.",
+    "Whole-panel suppression is not sufficient for public clinical release, and patient groups may span encounter-level strata.",
+    "No clinical subgroup analysis, clinical records, model calls or canonical acceptance."
+  ]
+}
