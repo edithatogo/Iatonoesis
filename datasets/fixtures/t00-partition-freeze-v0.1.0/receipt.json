@@ -1,0 +1,12 @@
+{
+  "confirmatory_eligible": false,
+  "ledger_sha256": "4e3753b9d235002e8ef0a5822429e1edb2fd5412857471e395b34dc4473f1436",
+  "manifest_sha256": "7fcdf6c43850704597a5d5cb3bf50991fdaae6be0f7f56f5c2d3b8c193d15dfd",
+  "partition_counts": {
+    "calibration": 1,
+    "development": 1,
+    "test": 1
+  },
+  "scope": "synthetic_software_only",
+  "temporal_order_verified": true
+}
