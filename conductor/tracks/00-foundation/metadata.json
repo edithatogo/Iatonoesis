@@ -52,6 +52,13 @@
       "outcome": "partial",
       "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
       "scope": "Exact arithmetic cluster interval oracle; prerequisite T00.004 held"
+    },
+    {
+      "commit": "e63390919af9670c0c575809e648a53e30629174",
+      "command": "Inspect exact public PubMedQA source key set; exclude 500 author-test keys; numeric-sort 500 remaining keys, select every 25th; PubMed copyright-status lookup in two batches of 10; preserve aggregate metadata and proposed independent-reference protocol",
+      "outcome": "partial",
+      "receipt": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
+      "scope": "Proposed separately blinded independent reference lane; no actual holdout, source rights determination or reference adjudication."
     }
   ]
 }

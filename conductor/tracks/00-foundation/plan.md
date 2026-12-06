@@ -17,7 +17,7 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 - [ ] **T00.004** — Freeze calibration/development/test partitions and rights ledger (#1)
   - Depends on: T00.003.
   - Accept: Independent holdouts, site/temporal split where appropriate; no protected data in Git.
-  - Evidence: [Synthetic freeze](partition-freeze-20261206.md), #120 received; external independent reference and rights held.
+  - Evidence: [Synthetic freeze](partition-freeze-20261206.md), #120 received; external independent reference and rights held. [Article rights pilot and independent reference pathway](../../../datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md); no reference or source admission.
 - [ ] **T00.005** — Implement common metrics and confidence intervals (#1)
   - Depends on: T00.004.
   - Accept: Known analytic fixtures, denominator/abstention tests and seeded bootstrap; differential reference.

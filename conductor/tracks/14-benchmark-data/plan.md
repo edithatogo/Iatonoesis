@@ -5,7 +5,7 @@ Issue [#15](https://github.com/edithatogo/Iatonoesis/issues/15). Stable task IDs
 - [ ] **T14.001** — Dataset inventory and acquisition qualification (#15)
   - Depends on: T00.002, T10.001.
   - Accept: Source version, rights, access, schema, grain, missingness, provenance and SHA-256; no restricted redistribution.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Article rights pilot and independent reference pathway](../../../datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md); partial, no source admission.
 - [ ] **T14.002** — Task, reference and grouped split contracts (#15)
   - Depends on: T14.001, T00.004.
   - Accept: Freeze independent reference and grouped holdouts; audit patient, site, time, document and rule-family leakage.
