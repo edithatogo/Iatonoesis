@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "scope": "read_only_static_crosswalk_not_consumer_execution",
+  "producer_commit": "7eef199c0d8f6a301240c8bdeeb1287d5abf3ccf",
+  "consumer_commit": "01fdbfbdea95e68ad1d5358164fdc224ac25a11f",
+  "consumer_schema_git_blob": "60bf5e16ea04404ba53bea86583fa11aa40bff48",
+  "consumer_validator_git_blob": "9d2232a90a0a184fc84a3ae88daadebd3806d458",
+  "consumer_tests_git_blob": "2db774680f0f226da3a75cab7fd7fb45cbed1837",
+  "producer_bundle_git_blob": "798d0e72ce1c82eec1bc9240c9fa5a4896025cb1",
+  "producer_fixture_git_blob": "d7f05eeb1e7f53b7f08b60c7269fcef647c08c69",
+  "assertions": {
+    "producer_disabled": true,
+    "exact_schema_binding": true,
+    "closed_wire_envelopes": true,
+    "wire_version": true,
+    "exact_identity_fields": true,
+    "exclusive_choice_fields": true,
+    "calibration_pair": true,
+    "no_approval": true,
+    "offline_privacy": true,
+    "timeout_bounds": true,
+    "source_deny_stub": true,
+    "source_gate_precedence": true,
+    "existing_semantic_cases": true
+  },
+  "wire_identity_fields": [
+    "request_id",
+    "task_id",
+    "task_spec_hash",
+    "case_id",
+    "view_id",
+    "view_hash",
+    "source_manifest_hash",
+    "capability_receipt_hash"
+  ],
+  "status_map_proposal": {
+    "scored": "ok only for a complete semantically valid synthetic result; no live approval",
+    "abstained": "abstained",
+    "unavailable": "unavailable or unsupported depending on cause",
+    "invalid": "invalid_input or invalid_output as applicable",
+    "failed": "timeout/cancelled/error depending on cause",
+    "held": "pre-dispatch hard hold; no provider call; trusted broker records abstain or escalate; not a provider result"
+  },
+  "remaining": [
+    "Validate actual schema using a trusted pinned local rcagent checkout, then native DM02 strict_decode/validate_request/validate_result with independently constructed ContractContext.",
+    "Use the existing receiving owner to test zero provider calls for verified deterministic results, privacy/authority/source/capability holds and mandatory review; at most one bounded call for eligible residual in an isolated test double, no live provider.",
+    "Verify hash domains, exact candidate order, calibrator tuple, expiry/revocation and rollback under consumer tests; preserve source-byte offsets for later span modality.",
+    "Do not confuse synthetic probability scores, producer fixture integrity or DM02 schema conformance with model admission."
+  ],
+  "runtime_eligible": false,
+  "semantic_tests_executed": false,
+  "provider_calls": 0,
+  "production_changes": false,
+  "qualification": "partial"
+}
