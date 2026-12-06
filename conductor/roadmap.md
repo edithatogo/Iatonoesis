@@ -15,3 +15,7 @@ T14/#15 supplies common reference and evaluation contracts before full benchmark
 ## Core comparative study
 
 [Protocol supplement](../research/comparative-study.md) crosswalks the 24 discussion hypotheses to existing E and T IDs and defines B01–B16 (two placements per original family). T14/#15 prioritises [TrialGPT initial qualification](../datasets/qualification/trialgpt.v0.1.0.md) and rights-cleared synthetic pilots after foundational contracts. No data acquisition or learned inference before gates.
+
+## T20 LFM extension (planned)
+
+T20.001 reuses B07 source/runtime qualification; T20.002 and T20.004 precede open-data benchmarks. T20.003 is local-only; T20.006 is schema-only pending credentialing. T20.007 packages qualified results only; T20.008 is a separate downstream owner-approval gate. No change to existing E01–E38 or accepted evidence.

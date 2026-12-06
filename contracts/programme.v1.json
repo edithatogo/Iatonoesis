@@ -2631,6 +2631,136 @@
           "evidence": []
         }
       ]
+    },
+    {
+      "id": "20",
+      "slug": "20-lfm-health-decisions",
+      "title": "Local Foundation Models and Healthcare Decision Gates",
+      "depends_on": [
+        "00",
+        "11",
+        "14"
+      ],
+      "issue": 113,
+      "status": "planned",
+      "implementation_state": "not_started",
+      "evidence_level": "contracted",
+      "tasks": [
+        {
+          "id": "T20.001",
+          "key": "source-runtime",
+          "title": "Reconcile pinned LFM and d1 candidates and B07 runtime evidence",
+          "acceptance": "Resolve model card, exact revision, licence, source/runtime compatibility, modality and resource budget; reuse B07 integrity and isolation gates; no native loading by default.",
+          "depends_on": [
+            "T00.002"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.002",
+          "key": "data-format",
+          "title": "Qualify Tier 1 data and leakage-safe decision JSONL",
+          "acceptance": "Source-specific field/label mappings and provenance; explicit rights, group-disjoint train/calibration/test and source hashes; synthetic-only CI; reject restricted data.",
+          "depends_on": [
+            "T20.001",
+            "T14.001",
+            "T00.004"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.003",
+          "key": "local-profiles",
+          "title": "Qualify local training toolchains and resource profiles",
+          "acceptance": "Separate d1 decision-head/slot objective and LFM3 generative LoRA; exact trainer/device versions, target-module and gradient checks, one-step native smoke, peak memory; no public CI training.",
+          "depends_on": [
+            "T20.001",
+            "T00.006"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.004",
+          "key": "calibration",
+          "title": "Implement calibrated evaluation and abstention policy",
+          "acceptance": "Known-answer metric tests, raw versus separately fitted calibration, group bootstrap, risk-coverage, false acceptance, P50/P95 and hard-hold precedence; no operational thresholds without evidence.",
+          "depends_on": [
+            "T20.002",
+            "T00.005",
+            "T11.001"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.005",
+          "key": "tier1-benchmark",
+          "title": "Run matched Tier 1 baseline and fine-tuning study",
+          "acceptance": "Matched zero-shot and trained models, deterministic and conventional baselines, independently held-out data, revision-bound hardware and result receipts, negative outcomes retained.",
+          "depends_on": [
+            "T20.003",
+            "T20.004",
+            "T14.004"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.006",
+          "key": "tier2-schema",
+          "title": "Prepare credentialed dataset contracts and access gates",
+          "acceptance": "Synthetic schemas only for MIMIC-IV-ED, TriageSim, MedNLI, i2b2/n2c2 and OpenDeID v2; no access, ingestion, transfer or release before separate source/institutional approval.",
+          "depends_on": [
+            "T20.001",
+            "T14.001",
+            "T11.001"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.007",
+          "key": "bundle",
+          "title": "Qualify portable local decision-gate release bundle",
+          "acceptance": "Pinned weights/adapter, calibration, task schema, source and licence receipts, SBOM, digest verification, offline acceptance, expiry and rollback; GGUF only with verified decision semantics and redistribution rights.",
+          "depends_on": [
+            "T20.005",
+            "T11.001"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.008",
+          "key": "receiving",
+          "title": "Propose and qualify downstream receiving through existing owners",
+          "acceptance": "Explicit user approval before any downstream write; map to rcagent DM02 and Track 13 receiving gates, independent consumer validation; default disabled; no clinical deployment.",
+          "depends_on": [
+            "T20.007"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        }
+      ]
     }
   ],
   "applications": [
