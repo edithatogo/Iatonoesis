@@ -73,6 +73,13 @@
       "outcome": "partial",
       "receipt": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md",
       "scope": "83/500 PMC mappings; 17 explicit positive CC BY metadata leads; no actual MedHallu row join, exact article-version rights, independent reference or dataset admission"
+    },
+    {
+      "commit": "92f77cedd7470d5056c93e9cc44bfc9a184b2bf4",
+      "command": "Inspect exact receiving CatBoost/TabICL/TabPFN native receipts and B07 workflow sources; four old automatic triggers rejected, six proposed/unchanged manual-only configurations passed static checks, ordinary CI trigger unchanged",
+      "outcome": "partial",
+      "receipt": "conductor/tracks/00-foundation/b07-runtime-reconciliation-20261206.md",
+      "scope": "Historical CPU execution evidence and explicit-dispatch boundary; no new native model or data execution. Complete artifact lock, observed memory/latency budget, rights/use and OS isolation still held."
     }
   ]
 }
