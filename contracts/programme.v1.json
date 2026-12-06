@@ -2187,9 +2187,9 @@
         "00"
       ],
       "issue": 13,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "local_executed",
       "tasks": [
         {
           "id": "T12.001",
@@ -2200,9 +2200,17 @@
             "T00.002"
           ],
           "issue": 13,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "68f331f84ee147b41a43260b42013ae0a5bf82fb",
+              "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.resource_use --cov-report=term-missing tests/test_resource_use.py (17 passed, 69/69 statements); PYTHONPATH=src python research/methods/check-resource-use.py (54 actual serial synthetic template timings and 54 unavailable specialist cases retained)",
+              "outcome": "pass",
+              "receipt": "research/methods/resource-use-instrument-v0.1.0.md",
+              "scope": "Bounded synthetic instrument and measured local CPU capture only. Separate clinician/admin/verification/transport/cost scenario fields and unknown-vs-zero accounting; no actual human-resource, model or clinical economic qualification."
+            }
+          ]
         },
         {
           "id": "T12.002",
