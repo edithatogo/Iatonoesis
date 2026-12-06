@@ -1,11 +1,12 @@
-name: B07 independent RD02 source qualification
+name: B07 one-time RD03 public weighted source audit (do not merge)
 on:
-  workflow_dispatch:
+  pull_request:
+    types: [opened]
 permissions:
   contents: read
 jobs:
   source:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' && github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/b07-rd03-source-once-20261206' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.base.sha == 'f42a4ab851e1b59c5e2213b73a853a32e5d959e9'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
@@ -17,41 +18,121 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13.5'
-      - name: Retrieve exact two public source files and retain aggregate only
+      - name: Verify publisher metadata and weighted CSV structure
         run: |
           python - <<'PY'
+          import csv
+          import io
           import json
+          import re
           import subprocess
           import tempfile
           from pathlib import Path
           from urllib.parse import quote
-          from iatonoesis.readmission_external_audit import FILES, SOURCE, DOI, audit
+          from iatonoesis.readmission_external_audit import verify_file
 
-          result = {'source': SOURCE, 'doi': DOI, 'status': 'failed_acquisition',
-                    'raw_data_retained': False, 'qualification': 'not_admitted'}
+          RECORD = 'https://zenodo.org/api/records/5675150'
+          DOI = '10.5281/zenodo.5675150'
+          TITLE = 'Characteristics of COVID-19 patients predicting hospital readmission after ED discharge'
+          FILES = ('dataset.csv', 'README_HOSP_READMISSION_2022.txt')
+
+          def weighted_structure(stream, expected_total):
+              reader = csv.DictReader(stream, strict=True)
+              fields = reader.fieldnames
+              if not fields or 'freq' not in fields or len(set(fields)) != len(fields):
+                  raise ValueError('unexpected CSV header')
+              count = total = 0
+              for row in reader:
+                  if None in row or any(v is None for v in row.values()):
+                      raise ValueError('unexpected row width')
+                  if not re.fullmatch(r'[1-9][0-9]*', row['freq']):
+                      raise ValueError('invalid frequency weight')
+                  weight = int(row['freq'])
+                  count += 1
+                  total += weight
+                  if total > expected_total or count > expected_total:
+                      raise ValueError('weighted denominator exceeded')
+              if not count or total != expected_total:
+                  raise ValueError('weighted denominator mismatch')
+              return dict(collapsed_rows=count, columns=len(fields), frequency_total=total)
+
+          assert weighted_structure(io.StringIO('x,freq\nA,1\nB,2\n'), 3) == {
+              'collapsed_rows': 2, 'columns': 2, 'frequency_total': 3}
+          for bad in ('x,freq\nA,-1\n', 'x,freq\nA,0\n', 'x,freq\nA,2,3\n',
+                      'x,other\nA,3\n', 'x,freq\nA,2\n'):
+              try:
+                  weighted_structure(io.StringIO(bad), 3)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('invalid weighted fixture accepted')
+
+          def fetch(url, path, cap):
+              subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
+                              '--proto', '=https', '--proto-redir', '=https',
+                              '--max-time', '60', '--max-filesize', str(cap),
+                              '-o', str(path), url], check=True, timeout=65)
+
+          result = dict(source='RD03', doi=DOI, linked_dryad_doi='10.5061/dryad.mgqnk9918',
+                        status='failed_acquisition', qualification='not_admitted',
+                        raw_data_retained=False, clinical_fit=False)
+          stage = 'publisher_metadata'
           try:
               with tempfile.TemporaryDirectory() as tmp:
                   root = Path(tmp)
+                  fetch(RECORD, root/'record.json', 500000)
+                  record = json.loads((root/'record.json').read_text())
+                  md = record['metadata']
+                  license_id = md.get('license', {}).get('id', '').lower()
+                  if (str(record.get('id')) != '5675150'
+                      or record.get('doi', md.get('doi')) != DOI
+                      or md.get('title', '').strip().casefold() != TITLE.casefold()
+                      or license_id not in ('cc-zero', 'cc0-1.0')):
+                      raise ValueError('unexpected record identity or rights')
+                  file_metadata = {f['key']: f for f in record['files']}
+                  if len(file_metadata) != len(record['files']) or set(file_metadata) != set(FILES):
+                      raise ValueError('unexpected source file list')
+                  result['publisher_metadata'] = {'record': 5675150, 'license_id': license_id,
+                                                  'files': {}}
                   for name in FILES:
-                      url = SOURCE + '/files/' + quote(name, safe='') + '?download=1'
-                      subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
-                                      '--proto', '=https', '--proto-redir', '=https', '--max-time', '60',
-                                      '--max-filesize', '2000000', '-o', str(root/name), url], check=True)
-                  result = audit(root)
-          except (OSError, subprocess.CalledProcessError) as exc:
+                      item = file_metadata[name]
+                      checksum = item['checksum']
+                      size = item['size']
+                      if (not re.fullmatch(r'md5:[0-9a-f]{32}', checksum)
+                          or type(size) is not int or not 0 < size <= 200000):
+                          raise ValueError('invalid publisher file metadata')
+                      result['publisher_metadata']['files'][name] = {'bytes': size, 'md5': checksum[4:]}
+                  result['files'] = {}
+                  for name in FILES:
+                      stage = 'acquire_'+name
+                      item = result['publisher_metadata']['files'][name]
+                      fetch('https://zenodo.org/records/5675150/files/'+quote(name, safe='')+'?download=1',
+                            root/name, item['bytes'])
+                      digest = verify_file(root/name, item['md5'])
+                      if digest['bytes'] != item['bytes']:
+                          raise ValueError('publisher size mismatch')
+                      result['files'][name] = digest
+                  stage = 'weighted_structure'
+                  with (root/'dataset.csv').open(encoding='utf-8-sig', newline='') as csvfile:
+                      result['structure'] = weighted_structure(csvfile, 450)
+                  result.update(status='weighted_structure_audit_passed',
+                                scope='publisher bytes and weighted structure only',
+                                limitation='No reconstructed individuals, outcome labels, identifier-risk approval, codebook interpretation or model fit.')
+          except Exception as exc:
+              result['stage'] = stage
               result['error_type'] = type(exc).__name__
-          Path('b07-rd02-aggregate.json').write_text(json.dumps(result, sort_keys=True, indent=2)+'\n')
-          print(json.dumps(result, sort_keys=True))
-          raise SystemExit(result['status'] != 'structural_audit_passed')
+          Path('b07-rd03-aggregate.json').write_text(json.dumps(result, sort_keys=True, indent=2)+'\n')
+          raise SystemExit(result['status'] != 'weighted_structure_audit_passed')
           PY
       - name: Retain aggregate receipt only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: b07-rd02-aggregate
-          path: b07-rd02-aggregate.json
+          name: b07-rd03-aggregate
+          path: b07-rd03-aggregate.json
           if-no-files-found: error
           retention-days: 30
