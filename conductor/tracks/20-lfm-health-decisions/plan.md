@@ -79,3 +79,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 ## T20.004 preparatory calibration follow-up — 6 December
 
 [Shared T11.002 binary assurance increment](../../../research/methods/selective-binary-assurance-v0.1.0.md) reuses common reliability/identity contracts; no duplicate evaluator. T00.005 prerequisite and real task admission remain open. No model calls, fitted clinical calibrator or threshold selection on test.
+
+## T20.009 receiving qualification follow-up
+
+[Static crosswalk](dm02-static-crosswalk-20261206.md), [wire shape probe](dm02-wire-probe-20261206.md) and [actual native semantic probe](dm02-native-probe-20261206.md): 47 controls passed on exact rcagent code using the locked CPU-only validation environment. Shared receiving allocation, production broker dispatch/zero-call controls and any model admission remain held. Canonical T20.009 partial, no activation. T11.003 source binding #129 received; T20.004 prerequisites remain unchanged.

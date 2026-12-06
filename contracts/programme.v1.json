@@ -2083,7 +2083,15 @@
           "issue": 12,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "e9a12b75140aca83f891b2d60acedf1c7672c2fc",
+              "command": "Receive #129; isolated 17 focused tests and combined 129 regression tests passed on exact source/test blobs; full required PR checks passed",
+              "outcome": "partial",
+              "receipt": "research/methods/selective-source-binding-v0.1.0.md",
+              "scope": "Synthetic complete-attempt and frozen source/reference/calibration binding; no actual model robustness or clinical evidence"
+            }
+          ]
         },
         {
           "id": "T11.004",
@@ -2897,6 +2905,28 @@
               "outcome": "partial",
               "receipt": "conductor/tracks/20-lfm-health-decisions/receiving-fixture.md",
               "scope": "producer-only fixture, no shared receiving allocation or runtime activation"
+            },
+            {
+              "commit": "a1d88deb91023274af1bc3a076604a651699422f",
+              "command": "Receive #125 pinned static crosswalk; 13 static compatibility assertions",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/20-lfm-health-decisions/dm02-static-crosswalk-20261206.md",
+              "scope": "Static only"
+            },
+            {
+              "commit": "94e5866ea6ce9ed191a06da1d7922565ecf0458e",
+              "command": "Receive #127 exact consumer schema probe; 4 valid, 12 invalid shape controls, 5 semantic-negative controls accepted by schema as expected",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/20-lfm-health-decisions/dm02-wire-probe-20261206.md",
+              "scope": "Shape verification, no semantic validator or dispatch"
+            },
+            {
+              "commit": "5b7ef7a77b84e63138514be07e3d8ce4bd79475e",
+              "command": "Actual hosted CPU-only pinned consumer checkout; uv locked validate environment; python -I -B check-dm02-native.py <pinned consumer checkout>; 47 controls passed",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/20-lfm-health-decisions/dm02-native-probe-20261206.md",
+              "job": 146041892637,
+              "scope": "Native semantic validation and gate precedence; no dispatch execution or receiving allocation"
             }
           ]
         },
