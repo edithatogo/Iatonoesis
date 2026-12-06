@@ -2221,9 +2221,17 @@
             "T12.001"
           ],
           "issue": 13,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "c9dfdfbaaf9c521953a5e7977ed7dcda66da10c5",
+              "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.workflow_cost --cov-report=term-missing tests/test_workflow_cost.py (18 passed, 53/53 statements); PYTHONPATH=src python -m iatonoesis.workflow_cost twice, byte-identical 45-scenario grid",
+              "outcome": "pass",
+              "receipt": "research/methods/workflow-cost-consequence-v0.1.0.md",
+              "scope": "Bounded synthetic cost-consequence scenario instrument and deterministic sensitivity. 23 lower/22 higher illustrative costs; no empirical health-economic estimates or clinical consequences."
+            }
+          ]
         },
         {
           "id": "T12.003",
