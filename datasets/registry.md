@@ -56,3 +56,7 @@ See [machine-readable B01–B16](../contracts/benchmark-candidates.v1.json), [st
 ### Actual B07 source audit results
 
 [UCI/RD27 aggregate receipt](../results/benchmarks/b07-omop-source-audit-v0.1.0.json), [RD27 qualification v0.2.0](qualification/b07-rd27.v0.2.0.json), [pinned catalogue](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/45cedba366229c98695e36ca7490e61a04228202/qualification/b07-omop-source-audit-v0.1.0.json). Actual public-source projection and selected native 5.3.1 table audit passed; no raw mirror, vocabulary or CDM conformance, clinical admission or independent validation.
+
+### RD03 failed source acquisition receipt
+
+[Exact attempt receipt](qualification/b07-rd03-attempt-v0.1.0.json). Publisher metadata gate failed; no raw files or weighted structure verified. Optional source remains not admitted.
