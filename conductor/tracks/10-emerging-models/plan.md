@@ -70,3 +70,7 @@ Issue [#11](https://github.com/edithatogo/Iatonoesis/issues/11). Stable task IDs
 ### B07-J actual full Liquid snapshot integrity (not admitted)
 
 [Decision contract v0.5.0](../../../contracts/b07-decision.v0.5.0.json), [actual integrity receipt](../../../results/benchmarks/b07-d1-full-snapshot-actual-v0.1.0.json). Explicit one-time execution draft [#110](https://github.com/edithatogo/Iatonoesis/pull/110), closed unmerged; run [47593261069](https://github.com/edithatogo/Iatonoesis/actions/runs/47593261069) passed with 36 members / 3,854,728,008 bytes; actual safetensors and tokenizer payloads match pinned SHA-256. Independently verified aggregate ZIP and JSON digest; no retained snapshot or model code import. Receiving main manual-only workflow unchanged. Native runtime packages absent on runner; fresh snapshot, package lock, security/isolation, applicable licence/use and resource qualification still required. No native inference, clinical fit or canonical acceptance.
+
+### T10.001 search protocol and bounded pilot — 6 December
+
+[Prospective search protocol](../../../literature/search-protocol-v0.1.0.md) and [actual PubMed first-page receipt](../../../literature/search-pilot-20261206.json). Exact query/date/filter and retrieval/dedup counts retained, screening and full taxonomy search remain open. No canonical acceptance or source/model qualification.
