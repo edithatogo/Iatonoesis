@@ -1,0 +1,299 @@
+{
+  "schema_version": "0.1.0",
+  "status": "bounded_search_pilot_not_systematic_review",
+  "observed_date": "2026-12-06",
+  "source_commit": "df74090f298e2d118cb30b33ac7025974cff0d45",
+  "database": "PubMed",
+  "publication_date_from": "2019/01/01",
+  "publication_date_to": "2026/12/06",
+  "sort": "relevance",
+  "page_size": 10,
+  "initial_attempt": "date strings in ISO hyphen format rejected; corrected to YYYY/MM/DD; broad decision-model phrasing returned unrelated health-economic/operations models, so the exploratory query was narrowed before prospective protocol freeze",
+  "runs": [
+    {
+      "key": "selective_prediction",
+      "query": "((\"selective prediction\"[Title/Abstract] OR \"confidence calibration\"[Title/Abstract] OR abstention[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"language models\"[Title/Abstract]) AND (clinical[Title/Abstract] OR healthcare[Title/Abstract] OR medical[Title/Abstract]))",
+      "status": "retrieved_first_page",
+      "translation": "(\"selective prediction\"[Title/Abstract] OR \"confidence calibration\"[Title/Abstract] OR \"abstention\"[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"language models\"[Title/Abstract]) AND (\"clinical\"[Title/Abstract] OR \"healthcare\"[Title/Abstract] OR \"medical\"[Title/Abstract]) AND 2019/01/01:2026/12/06[Date - Publication]",
+      "reported_total": 84,
+      "returned_count": 10,
+      "offset": 0,
+      "next_offset": 10,
+      "has_more": true,
+      "pagination_limited": false,
+      "records": [
+        {
+          "pmid": "33402680",
+          "doi": "10.1038/s41746-020-00367-3",
+          "publication_date": "2021 Jan 05"
+        },
+        {
+          "pmid": "36980440",
+          "doi": "10.3390/diagnostics13061132",
+          "publication_date": "2023 Mar 16"
+        },
+        {
+          "pmid": "41242672",
+          "doi": "10.1016/j.jbi.2025.104957",
+          "publication_date": "2025 Dec"
+        },
+        {
+          "pmid": "41586201",
+          "doi": "10.3389/fdgth.2025.1697825",
+          "publication_date": "2025"
+        },
+        {
+          "pmid": "42039377",
+          "doi": "10.64898/2026.04.10.717865",
+          "publication_date": "2026 Apr 14"
+        },
+        {
+          "pmid": "40215480",
+          "doi": "10.2196/69504",
+          "publication_date": "2025 Apr 11"
+        },
+        {
+          "pmid": "33444149",
+          "doi": "10.1109/TNNLS.2020.3047335",
+          "publication_date": "2022 Jul"
+        },
+        {
+          "pmid": "35727773",
+          "doi": "10.1109/TMI.2022.3185008",
+          "publication_date": "2022 Nov"
+        },
+        {
+          "pmid": "39050572",
+          "doi": "10.3389/fonc.2024.1394448",
+          "publication_date": "2024"
+        },
+        {
+          "pmid": "41840134",
+          "doi": "10.1007/s10278-025-01822-x",
+          "publication_date": "2026 Dec"
+        }
+      ]
+    },
+    {
+      "key": "hallucination",
+      "query": "((\"large language model\"[Title/Abstract] OR \"large language models\"[Title/Abstract] OR \"foundation model\"[Title/Abstract]) AND (hallucination[Title/Abstract] OR hallucinations[Title/Abstract]) AND (medical[Title/Abstract] OR clinical[Title/Abstract] OR healthcare[Title/Abstract]))",
+      "status": "retrieved_first_page",
+      "translation": "(\"large language model\"[Title/Abstract] OR \"large language models\"[Title/Abstract] OR \"foundation model\"[Title/Abstract]) AND (\"hallucination\"[Title/Abstract] OR \"hallucinations\"[Title/Abstract]) AND (\"medical\"[Title/Abstract] OR \"clinical\"[Title/Abstract] OR \"healthcare\"[Title/Abstract]) AND 2019/01/01:2026/12/06[Date - Publication]",
+      "reported_total": 909,
+      "returned_count": 10,
+      "offset": 0,
+      "next_offset": 10,
+      "has_more": true,
+      "pagination_limited": false,
+      "records": [
+        {
+          "pmid": "40251634",
+          "doi": "10.1186/s41077-025-00350-6",
+          "publication_date": "2025 Apr 18"
+        },
+        {
+          "pmid": "40520893",
+          "doi": "10.7150/ijms.111780",
+          "publication_date": "2025"
+        },
+        {
+          "pmid": "37700993",
+          "doi": "10.7759/cureus.43313",
+          "publication_date": "2023 Aug"
+        },
+        {
+          "pmid": "40846793",
+          "doi": "10.1038/s41575-025-01108-1",
+          "publication_date": "2025 Nov"
+        },
+        {
+          "pmid": "40489764",
+          "doi": "10.2196/72062",
+          "publication_date": "2025 Jun 09"
+        },
+        {
+          "pmid": "39949509",
+          "doi": "10.3389/frai.2025.1518049",
+          "publication_date": "2025"
+        },
+        {
+          "pmid": "40360677",
+          "doi": "10.1038/s41746-025-01670-7",
+          "publication_date": "2025 May 13"
+        },
+        {
+          "pmid": "38451962",
+          "doi": "10.1097/HEP.0000000000000834",
+          "publication_date": "2024 Nov 01"
+        },
+        {
+          "pmid": "41481915",
+          "doi": "10.2196/79039",
+          "publication_date": "2026 Jan 02"
+        },
+        {
+          "pmid": "38178303",
+          "doi": "10.1093/eurjcn/zvad120",
+          "publication_date": "2024 Jul 19"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "returned_records": 20,
+    "duplicate_pmids": 0,
+    "unique_records": 20,
+    "screened": 0,
+    "excluded": 0,
+    "full_text_assessed": 0,
+    "included": 0,
+    "awaiting_screening": 20
+  },
+  "deduplicated": [
+    {
+      "pmid": "33402680",
+      "doi": "10.1038/s41746-020-00367-3",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "36980440",
+      "doi": "10.3390/diagnostics13061132",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "41242672",
+      "doi": "10.1016/j.jbi.2025.104957",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "41586201",
+      "doi": "10.3389/fdgth.2025.1697825",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "42039377",
+      "doi": "10.64898/2026.04.10.717865",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "40215480",
+      "doi": "10.2196/69504",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "33444149",
+      "doi": "10.1109/TNNLS.2020.3047335",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "35727773",
+      "doi": "10.1109/TMI.2022.3185008",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "39050572",
+      "doi": "10.3389/fonc.2024.1394448",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "41840134",
+      "doi": "10.1007/s10278-025-01822-x",
+      "queries": [
+        "selective_prediction"
+      ]
+    },
+    {
+      "pmid": "40251634",
+      "doi": "10.1186/s41077-025-00350-6",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "40520893",
+      "doi": "10.7150/ijms.111780",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "37700993",
+      "doi": "10.7759/cureus.43313",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "40846793",
+      "doi": "10.1038/s41575-025-01108-1",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "40489764",
+      "doi": "10.2196/72062",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "39949509",
+      "doi": "10.3389/frai.2025.1518049",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "40360677",
+      "doi": "10.1038/s41746-025-01670-7",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "38451962",
+      "doi": "10.1097/HEP.0000000000000834",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "41481915",
+      "doi": "10.2196/79039",
+      "queries": [
+        "hallucination"
+      ]
+    },
+    {
+      "pmid": "38178303",
+      "doi": "10.1093/eurjcn/zvad120",
+      "queries": [
+        "hallucination"
+      ]
+    }
+  ],
+  "limitations": [
+    "First relevance-ranked page only; reported totals overlap and cannot be summed as a unique literature universe.",
+    "No full screening, abstract adjudication or synthesis performed. Zero screened/excluded/included denotes not performed, not no eligible studies.",
+    "No search completeness, novelty, independent model evidence, or clinical qualification implied."
+  ]
+}
