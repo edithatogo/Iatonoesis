@@ -3,14 +3,23 @@
   "track_id": "18",
   "slug": "18-system-assurance",
   "title": "Counterexamples, failure attribution and transportability",
-  "status": "planned",
-  "implementation_state": "not_started",
-  "evidence_level": "contracted",
+  "status": "in_progress",
+  "implementation_state": "in_progress",
+  "evidence_level": "hosted_executed",
   "dependencies": [
     "00",
     "14"
   ],
   "issue": 19,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-06",
+  "evidence": [
+    {
+      "commit": "e6cee826778a56e0d7f02afb474440cceef1e977",
+      "command": "Hosted run 47653092717, replay job 146093312800: Python 3.15.2, PYTHONPATH=src python -m iatonoesis.counterexample_pilot and counterexample_followup twice each; cmp both repeated outputs; independently download artifact 15989570869 and verify ZIP and both raw SHA256 digests; exact source/test blobs match receiving tree",
+      "outcome": "pass",
+      "receipt": "research/results/T18.001-receiving-20261206.md",
+      "job": 146093312800,
+      "scope": "Bounded synthetic finite-domain exploratory pilot; matching test-case budgets, exhaustive authored oracle and distinct semantic signatures. No clinical or CQL evidence, independent external reference, matched computational/information cost, or learned-superiority claim."
+    }
+  ]
 }
