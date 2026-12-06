@@ -1,0 +1,19 @@
+# T11.002 / T20.004 — exclusive Choice and differential numerical control
+
+Refs [#12](https://github.com/edithatogo/Iatonoesis/issues/12), [#113](https://github.com/edithatogo/Iatonoesis/issues/113), [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stacked on #122 at `278763a53e5510feb89e6baa62e5e7ddbac895f6`, not a second calibration writer. Integrate #122 first, refresh and retarget this increment then run receiving-main checks. No canonical acceptance proposed.
+
+Reuse existing binary scaffolding's config/identity/strata/attempt counts, reliability and cluster interval helpers. This companion handles exclusive Choice with 2–16 ordered labels, not independent multilabel Choice. Validate finite complete probabilities and sum within 1e-9; normalize accepted distributions; preserve exact zeros; apply temperature in shifted log space. Fit scalar temperature on calibration only; require every label and at least two groups (engineering minimum). The fixed conservative threshold grid is inherited (.5 to 1); no lower threshold or operational point selected. Freeze ordered label and explicitly directional severe error pairs, policy and tuple digest. Severe denominator includes all attempts with true labels appearing on the severe pair list; severe errors count only prespecified accepted wrong pairs. Unavailable and held rows cannot carry a probability. Ties abstain. Classwise reliability, categorical Brier sum, clipped NLL and top-label reliability use scored cases; top ties counted as non-correct (tie-aware diagnostic). Raw and adjusted risk-coverage use identical test rows and group bootstrap draws; not a paired difference interval or simultaneous confidence band. Group/site point summaries are synthetic only. All-attempt denominator and null undefined ratios remain. No source data, model, clinical or release authority.
+
+## Actual isolated local verification
+
+Exact dependency blobs: binary selective assurance e4f554be7f8db5f284f4c1d4bf027ad2e8116cc5; common metrics 0e94270b2a73d2f2dfb2d2acf91b749b3b506c28; run contracts 1dcaccddaeceec89330460f5b67f1bc64803f510. RED missing module; GREEN 24 then 26 new tests. Combined 55 tests passed, 260/260 statements, 0.19 s, Python 3.13.5. `PYTHONPATH=src python -m pytest -q --cov=iatonoesis.selective_choice --cov=iatonoesis.selective_assurance --cov-report=term-missing tests` in isolated exact-source directory (not full checkout).
+
+[Opt-in numerical script](check-selective-numerics.py) and [actual receipt](../../results/benchmarks/selective-numerical-differential-v0.1.0.json): independently compute SciPy softmax and scikit-learn Brier/log-loss and NumPy threshold counts. Two/three/five-class synthetic scores, 120 calibration and 120 test rows per condition, fixed seed. Four-temperature loss grid agrees within 8.89e-16, raw and adjusted Brier within 5.56e-17, multiclass NLL within 2.23e-16; threshold counts exactly match. Tolerance 1e-12. Versions Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0. Actual command `PYTHONPATH=src python research/methods/check-selective-numerics.py`. Optional numerical dependencies are not added to core or public CI. No evidence of actual model utility, independent labels, statistical coverage or calibrated clinical risk. Independent interval validation and actual tuple/task calibration remain open. Direct clone DNS unavailable.
+
+Published tested files must match these Git blobs:
+- `src/iatonoesis/selective_choice.py` — `8645966f8ef01a6d74bb557bd049c52d09c41e75`
+- `tests/test_selective_choice.py` — `bd40494b9a68aeefc06e8cef98dd41a3b92f7b2d`
+- `research/methods/check-selective-numerics.py` — `20e4e5894238ba7992439f2defcc9778f7278fe7`
+- `results/benchmarks/selective-numerical-differential-v0.1.0.json` — `0850e67dee257e9843e0965800d9bf1411cc1ec0`
+
+T00.004 remains partial, T00.005 and T20.004 not accepted. T11.002 bounded software work only. No native execution or receiving registry change.

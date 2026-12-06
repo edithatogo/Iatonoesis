@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "calibration_n": 120,
+      "classes": 2,
+      "max_calibrated_brier_absolute_difference": 0.0,
+      "max_grid_loss_absolute_difference": 8.881784197001252e-16,
+      "max_raw_brier_absolute_difference": 0.0,
+      "nll_absolute_difference": null,
+      "temperature": 4.0,
+      "test_n": 120,
+      "threshold_counts_match": true
+    },
+    {
+      "calibration_n": 120,
+      "classes": 3,
+      "max_calibrated_brier_absolute_difference": 2.7755575615628914e-17,
+      "max_grid_loss_absolute_difference": 4.440892098500626e-16,
+      "max_raw_brier_absolute_difference": 5.551115123125783e-17,
+      "nll_absolute_difference": 2.220446049250313e-16,
+      "temperature": 4.0,
+      "test_n": 120,
+      "threshold_counts_match": true
+    },
+    {
+      "calibration_n": 120,
+      "classes": 5,
+      "max_calibrated_brier_absolute_difference": 2.7755575615628914e-17,
+      "max_grid_loss_absolute_difference": 4.440892098500626e-16,
+      "max_raw_brier_absolute_difference": 2.7755575615628914e-17,
+      "nll_absolute_difference": 2.220446049250313e-16,
+      "temperature": 4.0,
+      "test_n": 120,
+      "threshold_counts_match": true
+    }
+  ],
+  "numpy": "2.3.5",
+  "python": "3.13.5",
+  "schema_version": "0.1.0",
+  "scipy": "1.17.0",
+  "scope": "synthetic_numerical_differential_only",
+  "seed": 17,
+  "sklearn": "1.8.0",
+  "tolerance": 1e-12
+}
