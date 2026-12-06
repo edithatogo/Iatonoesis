@@ -1,0 +1,228 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-X",
+  "scope": "synthetic_engineering_only",
+  "clinical_fit": false,
+  "clinical_pooling_authorised": false,
+  "qualification": "not_admitted",
+  "base_commit": "eac511161a560693c84b7d467d64a8d43922596f",
+  "execution": {
+    "python": "3.13.5",
+    "environment": "Isolated local package; relevant function/constant definitions copied from inspected receiving-main transport, audit, cohort, baseline, metric and assurance modules. Not a full repository checkout; no source access. Exact new source and test hashes below.",
+    "red": "ImportError during pytest collection before module existed",
+    "green": "3 passed in 4.29s; 53/54 statements covered (98% rounded)",
+    "test_command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.hospital_outcomes_partial_pooling --cov-report=term-missing tests/test_hospital_outcomes_partial_pooling.py",
+    "result_command": "PYTHONPATH=src python -m iatonoesis.hospital_outcomes_partial_pooling",
+    "repeat_stdout_sha256": [
+      "399ea1c757cc40550ce6135b6124106d30811df5013ff46c67dddc0c62d03dae",
+      "399ea1c757cc40550ce6135b6124106d30811df5013ff46c67dddc0c62d03dae"
+    ],
+    "file_sha256": {
+      "module": "721db17ac59c53b2584e9b1051052d79be59d354eb5ce5d9c3a4d80030188ac8",
+      "tests": "86f5caa61260a809d932f2fcc6244d0561b6a12f2154609cd1b4129c68ca9eeb"
+    }
+  },
+  "source_families": 3,
+  "groups_per_source": 300,
+  "rows_per_group": 2,
+  "source_offset_scale": 0.5,
+  "shared_l2": 0.01,
+  "offset_l2": 0.04,
+  "development_group_budgets": [
+    30,
+    60
+  ],
+  "calibration_groups": 0,
+  "draws": 100,
+  "macro_source_summary": {
+    "prolonged_stay": {
+      "30": {
+        "local": {
+          "auroc": 0.60756,
+          "brier": 0.246167,
+          "ece": 0.131439
+        },
+        "mixed_complete": {
+          "auroc": 0.601509,
+          "brier": 0.238245,
+          "ece": 0.118168
+        },
+        "mixed_partial": {
+          "auroc": 0.604987,
+          "brier": 0.234417,
+          "ece": 0.113089
+        },
+        "pooled_external": {
+          "auroc": 0.616188,
+          "brier": 0.255176,
+          "ece": 0.173676
+        }
+      },
+      "60": {
+        "local": {
+          "auroc": 0.592213,
+          "brier": 0.23259,
+          "ece": 0.094851
+        },
+        "mixed_complete": {
+          "auroc": 0.635246,
+          "brier": 0.241051,
+          "ece": 0.143686
+        },
+        "mixed_partial": {
+          "auroc": 0.637849,
+          "brier": 0.236775,
+          "ece": 0.131785
+        },
+        "pooled_external": {
+          "auroc": 0.618049,
+          "brier": 0.26033,
+          "ece": 0.172479
+        }
+      }
+    },
+    "readmission": {
+      "30": {
+        "local": {
+          "auroc": 0.657077,
+          "brier": 0.220862,
+          "ece": 0.111049
+        },
+        "mixed_complete": {
+          "auroc": 0.575944,
+          "brier": 0.251894,
+          "ece": 0.123583
+        },
+        "mixed_partial": {
+          "auroc": 0.574414,
+          "brier": 0.256115,
+          "ece": 0.107792
+        },
+        "pooled_external": {
+          "auroc": 0.575448,
+          "brier": 0.25501,
+          "ece": 0.155245
+        }
+      },
+      "60": {
+        "local": {
+          "auroc": 0.635308,
+          "brier": 0.224505,
+          "ece": 0.082138
+        },
+        "mixed_complete": {
+          "auroc": 0.612566,
+          "brier": 0.241307,
+          "ece": 0.117311
+        },
+        "mixed_partial": {
+          "auroc": 0.618461,
+          "brier": 0.236673,
+          "ece": 0.11333
+        },
+        "pooled_external": {
+          "auroc": 0.577161,
+          "brier": 0.258921,
+          "ece": 0.160554
+        }
+      }
+    }
+  },
+  "selected_60_group_paired_intervals_partial_minus_complete": {
+    "prolonged_stay": {
+      "synthetic_1": {
+        "brier": {
+          "difference": 0.00590621532403357,
+          "lower": -0.005983772717666314,
+          "upper": 0.017272198605612243,
+          "valid_draws": 100
+        },
+        "auroc": {
+          "difference": 0.016361416361416414,
+          "lower": 0.00023906287353570033,
+          "upper": 0.0334688022950036,
+          "valid_draws": 100
+        }
+      },
+      "synthetic_2": {
+        "brier": {
+          "difference": -0.005634571627042673,
+          "lower": -0.012165366050073623,
+          "upper": 0.000698077197102992,
+          "valid_draws": 100
+        },
+        "auroc": {
+          "difference": 0.0040000000000000036,
+          "lower": -0.012231404958677694,
+          "upper": 0.01950162513542797,
+          "valid_draws": 100
+        }
+      },
+      "synthetic_3": {
+        "brier": {
+          "difference": -0.013101660377159957,
+          "lower": -0.025992176564056835,
+          "upper": 0.0006637173765699778,
+          "valid_draws": 100
+        },
+        "auroc": {
+          "difference": -0.012550756736803281,
+          "lower": -0.034146341463414664,
+          "upper": 0.005417956656346812,
+          "valid_draws": 100
+        }
+      }
+    },
+    "readmission": {
+      "synthetic_1": {
+        "brier": {
+          "difference": -0.01046323830072765,
+          "lower": -0.020083344047450186,
+          "upper": 0.00008103556648733634,
+          "valid_draws": 100
+        },
+        "auroc": {
+          "difference": 0.006155303030302983,
+          "lower": -0.01579670329670335,
+          "upper": 0.02670089858793323,
+          "valid_draws": 100
+        }
+      },
+      "synthetic_2": {
+        "brier": {
+          "difference": -0.0015094951276254376,
+          "lower": -0.005965331188685974,
+          "upper": 0.003857753685769738,
+          "valid_draws": 100
+        },
+        "auroc": {
+          "difference": 0.017435897435897352,
+          "lower": -0.005630630630630629,
+          "upper": 0.062324929971988796,
+          "valid_draws": 100
+        }
+      },
+      "synthetic_3": {
+        "brier": {
+          "difference": -0.0019283854393463695,
+          "lower": -0.014548137787992244,
+          "upper": 0.011157349210934142,
+          "valid_draws": 100
+        },
+        "auroc": {
+          "difference": -0.005906238464377989,
+          "lower": -0.03142857142857142,
+          "upper": 0.017221584385763433,
+          "valid_draws": 100
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Selected actual aggregate results rounded to six decimal places for macro summaries; full deterministic output regenerable. Same synthetic fixture as previous work, not fresh confirmation.",
+    "Fixed L2 source intercept shrinkage, not estimated random effects. Mixed complete and partial fits use identical development rows and source shares, not zero-shot. No target calibration labels.",
+    "All six target-specific Brier difference intervals include zero; one unadjusted exploratory AUROC interval excludes zero, no multiple-comparison or source-level inference.",
+    "Partial pooling improved macro Brier relative to mixed complete at 60 groups, worsened readmission Brier at 30. Local Brier remains lower at 60 for both outcomes.",
+    "No clinical data processing, pooling approval, model inference calls, new dependencies or canonical acceptance."
+  ]
+}
