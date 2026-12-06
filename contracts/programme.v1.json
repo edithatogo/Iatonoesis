@@ -1955,6 +1955,13 @@
               "outcome": "partial",
               "receipt": "literature/search-protocol-v0.1.0.md",
               "scope": "20 unique PMIDs, zero screened; full taxonomy and retrieval open"
+            },
+            {
+              "commit": "ac1140eb87479aa08bae956368a8f12efde5fc11",
+              "command": "PubMed metadata retrieval of frozen selective-prediction query with publication date 2019/01/01–2026/12/06, relevance pages offsets 0/50, 50+34 results; verify identity, paging and normalized DOI/title collisions; freeze 22 prospective role queries",
+              "outcome": "partial",
+              "receipt": "literature/search-protocol-v0.2.0.md",
+              "scope": "84/84 unique PMIDs, one DOI collision group, no title collision groups; 0 screened; 22 role queries not executed, other databases and full review pending."
             }
           ]
         },
@@ -2221,9 +2228,17 @@
             "T12.001"
           ],
           "issue": 13,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "c9dfdfbaaf9c521953a5e7977ed7dcda66da10c5",
+              "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.workflow_cost --cov-report=term-missing tests/test_workflow_cost.py (18 passed, 53/53 statements); PYTHONPATH=src python -m iatonoesis.workflow_cost twice, byte-identical 45-scenario grid",
+              "outcome": "pass",
+              "receipt": "research/methods/workflow-cost-consequence-v0.1.0.md",
+              "scope": "Bounded synthetic cost-consequence scenario instrument and deterministic sensitivity. 23 lower/22 higher illustrative costs; no empirical health-economic estimates or clinical consequences."
+            }
+          ]
         },
         {
           "id": "T12.003",
@@ -2669,9 +2684,9 @@
         "14"
       ],
       "issue": 19,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "hosted_executed",
       "tasks": [
         {
           "id": "T18.001",
@@ -2684,9 +2699,18 @@
             "T11.001"
           ],
           "issue": 19,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "e6cee826778a56e0d7f02afb474440cceef1e977",
+              "command": "Hosted run 47653092717, replay job 146093312800: Python 3.15.2, PYTHONPATH=src python -m iatonoesis.counterexample_pilot and counterexample_followup twice each; cmp both repeated outputs; independently download artifact 15989570869 and verify ZIP and both raw SHA256 digests; exact source/test blobs match receiving tree",
+              "outcome": "pass",
+              "receipt": "research/results/T18.001-receiving-20261206.md",
+              "job": 146093312800,
+              "scope": "Bounded synthetic finite-domain exploratory pilot; matching test-case budgets, exhaustive authored oracle and distinct semantic signatures. No clinical or CQL evidence, independent external reference, matched computational/information cost, or learned-superiority claim."
+            }
+          ]
         },
         {
           "id": "T18.002",
