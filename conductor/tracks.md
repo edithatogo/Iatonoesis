@@ -1,10 +1,10 @@
 # Conductor tracks
 
-All tracks contracted; no experiments run. [Programme](../contracts/programme.v1.json) and [issue registry](../contracts/project/conductor-issues.v1.json) are authoritative. Task dependencies govern execution.
+Track-level states are summaries; see exact task evidence and historical ledgers. [Programme](../contracts/programme.v1.json) and [issue registry](../contracts/project/conductor-issues.v1.json) are authoritative. Task dependencies govern execution.
 
 | ID | Track | Track dependencies | Task-level cross-track prerequisites | Tasks | Issue | State |
 |---|---|---|---|---:|---|---|
-| 00 | [Research infrastructure](tracks/00-foundation/spec.md) | none | none | 7 | [#1](https://github.com/edithatogo/Iatonoesis/issues/1) | planned |
+| 00 | [Research infrastructure](tracks/00-foundation/spec.md) | none | none | 7 | [#1](https://github.com/edithatogo/Iatonoesis/issues/1) | in_progress (2/7 engineering tasks accepted) |
 | 01 | [Layout-aware document readers](tracks/01-layout-readers/spec.md) | T00 (#1) | T00 (#1), T11 (#12), T14 (#15) | 13 | [#2](https://github.com/edithatogo/Iatonoesis/issues/2) | planned |
 | 02 | [Extractive taggers](tracks/02-extractive-taggers/spec.md) | T00 (#1) | T00 (#1), T11 (#12), T14 (#15) | 13 | [#3](https://github.com/edithatogo/Iatonoesis/issues/3) | planned |
 | 03 | [Graph models](tracks/03-graph-models/spec.md) | T00 (#1) | T00 (#1), T11 (#12), T14 (#15) | 13 | [#4](https://github.com/edithatogo/Iatonoesis/issues/4) | planned |

@@ -3,11 +3,27 @@
   "track_id": "00",
   "slug": "00-foundation",
   "title": "Research infrastructure",
-  "status": "planned",
-  "implementation_state": "not_started",
-  "evidence_level": "contracted",
+  "status": "in_progress",
+  "implementation_state": "in_progress",
+  "evidence_level": "hosted_executed",
   "dependencies": [],
   "issue": 1,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-06",
+  "evidence": [
+    {
+      "commit": "2a792fbdd23f7ad41366f2ed6d999c5df2d1e51c",
+      "command": "GitHub REST GET branches/main, git/trees/<commit>?recursive=1, workflow status, check-runs and job log audit; verify PR #112 required checks and receiving main",
+      "outcome": "pass",
+      "receipt": "conductor/tracks/00-foundation/evidence-reconciliation-20261206.md",
+      "scope": "bounded repository and provider-status reconciliation; unobserved controls retained"
+    },
+    {
+      "commit": "2a792fbdd23f7ad41366f2ed6d999c5df2d1e51c",
+      "command": "python -m pytest --cov --cov-report=xml && python -m iatonoesis validate && python -m iatonoesis ready",
+      "outcome": "pass",
+      "receipt": "conductor/tracks/00-foundation/evidence-reconciliation-20261206.md",
+      "job": 145954906801,
+      "scope": "12 executed run-contract tests; structural schema only"
+    }
+  ]
 }

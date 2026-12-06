@@ -1,15 +1,15 @@
 # T00 — Research infrastructure
 
-Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; canonical [programme](../../../contracts/programme.v1.json). Cross-track prerequisites: none. Downstream consumers: T01 (#2), T02 (#3), T03 (#4), T04 (#5), T05 (#6), T06 (#7), T07 (#8), T08 (#9), T09 (#10), T10 (#11), T11 (#12), T12 (#13), T13 (#14), T14 (#15), T15 (#16), T16 (#17), T17 (#18), T18 (#19), T19 (#20). [Roadmap](../../roadmap.md).
+Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; canonical [programme](../../../contracts/programme.v1.json). Cross-track prerequisites: none. Downstream consumers: T01 (#2), T02 (#3), T03 (#4), T04 (#5), T05 (#6), T06 (#7), T07 (#8), T08 (#9), T09 (#10), T10 (#11), T11 (#12), T12 (#13), T13 (#14), T14 (#15), T15 (#16), T16 (#17), T17 (#18), T18 (#19), T19 (#20), T20 (#113). [Roadmap](../../roadmap.md).
 
-- [ ] **T00.001** — Reconcile starter, gitlink, community policy and solo-maintainer settings (#1)
+- [x] **T00.001** — Reconcile starter, gitlink, community policy and solo-maintainer settings (#1)
   - Depends on: none.
   - Accept: Verify exact gitlink, provider status, actual protected checks, audit receipt; record unobserved settings.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
-- [ ] **T00.002** — Define experiment/data/result contracts and validation (#1)
+  - Evidence: [6 December reconciliation](evidence-reconciliation-20261206.md), `2a792fbdd23f7ad41366f2ed6d999c5df2d1e51c`; bounded repository and provider-status reconciliation; unobserved controls retained.
+- [x] **T00.002** — Define experiment/data/result contracts and validation (#1)
   - Depends on: T00.001.
   - Accept: Schema rejects missing provenance, unknown state, inconsistent metric denominator and leakage.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [6 December reconciliation](evidence-reconciliation-20261206.md), `2a792fbdd23f7ad41366f2ed6d999c5df2d1e51c`; 12 executed run-contract tests; structural schema only.
 - [ ] **T00.003** — Build deterministic run harness and synthetic dataset manifest (#1)
   - Depends on: T00.002.
   - Accept: Two same-seed runs produce identical canonical outputs; record hash, runtime, failures.
@@ -42,3 +42,7 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 ## Observation and simulation evidence (not accepted)
 
 [Evidence addendum](../../research-evidence-20261126-observation-simulation.md). T00: exact-head #63/#71 and receiving-main checks, administrative protection still unconfigured. Canonical task states unchanged.
+
+## 6 December evidence reconciliation
+
+[Exact audit and execution receipts](evidence-reconciliation-20261206.md): T00.001 and .002 accepted for their stated engineering scope. T00.003–.007 remain open. This is not model, dataset or clinical qualification. Historical administrative blocks are retained above as historical observations, not current state.
