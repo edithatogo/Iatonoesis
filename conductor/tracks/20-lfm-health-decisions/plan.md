@@ -71,3 +71,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
   - Depends on: T20.001, T20.002, T20.004, T00.006, T14.004.
   - Accept: After explicit native-execution admission and local immutable snapshot verification, run one bounded synthetic Choice probe, then matched rights-cleared text development/calibration comparison with deterministic and conventional controls; freeze thresholds, assess on untouched holdout only after adaptation decision is fixed, or reserve separate final holdout for optional adaptation. Record complete attempt/abstention, calibration, latency and memory receipts; stop or advance per prespecified harm/coverage/resource margins. Images, LFM3 and other candidates separate optional arms.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+
+## T20.001 runtime readiness follow-up — 6 December
+
+[Exact source and negative environment receipt](runtime-preflight-20261206.md). B07 full-snapshot integrity is received; no retained weights or native execution. Current 4 GiB CPU executor and absent compatible runtime block native loading; no connected owner device. Licence-use, dependency/security and enforced local isolation remain open. T20.009 producer fixture received via #116; shared receiver allocation and independent controls still pending. No canonical task acceptance or activation.

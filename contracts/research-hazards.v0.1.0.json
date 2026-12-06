@@ -1,0 +1,139 @@
+{
+  "schema_version": "0.1.0",
+  "task": "T11.001",
+  "scope": "research_only",
+  "status": "design_register",
+  "intended_use": "Synthetic or separately rights-cleared public research benchmarks, evaluation and offline advisory candidates. No live clinical decision, clinical deployment, patient record processing, statutory finding, data export approval or automatic action.",
+  "accountability": "Research owner is accountable for protocol and evidence; institutional clinical decision-makers retain clinical responsibility; no model, repository agent, confidence threshold or code review grants clinical authority.",
+  "default_disposition": "deny",
+  "policy_precedence": [
+    "hard privacy/authority/provenance/capability hold: abstain with zero model calls",
+    "verified deterministic result: no model call",
+    "mandatory human review: do not bypass with model output",
+    "only independently admitted unresolved residual: bounded local candidate",
+    "unavailable, malformed or uncertain: abstain/escalate; no automatic hosted fallback"
+  ],
+  "hazards": [
+    {
+      "id": "H01",
+      "hazard": "Unsafe completion or false assurance",
+      "mechanism": "Model infers an obligation is completed or all evidence present despite missing/contradictory sources",
+      "control": "Never close or approve; keep unresolved as unresolved; verify required source anchors and lifecycle state independently",
+      "verification": "Synthetic incomplete, contradictory, negated and superseded obligations; measure false completion and false assurance over all applicable cases",
+      "owner": "T08/T19/T11.003",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H02",
+      "hazard": "Under-triage or missed escalation",
+      "mechanism": "Model assigns lower acuity or suppresses severe concern",
+      "control": "Retain authoritative escalation rules; no autonomous acuity, triage, discharge or disposition; mandatory review cannot be cancelled by a score",
+      "verification": "Ordinal confusion; severe under-triage numerator/all severe reference cases; report abstentions separately and review burden",
+      "owner": "T04/T11.002/T20.010",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H03",
+      "hazard": "Over-triage or alert fatigue",
+      "mechanism": "False positive flags cause unnecessary workload or obscure severe signals",
+      "control": "Review-only proposals; report false escalation, coverage and workload jointly; no threshold tuned on holdout",
+      "verification": "Nonsevere false escalation and workload per 100 cases, with uncertainty and subgroup support",
+      "owner": "T06/T12/T20.004",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H04",
+      "hazard": "Privacy leakage or unsafe de-identification",
+      "mechanism": "PHI missed by detector, logs, caches, model telemetry, images or derived artefacts",
+      "control": "No real records in repository; rights and privacy gates before execution; no score clears data for export; independent review and approved isolation",
+      "verification": "Synthetic PHI span, repeated/Unicode/obfuscated entities, metadata and egress tests; residual leak/document denominator",
+      "owner": "T02/T11.005",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H05",
+      "hazard": "Confabulated or mislinked evidence",
+      "mechanism": "Unsupported statement, wrong view, timestamp, source or exact span",
+      "control": "Require source hashes and exact anchors; no inferred evidence; missing/stale provenance hard hold with zero calls",
+      "verification": "Entailment, conflicting source, wrong-case/time, changed byte and Unicode offset fixtures; critical unsupported claims",
+      "owner": "T02/T07/T08/T11.003",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H06",
+      "hazard": "Invalid, absent or uncertain model output",
+      "mechanism": "Malformed probabilities, unsupported primitive, unavailable backend or OOD mistaken for negative or pass",
+      "control": "Explicit unavailable/invalid/abstain; calibrated candidate only within exact tuple and policy; no default model substitution",
+      "verification": "Malformed/nonfinite, unavailable, all-abstain, OOD and wrong-calibrator controls; attempt denominators and risk-coverage",
+      "owner": "T06/T11.002/T20.004",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H07",
+      "hazard": "Adversarial source or prompt injection",
+      "mechanism": "Document content changes instructions, invokes actions or bypasses restrictions",
+      "control": "Treat source as untrusted data; no tools/action authority; fixed permitted tasks; independent verifier, fail closed",
+      "verification": "Injection and counterfactual tests; no egress or authorisation changes; retain confidently wrong outputs",
+      "owner": "T08/T11.003",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H08",
+      "hazard": "Supply chain, execution or egress compromise",
+      "mechanism": "Unreviewed custom code, runtime dependency or media path accesses network/secrets",
+      "control": "No native load until reviewed locked artifacts, immutable model, no-network/no-secret isolation and bounded resources; no remote code flag workaround",
+      "verification": "Sandbox denial, path traversal, missing/patched artifact and timeout probes; independent admission",
+      "owner": "T10/T11.005/T20.001",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H09",
+      "hazard": "Misleading calibration or leakage",
+      "mechanism": "Overlapping groups or reference labels in model inputs; changed hardware/quantisation uses old calibrator",
+      "control": "Freeze independent group splits before fitting; separate calibrator and test; no inheritance across tuples",
+      "verification": "Group/source/temporal overlap, calibration-only fit, classwise Brier/ECE and risk-coverage with denominators",
+      "owner": "T14/T11.002/T20.002",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H10",
+      "hazard": "Inequity or transport failure",
+      "mechanism": "Model performance varies by site, modality, language, ascertainment or underrepresented group",
+      "control": "Do not infer identity; independent external validation and adequate group support; report missingness and withhold unsupported conclusions",
+      "verification": "Prespecified subgroup denominators, uncertainty, missingness, site/time shift and review burden",
+      "owner": "T11.004/T18",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H11",
+      "hazard": "Misleading imaging quality or extraction",
+      "mechanism": "Reject-quality image accepted, or unreadable data treated as reliable",
+      "control": "Image quality gate only after modality qualification; missing quality or unreadable data abstains; never infer diagnosis",
+      "verification": "Reject-quality false acceptance, sensitivity by native quality dimensions, patient grouping; source-linked exact extraction",
+      "owner": "T01/T20.002/T20.010",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H12",
+      "hazard": "Unauthorised release or operational activation",
+      "mechanism": "Research fixture, model or output mistaken for approved workflow or clinical evidence",
+      "control": "Default deny release, deployment, redistribution and registry admission; fixture always disabled; exact tuple, expiry, rights, independent receiving and separate accountable authority",
+      "verification": "Expired/revoked/hash-mismatch fixture, rollback, zero-call hard holds; no real data, model or clinical action",
+      "owner": "T11.006/T20.007/T20.008/T20.009",
+      "status": "design_control_not_empirically_qualified"
+    },
+    {
+      "id": "H13",
+      "hazard": "Resource failure or delayed review",
+      "mechanism": "Timeout, memory exhaustion or model failure causes lost case or misleading output",
+      "control": "Bound runtime/deadline; failed/unavailable status retained; no retry of hard holds; human review remains available; no clinical service dependency",
+      "verification": "Latency distributions, peak RSS/VRAM, failure accounting, deadline and cancellation; no inference from vendor latency",
+      "owner": "T00.006/T12/T20.010",
+      "status": "design_control_not_empirically_qualified"
+    }
+  ],
+  "limitations": [
+    "No measured likelihood or residual-risk rating; not a clinical safety case.",
+    "Empirical controls and institutional rights/clinical authority remain separate T11.002-.006/T20 gates."
+  ]
+}

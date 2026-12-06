@@ -58,3 +58,7 @@ Issue [#12](https://github.com/edithatogo/Iatonoesis/issues/12). Stable task IDs
 ### B07-J actual full Liquid snapshot integrity (not admitted)
 
 [Decision contract v0.5.0](../../../contracts/b07-decision.v0.5.0.json), [actual integrity receipt](../../../results/benchmarks/b07-d1-full-snapshot-actual-v0.1.0.json). Explicit one-time execution draft [#110](https://github.com/edithatogo/Iatonoesis/pull/110), closed unmerged; run [47593261069](https://github.com/edithatogo/Iatonoesis/actions/runs/47593261069) passed with 36 members / 3,854,728,008 bytes; actual safetensors and tokenizer payloads match pinned SHA-256. Independently verified aggregate ZIP and JSON digest; no retained snapshot or model code import. Receiving main manual-only workflow unchanged. Native runtime packages absent on runner; fresh snapshot, package lock, security/isolation, applicable licence/use and resource qualification still required. No native inference, clinical fit or canonical acceptance.
+
+### T11.001 hazard register preparation — 6 December
+
+[Hazard design and intended-use boundaries](hazard-register-20261206.md), [machine-readable register](../../../contracts/research-hazards.v0.1.0.json). Explicit clinical responsibility, no live decisions, unsafe completion/under-triage controls, and eleven other risk domains; design only. Canonical T11.001 acceptance remains a separate receiving decision after exact-head validation. No empirically qualified control or residual-risk acceptance.
