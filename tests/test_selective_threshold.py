@@ -232,3 +232,13 @@ def test_nonobject_policy_rejected():
     rows, _, binding, criteria = fixture()
     with pytest.raises(ValueError, match='policy fields'):
         select((rows, [], binding, criteria))
+
+
+def test_reproduction_rejects_json_type_aliases():
+    f = fixture(); f[1]['temperature'] = True
+    with pytest.raises(ValueError, match='policy reproduction'):
+        select(f)
+    f = bound_fixture(); selection = freeze_bound_selection(f)
+    selection['clinical_eligible'] = 0
+    with pytest.raises(ValueError, match='selection reproduction'):
+        bound_report(f, selection)

@@ -60,7 +60,7 @@ def select_threshold(rows, policy, binding, criteria, *, tuple_sha256, data_clas
             return choice._counts(rs, ps, threshold, {tuple(p) for p in pairs})
     if canonical_sha256(rows) != policy.get('calibration_sha256'):
         raise ValueError('calibration rows digest mismatch')
-    if reproduced != policy:
+    if canonical_sha256(reproduced) != expected_policy_sha256:
         raise ValueError('policy reproduction mismatch')
     if (type(binding) is not dict or set(binding) != BINDING_FIELDS
             or binding['partition'] != 'calibration' or binding['expected_cases'] != len(rows)
@@ -119,7 +119,7 @@ def evaluate_selected(data, inputs, references, ledger, calibration_records, tes
                                   expected_policy_sha256=binding_pins['expected_policy_sha256'],
                                   expected_binding_sha256=binding_pins['expected_calibration_binding_sha256'],
                                   expected_criteria_sha256=expected_criteria_sha256)
-    if reproduced != selection:
+    if canonical_sha256(reproduced) != expected_selection_sha256:
         raise ValueError('selection reproduction mismatch')
     threshold = selection['selected_threshold']
     if threshold is None:
