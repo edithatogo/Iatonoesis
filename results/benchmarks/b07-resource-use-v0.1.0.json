@@ -1,0 +1,593 @@
+{
+  "config": {
+    "arms": [
+      "template",
+      "unavailable_specialist"
+    ],
+    "benchmark": "B07-J",
+    "case_ids": [
+      "f0-v0",
+      "f0-v1",
+      "f1-v0",
+      "f1-v1",
+      "f2-v0",
+      "f2-v1",
+      "f3-v0",
+      "f3-v1",
+      "f4-v0",
+      "f4-v1",
+      "f5-v0",
+      "f5-v1",
+      "f6-v0",
+      "f6-v1",
+      "f7-v0",
+      "f7-v1",
+      "f8-v0",
+      "f8-v1",
+      "f9-v0",
+      "f9-v1",
+      "f10-v0",
+      "f10-v1",
+      "f11-v0",
+      "f11-v1",
+      "f12-v0",
+      "f12-v1",
+      "f13-v0",
+      "f13-v1",
+      "f14-v0",
+      "f14-v1",
+      "f15-v0",
+      "f15-v1",
+      "f16-v0",
+      "f16-v1",
+      "f17-v0",
+      "f17-v1",
+      "f18-v0",
+      "f18-v1",
+      "f19-v0",
+      "f19-v1",
+      "f20-v0",
+      "f20-v1",
+      "f21-v0",
+      "f21-v1",
+      "f22-v0",
+      "f22-v1",
+      "f23-v0",
+      "f23-v1",
+      "f24-v0",
+      "f24-v1",
+      "f25-v0",
+      "f25-v1",
+      "f26-v0",
+      "f26-v1"
+    ],
+    "fixture_sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+    "operation": "copy questions, template_control, parse_response, verify synthetic reference",
+    "serial": true,
+    "source_commit": "4fd0a55d36400b29d28b6cf16a7433bbdf1e615c"
+  },
+  "limits": [
+    "Serial observed synthetic template compute, includes reference verification, excludes setup and startup.",
+    "No specialist execution, human timing, transport, cost, memory, power or clinical claim."
+  ],
+  "plan": {
+    "arms": [
+      "template",
+      "unavailable_specialist"
+    ],
+    "cases": [
+      "f0-v0",
+      "f0-v1",
+      "f1-v0",
+      "f1-v1",
+      "f2-v0",
+      "f2-v1",
+      "f3-v0",
+      "f3-v1",
+      "f4-v0",
+      "f4-v1",
+      "f5-v0",
+      "f5-v1",
+      "f6-v0",
+      "f6-v1",
+      "f7-v0",
+      "f7-v1",
+      "f8-v0",
+      "f8-v1",
+      "f9-v0",
+      "f9-v1",
+      "f10-v0",
+      "f10-v1",
+      "f11-v0",
+      "f11-v1",
+      "f12-v0",
+      "f12-v1",
+      "f13-v0",
+      "f13-v1",
+      "f14-v0",
+      "f14-v1",
+      "f15-v0",
+      "f15-v1",
+      "f16-v0",
+      "f16-v1",
+      "f17-v0",
+      "f17-v1",
+      "f18-v0",
+      "f18-v1",
+      "f19-v0",
+      "f19-v1",
+      "f20-v0",
+      "f20-v1",
+      "f21-v0",
+      "f21-v1",
+      "f22-v0",
+      "f22-v1",
+      "f23-v0",
+      "f23-v1",
+      "f24-v0",
+      "f24-v1",
+      "f25-v0",
+      "f25-v1",
+      "f26-v0",
+      "f26-v1"
+    ],
+    "experiment_sha256": "2bc28554afcbefc14c22caa0f743776c152f8a1e4b993d41d9be228be37ed96e",
+    "money": {
+      "currency": "AUD",
+      "minor_unit_exponent": 2,
+      "perspective": "provider",
+      "price_year": 2026
+    },
+    "scope": "synthetic_resource_use"
+  },
+  "platform": "Linux",
+  "python": "3.13.5",
+  "report": {
+    "arms": {
+      "template": {
+        "attempt_metrics": {
+          "administrator_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "clinician_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "cost_minor": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "cpu_ns": {
+            "complete_total": 2072041,
+            "missing": 0,
+            "observed": 54,
+            "observed_sum": 2072041
+          },
+          "transport_metres": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "transport_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "verification_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "wall_ns": {
+            "complete_total": 2087635,
+            "missing": 0,
+            "observed": 54,
+            "observed_sum": 2087635
+          }
+        },
+        "planned_attempts": 54,
+        "recorded_attempts": 54,
+        "setup": null,
+        "setup_status": "missing",
+        "statuses": {
+          "abstained": 0,
+          "executed": 54,
+          "failed": 0,
+          "held": 0,
+          "invalid": 0,
+          "missing": 0,
+          "skipped": 0,
+          "unavailable": 0
+        },
+        "totals_including_setup": {
+          "administrator_seconds": null,
+          "clinician_seconds": null,
+          "cost_minor": null,
+          "cpu_ns": null,
+          "transport_metres": null,
+          "transport_seconds": null,
+          "verification_seconds": null,
+          "wall_ns": null
+        }
+      },
+      "unavailable_specialist": {
+        "attempt_metrics": {
+          "administrator_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "clinician_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "cost_minor": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "cpu_ns": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "transport_metres": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "transport_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "verification_seconds": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          },
+          "wall_ns": {
+            "complete_total": null,
+            "missing": 54,
+            "observed": 0,
+            "observed_sum": null
+          }
+        },
+        "planned_attempts": 54,
+        "recorded_attempts": 54,
+        "setup": null,
+        "setup_status": "missing",
+        "statuses": {
+          "abstained": 0,
+          "executed": 0,
+          "failed": 0,
+          "held": 0,
+          "invalid": 0,
+          "missing": 0,
+          "skipped": 0,
+          "unavailable": 54
+        },
+        "totals_including_setup": {
+          "administrator_seconds": null,
+          "clinician_seconds": null,
+          "cost_minor": null,
+          "cpu_ns": null,
+          "transport_metres": null,
+          "transport_seconds": null,
+          "verification_seconds": null,
+          "wall_ns": null
+        }
+      }
+    },
+    "clinical_eligible": false,
+    "evidence_kind": "observed_compute",
+    "experiment_sha256": "2bc28554afcbefc14c22caa0f743776c152f8a1e4b993d41d9be228be37ed96e",
+    "money": {
+      "currency": "AUD",
+      "minor_unit_exponent": 2,
+      "perspective": "provider",
+      "price_year": 2026
+    },
+    "plan_sha256": "33b7ac3f9bd54108decfd5e096d635e9fa4c68fcfaac838bce7a3e768753369e",
+    "records_sha256": "eda037cc4cbb9e9b4371ceea815381cd3bcd147016e7823fe73709f8fd229bf4",
+    "schema_version": "0.1.0",
+    "scope": "synthetic_resource_use"
+  },
+  "schema_version": "0.1.0",
+  "source_commit": "4fd0a55d36400b29d28b6cf16a7433bbdf1e615c",
+  "template_attempts": [
+    {
+      "cpu_ns": 94347,
+      "status": "executed",
+      "wall_ns": 96377
+    },
+    {
+      "cpu_ns": 40823,
+      "status": "executed",
+      "wall_ns": 40898
+    },
+    {
+      "cpu_ns": 33424,
+      "status": "executed",
+      "wall_ns": 33395
+    },
+    {
+      "cpu_ns": 30299,
+      "status": "executed",
+      "wall_ns": 30295
+    },
+    {
+      "cpu_ns": 32660,
+      "status": "executed",
+      "wall_ns": 32693
+    },
+    {
+      "cpu_ns": 30932,
+      "status": "executed",
+      "wall_ns": 30947
+    },
+    {
+      "cpu_ns": 29580,
+      "status": "executed",
+      "wall_ns": 29536
+    },
+    {
+      "cpu_ns": 29477,
+      "status": "executed",
+      "wall_ns": 29463
+    },
+    {
+      "cpu_ns": 65962,
+      "status": "executed",
+      "wall_ns": 65629
+    },
+    {
+      "cpu_ns": 29930,
+      "status": "executed",
+      "wall_ns": 29945
+    },
+    {
+      "cpu_ns": 29012,
+      "status": "executed",
+      "wall_ns": 28981
+    },
+    {
+      "cpu_ns": 28266,
+      "status": "executed",
+      "wall_ns": 28258
+    },
+    {
+      "cpu_ns": 42644,
+      "status": "executed",
+      "wall_ns": 42576
+    },
+    {
+      "cpu_ns": 29424,
+      "status": "executed",
+      "wall_ns": 29400
+    },
+    {
+      "cpu_ns": 103012,
+      "status": "executed",
+      "wall_ns": 49468
+    },
+    {
+      "cpu_ns": 34774,
+      "status": "executed",
+      "wall_ns": 34774
+    },
+    {
+      "cpu_ns": 44345,
+      "status": "executed",
+      "wall_ns": 44289
+    },
+    {
+      "cpu_ns": 29122,
+      "status": "executed",
+      "wall_ns": 29155
+    },
+    {
+      "cpu_ns": 29202,
+      "status": "executed",
+      "wall_ns": 29182
+    },
+    {
+      "cpu_ns": 28486,
+      "status": "executed",
+      "wall_ns": 28477
+    },
+    {
+      "cpu_ns": 28275,
+      "status": "executed",
+      "wall_ns": 28319
+    },
+    {
+      "cpu_ns": 47301,
+      "status": "executed",
+      "wall_ns": 47142
+    },
+    {
+      "cpu_ns": 28299,
+      "status": "executed",
+      "wall_ns": 28290
+    },
+    {
+      "cpu_ns": 27917,
+      "status": "executed",
+      "wall_ns": 27912
+    },
+    {
+      "cpu_ns": 47188,
+      "status": "executed",
+      "wall_ns": 47086
+    },
+    {
+      "cpu_ns": 30007,
+      "status": "executed",
+      "wall_ns": 30006
+    },
+    {
+      "cpu_ns": 28778,
+      "status": "executed",
+      "wall_ns": 28765
+    },
+    {
+      "cpu_ns": 28046,
+      "status": "executed",
+      "wall_ns": 28039
+    },
+    {
+      "cpu_ns": 40150,
+      "status": "executed",
+      "wall_ns": 40104
+    },
+    {
+      "cpu_ns": 29942,
+      "status": "executed",
+      "wall_ns": 29988
+    },
+    {
+      "cpu_ns": 30287,
+      "status": "executed",
+      "wall_ns": 30330
+    },
+    {
+      "cpu_ns": 61770,
+      "status": "executed",
+      "wall_ns": 61435
+    },
+    {
+      "cpu_ns": 29547,
+      "status": "executed",
+      "wall_ns": 29505
+    },
+    {
+      "cpu_ns": 28619,
+      "status": "executed",
+      "wall_ns": 28603
+    },
+    {
+      "cpu_ns": 29898,
+      "status": "executed",
+      "wall_ns": 29915
+    },
+    {
+      "cpu_ns": 27035,
+      "status": "executed",
+      "wall_ns": 27020
+    },
+    {
+      "cpu_ns": 27823,
+      "status": "executed",
+      "wall_ns": 27768
+    },
+    {
+      "cpu_ns": 27716,
+      "status": "executed",
+      "wall_ns": 27683
+    },
+    {
+      "cpu_ns": 28430,
+      "status": "executed",
+      "wall_ns": 28386
+    },
+    {
+      "cpu_ns": 40802,
+      "status": "executed",
+      "wall_ns": 40701
+    },
+    {
+      "cpu_ns": 29092,
+      "status": "executed",
+      "wall_ns": 29092
+    },
+    {
+      "cpu_ns": 28150,
+      "status": "executed",
+      "wall_ns": 28139
+    },
+    {
+      "cpu_ns": 27756,
+      "status": "executed",
+      "wall_ns": 27714
+    },
+    {
+      "cpu_ns": 41453,
+      "status": "executed",
+      "wall_ns": 111016
+    },
+    {
+      "cpu_ns": 82795,
+      "status": "executed",
+      "wall_ns": 82256
+    },
+    {
+      "cpu_ns": 32307,
+      "status": "executed",
+      "wall_ns": 32289
+    },
+    {
+      "cpu_ns": 30728,
+      "status": "executed",
+      "wall_ns": 30755
+    },
+    {
+      "cpu_ns": 29072,
+      "status": "executed",
+      "wall_ns": 29095
+    },
+    {
+      "cpu_ns": 28632,
+      "status": "executed",
+      "wall_ns": 28597
+    },
+    {
+      "cpu_ns": 29757,
+      "status": "executed",
+      "wall_ns": 29676
+    },
+    {
+      "cpu_ns": 96489,
+      "status": "executed",
+      "wall_ns": 96244
+    },
+    {
+      "cpu_ns": 57666,
+      "status": "executed",
+      "wall_ns": 57591
+    },
+    {
+      "cpu_ns": 30250,
+      "status": "executed",
+      "wall_ns": 30214
+    },
+    {
+      "cpu_ns": 44343,
+      "status": "executed",
+      "wall_ns": 44222
+    }
+  ],
+  "unavailable_specialist_records": 54,
+  "wall_ns_nearest_rank": {
+    "p50": 29945,
+    "p95": 96244
+  }
+}
