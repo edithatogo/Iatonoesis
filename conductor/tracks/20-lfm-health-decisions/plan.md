@@ -100,3 +100,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 ## Calibration-only threshold follow-up
 
 [Actual engineering receipt](../../../research/methods/selective-threshold-protocol-v0.1.0.md). Prespecified candidate margins and group support, freeze selection without test-based tuning, explicit no-candidate, preserve adverse test results. T20.004 bounded acceptance; T20.010 retains all external reference/runtime/tuple gates. No clinical threshold selected.
+
+## Resource-use measurement follow-up
+
+[Shared T12.001 instrument](../../../research/methods/resource-use-instrument-v0.1.0.md) and [B07 synthetic CPU receipt](../../../results/benchmarks/b07-resource-use-v0.1.0.json) provide complete planned attempt/resource denominators and separate missing setup/human/cost/transport quantities. Reuse for future matched comparisons, with exact-tuple native resources independently measured after admission. Template timings do not qualify d1 or predict clinical workflow savings. T20.010 prerequisites unchanged.

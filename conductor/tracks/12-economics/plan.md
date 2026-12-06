@@ -2,10 +2,10 @@
 
 Issue [#13](https://github.com/edithatogo/Iatonoesis/issues/13). Stable task IDs; canonical [programme](../../../contracts/programme.v1.json). Cross-track prerequisites: T00 (#1), T16 (#17), T17 (#18). Downstream consumers: T13 (#14), T14 (#15). [Roadmap](../../roadmap.md).
 
-- [ ] **T12.001** — Create resource-use instrument (#13)
+- [x] **T12.001** — Create resource-use instrument (#13)
   - Depends on: T00.002.
   - Accept: Measure clinician/administrator time, cost, compute, verification burden and transport separately.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Resource-use instrument and actual synthetic compute receipt](../../../research/methods/resource-use-instrument-v0.1.0.md), `68f331f84ee147b41a43260b42013ae0a5bf82fb`; 17 local tests, 69/69 statements, 54 measured template and 54 unavailable specialist cases. Accepted only for bounded engineering after protected integration; no human measurement or health-economic benefit inferred.
 - [ ] **T12.002** — Specify cost-consequence and workload scenarios (#13)
   - Depends on: T12.001.
   - Accept: Conventional vs assisted workflow, uncertainty and sensitivity; simulated effects labelled.
@@ -30,3 +30,7 @@ Issue [#13](https://github.com/edithatogo/Iatonoesis/issues/13). Stable task IDs
 ### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
 
 [Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T12.001/.002/.005: optional LOS, utilisation, expenditure and resource outcomes; harmonise currency, price year and perspective, separate charges from costs and observed utilisation from causal benefit. Independent intervention evidence required for policy or economic benefit claims. Canonical task states unchanged.
+
+## 6 December instrument reconciliation
+
+[Versioned measurement instrument](../../../research/methods/resource-use-instrument-v0.1.0.md) implements the bounded synthetic capture missing from the historical prospective draft above. T12.001 accepted for software/instrument only; actual local time-and-motion and service/resource/transport studies remain held. T12.002 becomes dependency-ready; T14.003 retains T14.002 and T00.005. Preserve the previous post-hoc whole-bundle receipt and its limits.
