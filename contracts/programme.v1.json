@@ -156,7 +156,15 @@
           "issue": 1,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "92f77cedd7470d5056c93e9cc44bfc9a184b2bf4",
+              "command": "Inspect exact receiving CatBoost/TabICL/TabPFN native receipts and B07 workflow sources; four old automatic triggers rejected, six proposed/unchanged manual-only configurations passed static checks, ordinary CI trigger unchanged",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/00-foundation/b07-runtime-reconciliation-20261206.md",
+              "scope": "Historical CPU execution evidence and explicit-dispatch boundary; no new native model or data execution. Complete artifact lock, observed memory/latency budget, rights/use and OS isolation still held."
+            }
+          ]
         },
         {
           "id": "T00.007",
@@ -1814,9 +1822,9 @@
         "00"
       ],
       "issue": 10,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "hosted_executed",
       "tasks": [
         {
           "id": "T09.001",
@@ -1827,9 +1835,18 @@
             "T00.002"
           ],
           "issue": 10,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "4703136fa16d342e5cebca11f8efb3b35ba80a50",
+              "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.component_contracts --cov-report=term-missing tests/test_component_contracts.py (44 passed, 69/69 statements); exact source/test Git blobs verified; hosted CI run 47654999350 job 146099284102 (734 passed, 6 skipped; programme validation and readiness passed)",
+              "outcome": "pass",
+              "receipt": "contracts/component-exchange.v0.1.0.md",
+              "job": 146099284102,
+              "scope": "Bounded versioned synthetic component request/result structural schema, exact identity binding and abstention propagation only; no source-byte proof, dispatch, clinical or integrated workflow qualification."
+            }
+          ]
         },
         {
           "id": "T09.002",
@@ -1962,6 +1979,13 @@
               "outcome": "partial",
               "receipt": "literature/search-protocol-v0.2.0.md",
               "scope": "84/84 unique PMIDs, one DOI collision group, no title collision groups; 0 screened; 22 role queries not executed, other databases and full review pending."
+            },
+            {
+              "commit": "427d770bf797aa2125ee3fd1889ab5e021e71af6",
+              "command": "Retrieve 10 exact PubMed PMIDs, verify no missing or clipped abstract fields, single-reviewer title/abstract screen with candidate role and limitation mapping, verify all 84 frozen retrieval identities",
+              "outcome": "partial",
+              "receipt": "literature/search-screening-v0.3.0.md",
+              "scope": "10 screened, 10 full-text candidates, 74 unscreened, 0 full text assessed/included; one DOI collision unresolved, no independent review, rights or systematic completeness."
             }
           ]
         },
@@ -2292,9 +2316,9 @@
         "00"
       ],
       "issue": 14,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "hosted_executed",
       "tasks": [
         {
           "id": "T13.001",
@@ -2305,9 +2329,17 @@
             "T00.002"
           ],
           "issue": 14,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "5c73832b4a8cc3e3fe0a59c7451995be357a239c",
+              "command": "Remote exact-revision registry re-read; verify 43 unique IDs, 38 canonical application IDs and 22 role IDs, original classifications, typed source/scope/gates and five pinned observed source blobs; original #140 CI/privacy/community/Codecov patch passed",
+              "outcome": "pass",
+              "receipt": "research/publication/claim-registry-v0.1.0.md",
+              "scope": "Bounded initial machine-readable claim register; no primary-source capability confirmation, scientific admission, publication or novelty claim."
+            }
+          ]
         },
         {
           "id": "T13.002",
@@ -2835,6 +2867,13 @@
               "outcome": "partial",
               "receipt": "conductor/tracks/20-lfm-health-decisions/runtime-preflight-20261206.md",
               "scope": "snapshot integrity received; native runtime, licence-use decision, dependencies and isolation remain unresolved"
+            },
+            {
+              "commit": "92f77cedd7470d5056c93e9cc44bfc9a184b2bf4",
+              "command": "Inspect exact receiving CatBoost/TabICL/TabPFN native receipts and B07 workflow sources; four old automatic triggers rejected, six proposed/unchanged manual-only configurations passed static checks, ordinary CI trigger unchanged",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/00-foundation/b07-runtime-reconciliation-20261206.md",
+              "scope": "Reuse pinned d1 snapshot integrity and prior CPU candidate evidence; d1 native loading remains held, no connected local devices. T20.011 not accepted."
             }
           ]
         },

@@ -25,7 +25,7 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 - [ ] **T00.006** — Qualify CPU-first model adapter and optional HF runtime (#1)
   - Depends on: T00.005.
   - Accept: Exact model revision, licence, memory/latency budget, offline fail-closed; no default network.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [B07 runtime and explicit-dispatch reconciliation](b07-runtime-reconciliation-20261206.md); partial, historical CPU results and opt-in workflow correction; exact resource and isolation qualification remain open.
 - [ ] **T00.007** — Enable CI, one-command assurance, results storage and issue reconciliation (#1)
   - Depends on: T00.006, T00.004.
   - Accept: Required hosted checks, exact-head receipt and bidirectional plan/issue check; no false success on skip.

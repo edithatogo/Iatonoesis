@@ -1,0 +1,879 @@
+{
+  "schema_version": "0.1.0",
+  "status": "bounded_seed_registry_not_publication_admission",
+  "owner_issue": 14,
+  "task": "T13.001",
+  "source_revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+  "counts": {
+    "adaptation": 23,
+    "hypothesis": 15,
+    "documented": 5
+  },
+  "claim_types": {
+    "documented": "Bounded statement supported by exact observed source or execution; not general validation.",
+    "adaptation": "Proposed application of a method; underlying capability is not verified by the programme.",
+    "hypothesis": "Proposed research question; no novelty or benefit implied."
+  },
+  "claims": [
+    {
+      "claim_id": "AGENDA-E01",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E01",
+      "role_id": "R01",
+      "track": "T01",
+      "claim": "Evaluate Rural clinical referral reading: source-linked fields, dates and missingness against OCR and fixed templates, measured by field linkage F1 and critical omission.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/0"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 150 varied referrals. Workflow endpoint: processing time and rework. Failure/reviewer: result linked to wrong date; receiving clinician reviews region.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E02",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E02",
+      "role_id": "R01",
+      "track": "T01",
+      "claim": "Evaluate Machine-readable clinical policies: hierarchy, rows, qualifiers and source boxes against text extraction and conventional table parser, measured by qualifier-link F1.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/1"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 100 annotated pages. Workflow endpoint: policy review hours. Failure/reviewer: exception overgeneralised; policy owner adjudicates.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E03",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E03",
+      "role_id": "R01",
+      "track": "T01",
+      "claim": "Evaluate Longitudinal historical records: time-linked observations and relationships against OCR plus manual abstraction, measured by relationship and temporal-link accuracy.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/2"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 40 synthetic records. Workflow endpoint: abstraction time and completeness. Failure/reviewer: wrong pedigree edge; genetics reviewer checks original.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E04",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E04",
+      "role_id": "R02",
+      "track": "T02",
+      "claim": "Evaluate Discharge obligations: exact action-owner-deadline-condition spans against keyword and negation rules, measured by tuple F1 and missed obligations.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/3"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 200 synthetic summaries. Workflow endpoint: reconciliation minutes and overdue tasks. Failure/reviewer: completed action marked outstanding; discharging team reviews.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E05",
+      "claim_type": "adaptation",
+      "original_classification": "documented underlying capability",
+      "application_id": "E05",
+      "role_id": "R02",
+      "track": "T02",
+      "claim": "Evaluate Registry abstraction: source spans, assertion, experiencer and temporality against terminology and negation rules, measured by span and assertion F1.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/4"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 150 synthetic records. Workflow endpoint: abstraction time and completeness. Failure/reviewer: family phenotype attributed to patient; abstractor reviews.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E06",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E06",
+      "role_id": "R02",
+      "track": "T02",
+      "claim": "Evaluate Operational constraint tagging: context spans and reported/verified status against incident categories and keyword matching, measured by span F1 and factor recall.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/5"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 150 synthetic narratives. Workflow endpoint: actionable hazards and review time. Failure/reviewer: criticism treated as fact; quality reviewer checks.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E07",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E07",
+      "role_id": "R03",
+      "track": "T03",
+      "claim": "Evaluate Rural dependency resilience: dependencies and cascade predictions against capacity table and deterministic graph traversal, measured by dependency recall and disruption accuracy.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/6"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: five sites and 30 disruptions. Workflow endpoint: simulated cancellation/transfer counts. Failure/reviewer: double-booked specialist; site managers reconcile.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E08",
+      "claim_type": "adaptation",
+      "original_classification": "documented underlying capability",
+      "application_id": "E08",
+      "role_id": "R03",
+      "track": "T03",
+      "claim": "Evaluate Polypharmacy signals: ranked associations and supporting paths against interaction rules and disproportionality/link scores, measured by PR-AUC and later signal recall.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/7"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: temporal held-out associations. Workflow endpoint: investigation time per credible signal. Failure/reviewer: confounding by indication; epidemiologist checks.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E09",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E09",
+      "role_id": "R03",
+      "track": "T03",
+      "claim": "Evaluate Complementary cohort discovery: ranked cohort links and opportunities against keyword and deterministic traversal, measured by recall@10 and false independence.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/8"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 50–100 studies or synthetic analogues. Workflow endpoint: viable questions and acquisition effort. Failure/reviewer: double-counted cohort; data custodian verifies.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E10",
+      "claim_type": "adaptation",
+      "original_classification": "documented underlying capability",
+      "application_id": "E10",
+      "role_id": "R04",
+      "track": "T04",
+      "claim": "Evaluate Referral prioritisation: urgency, supporting criteria and abstention against deterministic criteria and clinician comparator, measured by weighted kappa and serious under-triage.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/9"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 300 scenarios. Workflow endpoint: triage minutes and appropriate timing. Failure/reviewer: serious under-triage; clinician retains decision.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E11",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E11",
+      "role_id": "R04",
+      "track": "T04",
+      "claim": "Evaluate Credentialing evidence: supported/unsupported/conditional/insufficient against mandatory-field and explicit rules, measured by false equivalence and selective accuracy.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/10"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 80 synthetic portfolios. Workflow endpoint: review time and rework. Failure/reviewer: false competency equivalence; specialty reviewer checks.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E12",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E12",
+      "role_id": "R04",
+      "track": "T04",
+      "claim": "Evaluate Justified clinical variation: appropriate variation/potential deficiency/unresolved against binary compliance rules, measured by false exoneration and exception F1.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/11"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 100 counterfactual pairs. Workflow endpoint: review effort and actionable findings. Failure/reviewer: unsupported exoneration; clinical reviewer checks contemporaneous evidence.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E13",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E13",
+      "role_id": "R05",
+      "track": "T05",
+      "claim": "Evaluate Context-sensitive policy ranking: reordered applicable passages against lexical/dense initial ranking, measured by nDCG@5 and applicable recall.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/12"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 150 questions. Workflow endpoint: time to correct source. Failure/reviewer: inapplicable high-ranked passage; clinician checks metadata.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E14",
+      "claim_type": "adaptation",
+      "original_classification": "documented underlying capability",
+      "application_id": "E14",
+      "role_id": "R05",
+      "track": "T05",
+      "claim": "Evaluate Trial matching: ranked trials and unresolved criteria against lexical/dense ranking, measured by eligible recall@10 and nDCG.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/13"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 100 profiles. Workflow endpoint: screening time and opportunity. Failure/reviewer: missing value suppresses eligible trial; coordinator checks.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E15",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E15",
+      "role_id": "R05",
+      "track": "T05",
+      "claim": "Evaluate Analogous incident mechanisms: ranked mechanism analogues against category and embedding ranking, measured by precision@5 and nDCG.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/14"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 100 queries. Workflow endpoint: controls rediscovered and investigation time. Failure/reviewer: surface similarity mistaken for mechanism; investigator checks.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E16",
+      "claim_type": "adaptation",
+      "original_classification": "documented underlying capability",
+      "application_id": "E16",
+      "role_id": "R06",
+      "track": "T06",
+      "claim": "Evaluate Specialist referral routing: candidate destination, confidence and reasons against fixed specialty map, measured by destination accuracy and unsafe routing.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/15"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 300 scenarios. Workflow endpoint: redirects and time to acceptance. Failure/reviewer: service lacks capability; capability rule and clinician override.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E17",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E17",
+      "role_id": "R06",
+      "track": "T06",
+      "claim": "Evaluate Governance request routing: owner, consultation and approval route against decision tree, measured by owner accuracy and missed consultation.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/16"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 200 requests. Workflow endpoint: touches and turnaround. Failure/reviewer: wrong delegation; governance officer checks register.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E18",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E18",
+      "role_id": "R06",
+      "track": "T06",
+      "claim": "Evaluate Adaptive human/rule/model routing: eligible destination or human escalation against static router and largest-model policy, measured by unsafe routing and risk–coverage.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/17"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 500 simulated tasks. Workflow endpoint: latency, workload and compute cost. Failure/reviewer: unsafe cheap route; hard constraint and human escalation.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E19",
+      "claim_type": "adaptation",
+      "original_classification": "documented underlying capability",
+      "application_id": "E19",
+      "role_id": "R07",
+      "track": "T07",
+      "claim": "Evaluate Risk-of-bias appraisal: domain appraisal, supporting span and uncertainty against checklist and keyword guidance, measured by weighted kappa and evidence precision.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/18"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 80 examples. Workflow endpoint: review time. Failure/reviewer: randomisation assertion accepted without method; reviewer corrects.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E20",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E20",
+      "role_id": "R07",
+      "track": "T07",
+      "claim": "Evaluate Rural evidence transferability: indirectness, missing capability and unresolved risks against standard checklist, measured by limitation recall and unsupported recommendation.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/19"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 40 synthetic proposals. Workflow endpoint: preparation and rework. Failure/reviewer: overlooked rescue capability; local expert reviews.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E21",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E21",
+      "role_id": "R07",
+      "track": "T07",
+      "claim": "Evaluate Organisational causal claims: claim appraisal and missing assumptions against dashboard and design checklist, measured by false causal endorsement and calibration.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/20"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 100 simulated evaluations. Workflow endpoint: review time and unsupported claims. Failure/reviewer: regression to mean ignored; epidemiologist checks.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E22",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation from documented process mining",
+      "application_id": "E22",
+      "role_id": "R08",
+      "track": "T08",
+      "claim": "Evaluate Stroke pathway conformance: completed/late/missing/inapplicable/unverifiable against event-log rules, measured by false completion and missed-step recall.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/21"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 150 simulated episodes. Workflow endpoint: audit time and verified timely care. Failure/reviewer: order mistaken for completion; auditor verifies.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E23",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E23",
+      "role_id": "R08",
+      "track": "T08",
+      "claim": "Evaluate Analytical workflow verification: step-level failures with evidence against executable checks and code review, measured by defect recall and false pass.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/22"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 100 injected defects. Workflow endpoint: review effort and errors prevented. Failure/reviewer: successful run mistaken for sound design; statistician reviews.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E24",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E24",
+      "role_id": "R08",
+      "track": "T08",
+      "claim": "Evaluate Transfer handover verification: obligation verification and provenance against checklist and deterministic event matching, measured by false closure and incomplete handover recall.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/23"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: 100 transfers. Workflow endpoint: unresolved obligations and workload. Failure/reviewer: delivered mistaken for accepted; coordinator checks.",
+      "publication_gate": "Primary sources for documented capabilities must be independently retrieved and claim-matched before publication; hypotheses are not novelty claims.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E25",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E25",
+      "role_id": "R09",
+      "track": "T15",
+      "claim": "Evaluate state reconstructor: state estimate with uncertainty against last observation and imputation, measured by reconstruction error and calibration.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/24"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out patients. Workflow endpoint: handover omission and workload. Failure/reviewer: stale value treated as current; independent oracle.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E26",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E26",
+      "role_id": "R10",
+      "track": "T15",
+      "claim": "Evaluate world model: distribution of future states against seasonal naive and DES, measured by trajectory error and coverage.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/25"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out hospital-week trajectories. Workflow endpoint: simulated planning regret. Failure/reviewer: association mistaken for intervention effect; identification check.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E27",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E27",
+      "role_id": "R11",
+      "track": "T16",
+      "claim": "Evaluate value of information: expected incremental value and cost against fixed panels and greedy uncertainty, measured by utility at matched cost.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/26"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out patients. Workflow endpoint: investigation burden and escalation utility proxy. Failure/reviewer: delay ignored; enforce time constraint.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E28",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E28",
+      "role_id": "R12",
+      "track": "T17",
+      "claim": "Evaluate clinical affordance: feasibility, missing prerequisites and uncertainty against static capability rules, measured by false-feasible rate.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/27"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out sites/resource scenarios. Workflow endpoint: referral rework and simulated delay. Failure/reviewer: historic exceptional capability mistaken for availability; hard constraint checker.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E29",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E29",
+      "role_id": "R13",
+      "track": "T15",
+      "claim": "Evaluate recoverability horizon: time-dependent probability of successful recovery against fixed deadlines and survival model, measured by recovery calibration and missed opportunities.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/28"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out process and delay scenarios. Workflow endpoint: warning lead time in simulation. Failure/reviewer: false reassurance; independent oracle.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E30",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E30",
+      "role_id": "R14",
+      "track": "T16",
+      "claim": "Evaluate adaptive experimental designer: next experimental design against fixed and Bayesian experimental design, measured by posterior uncertainty reduction.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/29"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out mechanisms and assay budgets. Workflow endpoint: experimental cost. Failure/reviewer: correlated samples treated as independent; investigator checks design.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E31",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E31",
+      "role_id": "R15",
+      "track": "T15",
+      "claim": "Evaluate ascertainment model: detection/reporting process and uncertainty against Bayesian nowcast, measured by nowcast error and interval coverage.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/30"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out seasons. Workflow endpoint: outbreak detection lead time proxy. Failure/reviewer: detection mistaken for incidence; independent anchor.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E32",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E32",
+      "role_id": "R16",
+      "track": "T17",
+      "claim": "Evaluate learned optimisation assistant: branching/warm start proposal against unmodified exact solver, measured by optimality gap at matched budget.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/31"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out workforce/demand scenarios. Workflow endpoint: time to feasible roster. Failure/reviewer: distribution shift or infeasible roster; exact solver.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E33",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E33",
+      "role_id": "R17",
+      "track": "T17",
+      "claim": "Evaluate constraint acquisition: candidate constraints for ratification against association rules and manual elicitation, measured by constraint precision and recall.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/32"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: withheld known constraints. Workflow endpoint: elicitation time and rejected schedules. Failure/reviewer: undesirable practice treated as mandatory; policy owner.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E34",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E34",
+      "role_id": "R18",
+      "track": "T18",
+      "claim": "Evaluate system failure attribution: candidate contributory pathways against timeline and process mining, measured by factor recall and unsupported causal attribution.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/33"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: known synthetic causes; independently reviewed public findings. Workflow endpoint: review burden and actionability. Failure/reviewer: last actor blamed; multidisciplinary review.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E35",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E35",
+      "role_id": "R19",
+      "track": "T18",
+      "claim": "Evaluate counterexample generator: valid inputs exposing defects against random, boundary and property-based testing, measured by distinct non-equivalent defects per budget.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/34"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out rule/mutation families. Workflow endpoint: review burden proxy. Failure/reviewer: invalid or duplicate cases; executable oracle.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E36",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E36",
+      "role_id": "R20",
+      "track": "T18",
+      "claim": "Evaluate transportability assessor: target performance estimate and abstention against confidence threshold and statistical estimator, measured by target performance error and interval coverage.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/35"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out complete environments. Workflow endpoint: validation prioritisation utility. Failure/reviewer: unmeasured shift; external validation.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E37",
+      "claim_type": "hypothesis",
+      "original_classification": "hypothesis",
+      "application_id": "E37",
+      "role_id": "R21",
+      "track": "T19",
+      "claim": "Evaluate commitment steward: proposed update/closure with provenance against finite-state machine and deadlines, measured by false closure and unresolved action recall.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/36"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out event templates. Workflow endpoint: missed follow-up and duplicate work proxy. Failure/reviewer: false closure; authorised clinician.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "AGENDA-E38",
+      "claim_type": "adaptation",
+      "original_classification": "adaptation",
+      "application_id": "E38",
+      "role_id": "R22",
+      "track": "T16",
+      "claim": "Evaluate scientific data value estimator: marginal scientific value against sample size, power and Shapley, measured by marginal precision and replication utility.",
+      "status": "proposed_not_empirical",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "contracts/programme.v1.json",
+        "locator": "/applications/37"
+      },
+      "capability_precedent_status": "primary_source_claim_match_pending",
+      "scope": "Planned fixture: held-out cohort additions and estimands. Workflow endpoint: cost per incremental contribution. Failure/reviewer: small cohorts undervalued; research reviewer.",
+      "publication_gate": "Nearest primary-source precedent and data rights require independent qualification; not a novelty claim.",
+      "prohibited_inference": "No empirical benefit, novelty, clinical fitness or proven underlying capability asserted by programme registration."
+    },
+    {
+      "claim_id": "OBS-T18-001",
+      "claim_type": "documented",
+      "task_id": "T18.001",
+      "claim": "At eight selected tests, macro distinct-signature detection was 0.979167 for boundary and pairwise, 0.925 for learned with feedback and 0.925 without feedback.",
+      "status": "observed_bounded_not_publication_qualified",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "results/exploratory/T18.001-followup-summary.v0.2.0.json",
+        "locator": "/arms; /test_instances; /raw"
+      },
+      "execution": {
+        "revision": "013da8c6266c80abc599280c8433071d8d2ed37a",
+        "raw_sha256": "66fcdda638df1f0955c771561160a53966cca43d4683450d52dc2306e9bfa3fb",
+        "command": "PYTHONPATH=src python -m iatonoesis.counterexample_followup --output followup-result.json"
+      },
+      "scope": "54 authored synthetic instances; 369 distinct within-instance signatures, matched case budget not compute/information; negative learned result, not clinical conformance.",
+      "publication_gate": "Verify source, exact claim/denominator, reference and rights for any external publication; no stronger claim than scope."
+    },
+    {
+      "claim_id": "OBS-T14-001",
+      "claim_type": "documented",
+      "task_id": "T14.001",
+      "claim": "UCI source audit returned 101766 encounters, 71518 person groups, 94639 eligible recorded <30-day readmission encounters.",
+      "status": "observed_bounded_not_publication_qualified",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "results/benchmarks/b07-omop-source-audit-v0.1.0.json",
+        "locator": "/uci/result"
+      },
+      "execution": {
+        "revision": "f8a0bd47734f783a62992897d35125be236178cd",
+        "run": 47592577372,
+        "job": 145902107398,
+        "artifact": 15963441807
+      },
+      "scope": "Actual public source integrity and projected cohort metadata only; no admitted cohort, dates or standard concept mapping; not an outcome-model estimate.",
+      "publication_gate": "Verify source, exact claim/denominator, reference and rights for any external publication; no stronger claim than scope."
+    },
+    {
+      "claim_id": "OBS-T00-005",
+      "claim_type": "documented",
+      "task_id": "T00.005",
+      "claim": "For synthetic 2/3/5-class fixtures, the maximum grid-loss discrepancy was 8.881784197001252e-16; threshold counts matched in all three cases.",
+      "status": "observed_bounded_not_publication_qualified",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "results/benchmarks/selective-numerical-differential-v0.1.0.json",
+        "locator": "/cases"
+      },
+      "execution": {
+        "revision": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+        "command": "PYTHONPATH=src python research/methods/check-selective-numerics.py"
+      },
+      "scope": "SciPy/sklearn numerical differential only, not model calibration or clinical assurance.",
+      "publication_gate": "Verify source, exact claim/denominator, reference and rights for any external publication; no stronger claim than scope."
+    },
+    {
+      "claim_id": "OBS-T20-009",
+      "claim_type": "documented",
+      "task_id": "T20.009",
+      "claim": "Native pinned rcagent validators accepted 8 positive controls, rejected 20 semantic negatives, and passed 19 other controls.",
+      "status": "observed_bounded_not_publication_qualified",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "results/benchmarks/dm02-native-contract-probe-v0.1.0.json",
+        "locator": "/observed_result"
+      },
+      "execution": {
+        "revision": "5b7ef7a77b84e63138514be07e3d8ce4bd79475e",
+        "consumer_revision": "01fdbfbdea95e68ad1d5358164fdc224ac25a11f",
+        "run": 47636841283,
+        "job": 146041892637
+      },
+      "scope": "Synthetic semantic compatibility at exact consumer revision; zero provider calls by construction, dispatch not executed and route not eligible.",
+      "publication_gate": "Verify source, exact claim/denominator, reference and rights for any external publication; no stronger claim than scope."
+    },
+    {
+      "claim_id": "OBS-T12-002",
+      "claim_type": "documented",
+      "task_id": "T12.002",
+      "claim": "The authored 45-combination cost sensitivity grid gave 23 lower and 22 higher assumed cost scenarios; central scenario difference −AUD 174 per 100 planned cases.",
+      "status": "observed_bounded_not_publication_qualified",
+      "source": {
+        "repository": "edithatogo/Iatonoesis",
+        "revision": "c1ab73da4dc9b025a1dfc7ec1a9f3dca264b8aa6",
+        "path": "research/methods/workflow-cost-consequence-v0.1.0.md",
+        "locator": "## Executed illustrative sensitivity"
+      },
+      "execution": {
+        "revision": "c9dfdfbaaf9c521953a5e7977ed7dcda66da10c5",
+        "command": "PYTHONPATH=src python -m iatonoesis.workflow_cost"
+      },
+      "scope": "Deterministic illustrative assumptions, no observed human costs, clinical outcomes, native inference or realised savings.",
+      "publication_gate": "Verify source, exact claim/denominator, reference and rights for any external publication; no stronger claim than scope."
+    }
+  ]
+}

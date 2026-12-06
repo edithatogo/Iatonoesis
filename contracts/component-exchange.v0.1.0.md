@@ -21,4 +21,8 @@ Local isolated Python 3.13.5 (not a full checkout; direct Git DNS unavailable). 
 PYTHONPATH=src python -m pytest -q --cov=iatonoesis.component_contracts --cov-report=term-missing tests/test_component_contracts.py
 ```
 
-Exact tested source Git blob bc0adcdc349ee4545ea5352394b62bd48113e886; test blob 1e8de349cde474558f962d42d25cf48029caad34. Hosted full suite, protected integration and canonical acceptance remain separate. T09.002–.007 remain held; no source, workflow or clinical qualification.
+Exact tested source Git blob bc0adcdc349ee4545ea5352394b62bd48113e886; test blob 1e8de349cde474558f962d42d25cf48029caad34. Initial hosted full suite passed as recorded below; protected receiving checks remain separate. T09.002–.007 remain held; no source, workflow or clinical qualification.
+
+## Hosted receiving evidence
+
+[CI run 47654999350 / job 146099284102](https://github.com/edithatogo/Iatonoesis/actions/runs/47654999350/job/146099284102) on PR head `4703136fa16d342e5cebca11f8efb3b35ba80a50` and GitHub merge checkout against prior base `8dfb26ef2903e825710aabbe8c0cd676494be0df`: Python 3.15.2, 734 passed, 6 skipped, programme validation and readiness checks passed, coverage upload succeeded. Privacy, community and Codecov patch checks passed on the original head. Both tested source blobs re-read from the PR match the local tests. Serial update now receives canonical acceptance against `bc597e6129a624060f14b649284f1a47e34dad9c`; new exact-head and receiving-main checks remain required. No other task acceptance or dependency change.
