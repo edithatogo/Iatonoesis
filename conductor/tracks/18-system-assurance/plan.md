@@ -49,3 +49,7 @@ Issue [#19](https://github.com/edithatogo/Iatonoesis/issues/19). Stable task IDs
 ### B07 OMOP preflight receiving boundary (not accepted)
 
 [Contract v0.2.0](../../../contracts/b07-hospital-outcomes.v0.2.0.json) adds source-preserving analytical projection and selected native demo checks. RD27 remains MIMIC family interoperability only; no independent external source or harmonised labels admitted. T18.004 pooling and transportability gate unchanged.
+
+### B07-X matched source-family holdout engineering (not accepted)
+
+[Contract v0.3.0](../../../contracts/b07-hospital-outcomes.v0.3.0.json), [synthetic comparison receipt](../../../results/benchmarks/b07-x-synthetic-comparison-v0.1.0.json). T18.004/T14.002–.004: distinct generated source families and task signatures, equal development group/row budgets, source-local/single-source transfer/leave-one-family-out pooling, additional target calibration budget separately tracked, source-wise and macro metrics, conditional paired uncertainty and subgroup withholding. Four isolated local tests passed; repeat output hash identical. No real cohort pooling, clinical admission or task acceptance. Existing manual UCI/RD27 audit remains pending dispatch; reuse rather than duplicate. Next qualify actual sources and sample/endpoint support before adapting synthetic design; partial pooling and scalable learned arms remain optional.
