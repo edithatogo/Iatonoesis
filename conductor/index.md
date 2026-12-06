@@ -37,4 +37,4 @@ Contracted, implemented, executed, scientifically validated and externally autho
 
 ## T20 Local Foundation Models (planned)
 
-[Track specification](tracks/20-lfm-health-decisions/spec.md), [plan](tracks/20-lfm-health-decisions/plan.md), [candidate registry](../contracts/lfm-health-candidates.v0.1.0.json), [receiving proposal](tracks/20-lfm-health-decisions/downstream.md). Owns LFM-specific engineering; existing B07 and role-specific tracks retain scientific ownership. No downstream changes or execution authorised by registration.
+[Track specification](tracks/20-lfm-health-decisions/spec.md), [plan](tracks/20-lfm-health-decisions/plan.md), [candidate registry](../contracts/lfm-health-candidates.v0.1.0.json), [receiving proposal](tracks/20-lfm-health-decisions/downstream.md). Owns LFM-specific engineering; existing B07 and role-specific tracks retain scientific ownership. The 6 December follow-up authorises bounded downstream engineering only. See the plan for early synthetic receiving, zero-shot first and conditional adaptation; no native execution or clinical activation authorised by registration.

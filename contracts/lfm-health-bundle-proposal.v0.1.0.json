@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "status": "proposal_only",
+  "status": "proposal_only_model_free_fixtures_first",
   "activation": "disabled",
   "consumer": "rcagent Track 17 / decision-models/0.1; Track 13 receiving",
   "required_release_fields": [
@@ -9,7 +9,6 @@
     "checkpoint_repo",
     "checkpoint_revision",
     "weights_sha256",
-    "adapter_sha256",
     "processor_sha256",
     "runtime_lock_sha256",
     "task_spec_sha256",
@@ -24,15 +23,31 @@
     "supported_primitives",
     "supported_modalities",
     "expires_at",
-    "rollback"
+    "rollback",
+    "artifact_kind"
   ],
   "gates": [
     "exact model and code verified",
     "independent calibrated task results",
     "derivative and distribution rights",
     "local-only isolation",
-    "separate downstream owner and user approval"
+    "existing downstream shared owner allocation; bounded engineering approved, activation remains separately reserved"
   ],
   "no_automatic_distribution": true,
-  "no_clinical_authorisation": true
+  "no_clinical_authorisation": true,
+  "artifact_kinds": {
+    "base_only": {
+      "adapter_sha256": null,
+      "qualification": "T20.010 exact tuple"
+    },
+    "adapted": {
+      "adapter_sha256": "required SHA-256",
+      "qualification": "T20.005 accepted exact adapted tuple"
+    }
+  },
+  "fixture_only": {
+    "no_weights": true,
+    "never_route_eligible": true,
+    "task": "T20.009"
+  }
 }

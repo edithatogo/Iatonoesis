@@ -18,4 +18,4 @@ T14/#15 supplies common reference and evaluation contracts before full benchmark
 
 ## T20 LFM extension (planned)
 
-T20.001 reuses B07 source/runtime qualification; T20.002 and T20.004 precede open-data benchmarks. T20.003 is local-only; T20.006 is schema-only pending credentialing. T20.007 packages qualified results only; T20.008 is a separate downstream owner-approval gate. No change to existing E01–E38 or accepted evidence.
+T20.001 reuses B07 source/runtime qualification; T20.002, T20.004 and early model-free receiving T20.009 prepare in parallel. T20.010 establishes one qualified text zero-shot baseline before conditional local-only T20.003/T20.005 adaptation. T20.006 schema-only lane and further modalities do not block initial text work. T20.007 packages only independently qualified exact tuples (adapted requires T20.005); T20.008 is final downstream receiving, not activation. See [optimised dispatch](tracks/20-lfm-health-decisions/plan.md). No change to E01–E38 or accepted evidence.
