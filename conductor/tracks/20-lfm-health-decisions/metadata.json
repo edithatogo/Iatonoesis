@@ -5,7 +5,7 @@
   "title": "Local Foundation Models and Healthcare Decision Gates",
   "status": "in_progress",
   "implementation_state": "in_progress",
-  "evidence_level": "source_verified",
+  "evidence_level": "local_executed",
   "dependencies": [
     "00",
     "11",
@@ -84,6 +84,13 @@
       "outcome": "partial",
       "receipt": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md",
       "scope": "83/500 PMC mappings; 17 explicit positive CC BY metadata leads; no actual MedHallu row join, exact article-version rights, independent reference or dataset admission"
+    },
+    {
+      "commit": "43d44f3c618d7f79363b625aa56e33958179e037",
+      "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.selective_threshold --cov-report=term-missing tests/test_selective_threshold.py (25 passed, 82/82 statements); combined exact-source regression 154 passed, 406/406 selected statements",
+      "outcome": "pass",
+      "receipt": "research/methods/selective-threshold-protocol-v0.1.0.md",
+      "scope": "Bounded model-independent synthetic binary/exclusive Choice evaluation and calibration-only selection protocol. Exact pin reproduction, no candidate and adverse holdout retained. No actual model, clinical threshold, external reference or release qualification."
     }
   ]
 }

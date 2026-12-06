@@ -37,10 +37,10 @@ Prefer deterministic checks first; do not invoke a decision model for an already
   - Accept: After frozen zero-shot development/calibration analysis identifies a material unmet target, qualify only the necessary device/trainer and model objective (d1 typed loss; LFM3 generative LoRA); exact versions, gradients, peak memory and one-step native smoke. If adaptation not justified, record deferred scope and rationale; no public CI training.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
 
-- [ ] **T20.004** — Implement model-independent evaluation, calibration protocol and abstention policy (#113)
+- [x] **T20.004** — Implement model-independent evaluation, calibration protocol and abstention policy (#113)
   - Depends on: T00.005, T11.001.
   - Accept: Independent numeric and malformed/all-abstain fixtures, prespecified severity endpoints, risk/coverage, confidence intervals, calibration split and policy selection protocol; no data acquisition, model execution or operational threshold inferred. Dataset-specific fitted calibration and observed latency are required under T20.010 or T20.005 for each tuple.
-  - Evidence: [Shared Choice assurance](../../../research/methods/selective-choice-assurance-v0.1.0.md) and [interval oracle](../../../research/methods/selective-interval-oracle-v0.1.0.md); partial; no prerequisite bypass or operational threshold.
+  - Evidence: [Shared Choice assurance](../../../research/methods/selective-choice-assurance-v0.1.0.md), [independent interval oracle](../../../research/methods/selective-interval-oracle-v0.1.0.md), [source binding](../../../research/methods/selective-source-binding-v0.1.0.md), [frozen calibration-only threshold protocol](../../../research/methods/selective-threshold-protocol-v0.1.0.md), revision `43d44f3c618d7f79363b625aa56e33958179e037`. 25 focused /154 combined local tests; bounded software/protocol acceptance only, subject to this PR's receiving gates. No operational threshold or empirical model calibration.
 
 - [ ] **T20.005** — Run matched Tier 1 fine-tuning comparison when justified (#113)
   - Depends on: T20.003, T20.010, T14.004.
@@ -95,4 +95,8 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 
 ## Engineering versus scientific gate amendment
 
-[Reconciliation](../../decisions/20261206-t20-engineering-and-scientific-gates.md): bounded T00.005 metrics are independent of external reference admission; T20.004 is ready for policy-protocol completion. T20.011 is the separately admitted synthetic native measurement before T20.010. T20.010 retains every prior scientific prerequisite. No native execution authority, task-specific calibration, model distribution or activation inferred.
+[Reconciliation](../../decisions/20261206-t20-engineering-and-scientific-gates.md): bounded T00.005 metrics are independent of external reference admission; T20.004 was dependency-ready for policy-protocol completion; the subsequent bounded threshold protocol is recorded above. T20.011 is the separately admitted synthetic native measurement before T20.010. T20.010 retains every prior scientific prerequisite. No native execution authority, task-specific calibration, model distribution or activation inferred.
+
+## Calibration-only threshold follow-up
+
+[Actual engineering receipt](../../../research/methods/selective-threshold-protocol-v0.1.0.md). Prespecified candidate margins and group support, freeze selection without test-based tuning, explicit no-candidate, preserve adverse test results. T20.004 bounded acceptance; T20.010 retains all external reference/runtime/tuple gates. No clinical threshold selected.
