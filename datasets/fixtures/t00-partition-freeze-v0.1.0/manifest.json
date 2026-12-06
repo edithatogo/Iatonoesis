@@ -1,0 +1,51 @@
+{
+  "dataset_id": "synthetic-fixture",
+  "grouping_keys": [
+    "family",
+    "site"
+  ],
+  "kind": "synthetic",
+  "reference": {
+    "kind": "deterministic_oracle",
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sha256": "3218c5d9c76e2f5731ad66fca4303a7c9c66d22a18a272e12a119cf6203d7a06"
+  },
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rights": {
+    "evidence": "original fixture",
+    "licence": "MIT",
+    "status": "approved"
+  },
+  "rows": [
+    {
+      "date": "2020-01-01",
+      "groups": {
+        "family": "d",
+        "site": "A"
+      },
+      "id": "d",
+      "split": "development"
+    },
+    {
+      "date": "2020-02-01",
+      "groups": {
+        "family": "c",
+        "site": "B"
+      },
+      "id": "c",
+      "split": "calibration"
+    },
+    {
+      "date": "2020-03-01",
+      "groups": {
+        "family": "t",
+        "site": "C"
+      },
+      "id": "t",
+      "split": "test"
+    }
+  ],
+  "schema_version": "0.1.0",
+  "sha256": "db225901ce8b74376880b4b48092bfcbb3c1c6cbf0d6a6556551de6f2b5418d7",
+  "source": "original synthetic fixture"
+}
