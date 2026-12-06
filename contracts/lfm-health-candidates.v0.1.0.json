@@ -60,9 +60,10 @@
       ],
       "status": "rights_and_split_pending",
       "group": "original PubMedQA question",
-      "note": "MIT card; paired answers and underlying PubMedQA lineage; synthetic examples not independent gold.",
+      "note": "MIT asserted in dataset card; upstream PubMedQA rights and reference independence held. Published schema omits pubid; recover unique original question/context identity or quarantine; generated negative labels are not independent human gold.",
       "revision": "515060458a945c633debc6fd5baac7764416b724",
-      "metadata_receipt": "datasets/qualification/t20-text-source-metadata-v0.1.0.json"
+      "metadata_receipt": "datasets/qualification/t20-text-source-metadata-v0.1.0.json",
+      "lineage_receipt": "datasets/qualification/t20-medhallu-lineage-v0.1.0.md"
     },
     {
       "id": "eyeq",
