@@ -1,15 +1,17 @@
-name: B07 Liquid source metadata preflight
+name: B07 one-time Liquid full snapshot integrity (do not merge)
 on:
-  workflow_dispatch:
+  pull_request:
+    types: [opened]
 permissions:
   contents: read
 jobs:
-  metadata:
-    if: github.event_name == 'workflow_dispatch'
+  verify:
+    if: github.event_name == 'pull_request' && github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/b07-liquid-snapshot-once-20261206' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.base.sha == 'f42a4ab851e1b59c5e2213b73a853a32e5d959e9'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     env:
       PYTHONPATH: src
+      HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
@@ -17,48 +19,71 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13.5'
-      - name: Verify small pinned blobs and raw pointers only
+      - name: Acquire exact pinned snapshot and verify bytes without importing model code
         run: |
           python - <<'PY'
           import json
+          import shutil
           import subprocess
           import tempfile
           from pathlib import Path
           from urllib.parse import quote
-          from iatonoesis.readmission_decision_transport import audit_snapshot, REVISION
+          from iatonoesis.readmission_d1_snapshot import audit_full_snapshot, REPO, REVISION, MANIFEST_PIN, RECEIPT_PIN
+          from iatonoesis.readmission_decision_transport import verify_member
 
-          manifest = json.loads(Path('research/runtime/b07-d1-2b-source-manifest-v0.1.0.json').read_text())
-          receipt = {'revision': REVISION, 'status': 'failed_metadata_preflight',
-                     'native_execution': 'blocked', 'weight_bytes_downloaded': False}
+          manifest_path = Path('research/runtime/b07-d1-2b-source-manifest-v0.1.0.json')
+          receipt_path = Path('results/benchmarks/b07-d1-source-metadata-v0.1.0.json')
+          result = {'repo': REPO, 'revision': REVISION, 'status': 'failed_snapshot_acquisition',
+                    'native_execution': 'blocked', 'custom_code_execution': False,
+                    'qualification': 'not_admitted'}
+          stage = 'verify_source_evidence'
           try:
-              if manifest['revision'] != REVISION or manifest['repo'] != 'LiquidAI/d1-2B':
-                  raise ValueError('unexpected source')
+              verify_member(manifest_path, *MANIFEST_PIN)
+              verify_member(receipt_path, *RECEIPT_PIN)
+              manifest = json.loads(manifest_path.read_text())
+              members = manifest['files']
+              names = {m['path'] for m in members}
+              total = sum(m['size'] for m in members)
+              if (manifest['repo'] != REPO or manifest['revision'] != REVISION
+                  or len(members) != 36 or len(names) != 36
+                  or sum(bool(m['lfs']) for m in members) != 2
+                  or total > 3_900_000_000
+                  or any(not n or Path(n).name != n or n in ('.', '..') for n in names)):
+                  raise ValueError('unexpected source manifest')
               with tempfile.TemporaryDirectory() as tmp:
                   root = Path(tmp)
-                  for member in manifest['files']:
+                  stage = 'disk_capacity'
+                  if shutil.disk_usage(root).free < total + 500_000_000:
+                      raise ValueError('insufficient free disk')
+                  for member in members:
                       name = member['path']
-                      if not name or Path(name).name != name or name in ('.', '..'):
-                          raise ValueError('unexpected filename')
-                      url = 'https://huggingface.co/LiquidAI/d1-2B/raw/'+REVISION+'/'+quote(name, safe='')
+                      stage = 'acquire_'+name
+                      route = 'resolve' if member['lfs'] else 'raw'
+                      url = 'https://huggingface.co/'+REPO+'/'+route+'/'+REVISION+'/'+quote(name, safe='')
                       subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
                                       '--proto', '=https', '--proto-redir', '=https',
-                                      '--max-time', '20', '--max-filesize', '100000',
-                                      '-o', str(root/name), url], check=True)
-                  receipt = dict(audit_snapshot(root, manifest), status='metadata_preflight_passed')
+                                      '--max-time', '240' if member['lfs'] else '20',
+                                      '--max-filesize', str(member['size']), '-o', str(root/name), url],
+                                     check=True, timeout=245 if member['lfs'] else 25)
+                  stage = 'full_snapshot_integrity'
+                  result = audit_full_snapshot(root, manifest_path, receipt_path)
+                  result['downloaded_bytes'] = total
+                  result['raw_snapshot_retained'] = False
           except Exception as exc:
-              receipt['error_type'] = type(exc).__name__
-          Path('b07-d1-source-metadata.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
-          print(json.dumps(receipt, sort_keys=True))
-          raise SystemExit(receipt['status'] != 'metadata_preflight_passed')
+              result['stage'] = stage
+              result['error_type'] = type(exc).__name__
+          Path('b07-d1-full-snapshot.json').write_text(json.dumps(result, sort_keys=True, indent=2)+'\n')
+          raise SystemExit(result['status'] != 'full_snapshot_integrity_verified')
           PY
-      - name: Retain only metadata receipt
+      - name: Retain only digest and runtime inventory
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: b07-d1-source-metadata
-          path: b07-d1-source-metadata.json
+          name: b07-d1-full-snapshot-aggregate
+          path: b07-d1-full-snapshot.json
           if-no-files-found: error
           retention-days: 30
