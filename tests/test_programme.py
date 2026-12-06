@@ -13,6 +13,16 @@ def programme():
     return json.loads((ROOT / "contracts/programme.v1.json").read_text())
 
 
+def initial_programme():
+    """Independent initial-state fixture; actual programme may advance."""
+    data = programme()
+    for track in data["tracks"]:
+        for task in track["tasks"]:
+            task["status"] = "planned"
+            task["evidence"] = []
+    return data
+
+
 def test_initial_programme():
     data = programme()
     validate(data)
@@ -20,7 +30,8 @@ def test_initial_programme():
     assert len(data["tracks"]) == 21
     assert data["tracks"][-1]["id"] == "20"
     assert data["tracks"][-1]["issue"] == 113
-    assert [x["id"] for x in ready(data)] == ["T00.001"]
+    assert {x["id"] for x in ready(data)} >= {"T00.003", "T11.001", "T20.001"}
+    assert [x["id"] for x in ready(initial_programme())] == ["T00.001"]
 
 
 def test_duplicate_task_rejected():
@@ -45,14 +56,14 @@ def test_cycle_rejected():
 
 
 def test_completion_requires_evidence():
-    data = programme()
+    data = initial_programme()
     data["tracks"][0]["tasks"][0]["status"] = "accepted"
     with pytest.raises(ValueError, match="evidence"):
         validate(data)
 
 
 def test_next_task_requires_accepted_prerequisite():
-    data = programme()
+    data = initial_programme()
     first = data["tracks"][0]["tasks"][0]
     first["status"] = "accepted"
     first["evidence"] = [{"commit": "a" * 40, "command": "fixture", "outcome": "pass"}]
@@ -96,7 +107,7 @@ def test_unknown_application_rejected():
 
 
 def test_failed_run_not_acceptance():
-    data = programme()
+    data = initial_programme()
     task = data["tracks"][0]["tasks"][0]
     task["status"] = "accepted"
     task["evidence"] = [{"commit": "a" * 40, "command": "fixture", "outcome": "fail"}]
@@ -105,9 +116,19 @@ def test_failed_run_not_acceptance():
 
 
 def test_accepted_task_requires_accepted_dependency():
-    data = programme()
+    data = initial_programme()
     task = data["tracks"][0]["tasks"][1]
     task["status"] = "accepted"
     task["evidence"] = [{"commit": "a" * 40, "command": "fixture", "outcome": "pass"}]
     with pytest.raises(ValueError, match="prerequisite"):
         validate(data)
+
+
+def test_foundation_reconciliation_evidence_is_revision_bound():
+    data = programme()
+    first = data["tracks"][0]
+    for task in first["tasks"][:2]:
+        assert task["status"] == "accepted"
+        assert any(e["outcome"] == "pass" for e in task["evidence"])
+        assert all((ROOT / e["receipt"]).is_file() for e in task["evidence"] if "receipt" in e)
+    validate(data)

@@ -8,7 +8,7 @@ User approval covers incorporating the recommendations and reversible, synthetic
 
 | Lane | Dispatch | Completion gate |
 |---|---|---|
-| Common research foundation | Reconcile T00/T11/T14 evidence first; currently the canonical programme has no accepted tasks | Exact task receipts and prerequisite acceptance; do not mark globally complete from green software CI |
+| Common research foundation | Reconcile T00/T11/T14 evidence first; consult the current canonical programme | Exact task receipts and prerequisite acceptance; do not mark globally complete from green software CI |
 | Early parallel preparation | T20.001 source/runtime evidence, T20.002 text data mapping, T20.004 metric fixtures, T20.009 DM02 receiving fixture/envelope; T20.006 schema-only optional | May prepare synthetic/source-metadata artifacts before dependencies accept; formal acceptance and all native/data access remain gated |
 | First native probe | T20.010 one pinned d1-2B text Choice; reuse B07 receipt from PR #112 only after receiving verification; local bytes reverified | Explicit execution authority, reviewed dependency lock, no-network/no-secrets isolation, runtime and memory measurements |
 | First matched benchmark | T20.010 one qualified text dataset; deterministic and conventional controls plus zero-shot; calibration/development only for threshold and adaptation decisions | Freeze independent test partition; no holdout tuning; all attempts including failures; decision on adequacy by prespecified harm, coverage and cost |
@@ -18,7 +18,7 @@ User approval covers incorporating the recommendations and reversible, synthetic
 
 Prefer deterministic checks first; do not invoke a decision model for an already verified deterministic result or a hard hold (permission, privacy, invalid/stale provenance, unavailable capability). Only a bounded eligible residual may reach the independently admitted local model. No hosted d1.3-ultra fallback for private inputs; rcagent #244 hosted/specialist arms remain separate comparative work. Do not schedule or auto-run local or hosted training, inference, releases or deployment from this plan.
 
-**Ready distinction:** `python -m iatonoesis ready` is authoritative for formal dependency-ready tasks; engineering preparation can be separately recorded without declaring acceptance. At the inspected base only T00.001 is formally ready. Reuse existing evidence instead of repeating acquisition or validation where exact identities and acceptance criteria match.
+**Ready distinction:** `python -m iatonoesis ready` is authoritative for formal dependency-ready tasks; engineering preparation can be separately recorded without declaring acceptance. At the original inspected base only T00.001 was formally ready; the [6 December foundation reconciliation](../00-foundation/evidence-reconciliation-20261206.md) receives T00.001/.002 and exposes additional ready work. Reuse existing evidence instead of repeating acquisition or validation where exact identities and acceptance criteria match.
 
 ## Stable task register
 
