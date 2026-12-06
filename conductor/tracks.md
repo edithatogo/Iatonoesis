@@ -25,6 +25,6 @@ Track-level states are summaries; see exact task evidence and historical ledgers
 | 18 | [Counterexamples, failure attribution and transportability](tracks/18-system-assurance/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 4 | [#19](https://github.com/edithatogo/Iatonoesis/issues/19) | planned |
 | 19 | [Clinical commitment stewardship](tracks/19-commitment-memory/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 2 | [#20](https://github.com/edithatogo/Iatonoesis/issues/20) | planned |
 
-| 20 | [Local Foundation Models and Healthcare Decision Gates](tracks/20-lfm-health-decisions/spec.md) | T00 (#1), T11 (#12), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 11 | [#113](https://github.com/edithatogo/Iatonoesis/issues/113) | in_progress (partial engineering evidence) |
+| 20 | [Local Foundation Models and Healthcare Decision Gates](tracks/20-lfm-health-decisions/spec.md) | T00 (#1), T11 (#12), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 11 | [#113](https://github.com/edithatogo/Iatonoesis/issues/113) | in_progress (1/11 engineering task accepted) |
 
 Original IDs retained. See [roadmap](roadmap.md).
