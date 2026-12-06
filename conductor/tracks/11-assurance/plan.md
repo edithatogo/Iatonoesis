@@ -2,10 +2,10 @@
 
 Issue [#12](https://github.com/edithatogo/Iatonoesis/issues/12). Stable task IDs; canonical [programme](../../../contracts/programme.v1.json). Cross-track prerequisites: T00 (#1), T17 (#18), T18 (#19), T19 (#20). Downstream consumers: T01 (#2), T02 (#3), T03 (#4), T04 (#5), T05 (#6), T06 (#7), T07 (#8), T08 (#9), T13 (#14), T15 (#16), T17 (#18), T18 (#19), T19 (#20). [Roadmap](../../roadmap.md).
 
-- [ ] **T11.001** — Create hazard register and intended-use boundaries (#12)
+- [x] **T11.001** — Create hazard register and intended-use boundaries (#12)
   - Depends on: T00.002.
   - Accept: Explicit clinical responsibility, no live decisions, unsafe completion/under-triage controls.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [hazard design and intended-use register](hazard-register-20261206.md); exact reviewed revision `def8cdb0cd51a6c3ff6a74b54973bc1a07b17092`; 13 unique hazard domains, explicit responsibility and no-live-decision boundary, unsafe completion and under-triage controls. Design acceptance only, not clinical qualification.
 - [ ] **T11.002** — Implement selective prediction and calibration protocol (#12)
   - Depends on: T11.001.
   - Accept: Reliability curves, risk–coverage, group/site error, confidence intervals; frozen calibration.
@@ -61,4 +61,4 @@ Issue [#12](https://github.com/edithatogo/Iatonoesis/issues/12). Stable task IDs
 
 ### T11.001 hazard register preparation — 6 December
 
-[Hazard design and intended-use boundaries](hazard-register-20261206.md), [machine-readable register](../../../contracts/research-hazards.v0.1.0.json). Explicit clinical responsibility, no live decisions, unsafe completion/under-triage controls, and eleven other risk domains; design only. Canonical T11.001 acceptance remains a separate receiving decision after exact-head validation. No empirically qualified control or residual-risk acceptance.
+[Hazard design and intended-use boundaries](hazard-register-20261206.md), [machine-readable register](../../../contracts/research-hazards.v0.1.0.json). Explicit clinical responsibility, no live decisions, unsafe completion/under-triage controls, and eleven other risk domains; design only. T11.001 design acceptance is recorded in the canonical programme on this branch, subject to exact-head review and receiving integration. No empirically qualified control or residual-risk acceptance.

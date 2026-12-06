@@ -3,13 +3,22 @@
   "track_id": "11",
   "slug": "11-assurance",
   "title": "Safety, equity and model assurance",
-  "status": "planned",
-  "implementation_state": "not_started",
-  "evidence_level": "contracted",
+  "status": "in_progress",
+  "implementation_state": "in_progress",
+  "evidence_level": "source_verified",
   "dependencies": [
     "00"
   ],
   "issue": 12,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-06",
+  "evidence": [
+    {
+      "commit": "def8cdb0cd51a6c3ff6a74b54973bc1a07b17092",
+      "command": "Inspect exact GitHub source blobs for hazard register and intended-use design; parse JSON, check 13 unique IDs, controls, verification, owners, design-only status, default deny and explicit clinical responsibility/unsafe completion/under-triage boundaries",
+      "outcome": "pass",
+      "receipt": "conductor/tracks/11-assurance/hazard-register-20261206.md",
+      "register_blob": "1ee06bf960de1d08cc33f9361763cccc7f575bcb",
+      "scope": "design register only; no empirical validation, clinical authority or residual-risk acceptance"
+    }
+  ]
 }
