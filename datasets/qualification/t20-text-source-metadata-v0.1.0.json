@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.1.0",
+  "scope": "public_metadata_only_no_data_acquisition",
+  "observed_date": "2026-12-06",
+  "source_commit": "4f697c744404ea0261f6304b99acd2c99a116015",
+  "task_owners": [
+    "T14.001",
+    "T20.002"
+  ],
+  "status": "not_admitted",
+  "records": [
+    {
+      "id": "medhallu",
+      "repository": "UTAustin-AIHealth/MedHallu",
+      "revision": "515060458a945c633debc6fd5baac7764416b724",
+      "card_blob": "a973e7e725c6c050a67a1a6085bc00efa4e8220b",
+      "visibility": "public",
+      "gated": false,
+      "licence_card": "MIT asserted in README; no top-level licence metadata or standalone LICENSE observed in pinned tree",
+      "advertised_config_rows": {
+        "pqa_artificial": 9000,
+        "pqa_labeled": 1000
+      },
+      "publisher_split_for_each": "train",
+      "underlying_sources": [
+        "qiaojin/PubMedQA"
+      ],
+      "group_identity": [
+        "original PubMedQA question identity across both configurations"
+      ],
+      "files": [
+        {
+          "path": "pqa_artificial/train-00000-of-00001.parquet",
+          "size_bytes": 10283429,
+          "git_blob": "d7aefc3a6fddf80b95f5d3e5d53efad3353f7848",
+          "lfs": true
+        },
+        {
+          "path": "pqa_labeled/train-00000-of-00001.parquet",
+          "size_bytes": 1116475,
+          "git_blob": "263495d6b2fad393115731876ebc59906dea69ef",
+          "lfs": true
+        }
+      ],
+      "disposition": "preferred_first_candidate_held",
+      "gates": [
+        "determine upstream PubMedQA and underlying article/abstract rights, intended use, derivative and redistribution permissions",
+        "resolve original question ID from verified provenance or hold unresolvable records; no invented patient identity",
+        "audit exact/near duplicate questions and shared evidence across both configurations and existing PubMedQA arms",
+        "keep ground-truth and hallucinated answer pair in one group; freeze development/calibration/test assignment before model fit or threshold selection",
+        "keep category/difficulty and gold/negative membership out of inference inputs",
+        "verify generated hallucination reference provenance; human annotation of original QA is not independent adjudication of every generated answer",
+        "no existing publisher calibration/test partition; do not promote these train-named files to an independent clinical holdout"
+      ],
+      "advertised_bytes": 11399904,
+      "data_bytes_acquired": false,
+      "byte_hashes_verified": false
+    },
+    {
+      "id": "medhal",
+      "repository": "LAMA-WeST/medhal-lf_qafil_bal",
+      "revision": "3500188ec0691c1d83e2738592ec01a16e7dbcb5",
+      "card_blob": "1e455c2cdeb5dda5e77808c9f8ebaf13b307b530",
+      "visibility": "public",
+      "gated": false,
+      "licence_card": "apache-2.0",
+      "advertised_split_rows": {
+        "train": 358011,
+        "val": 39672,
+        "test": 44457
+      },
+      "group_identity": [
+        "source",
+        "inner_id"
+      ],
+      "underlying_sources": [
+        "SumPubMed",
+        "MedMCQA",
+        "MedQA",
+        "Augmented-clinical-notes"
+      ],
+      "files": [
+        {
+          "path": "data/test-00000-of-00001.parquet",
+          "size_bytes": 139621880,
+          "git_blob": "84e06596aff74f2a851c5cf41e13e098c1e51772",
+          "lfs": true
+        },
+        {
+          "path": "data/train-00000-of-00005.parquet",
+          "size_bytes": 223691288,
+          "git_blob": "dbbcfe851c7cb439354477f6aa3615631c812263",
+          "lfs": true
+        },
+        {
+          "path": "data/train-00001-of-00005.parquet",
+          "size_bytes": 223970255,
+          "git_blob": "8c4caca4067b7219c29405ec05127329a0e37117",
+          "lfs": true
+        },
+        {
+          "path": "data/train-00002-of-00005.parquet",
+          "size_bytes": 224249111,
+          "git_blob": "aebb8ffa340a2094be1f89579ab8f36cf67221b7",
+          "lfs": true
+        },
+        {
+          "path": "data/train-00003-of-00005.parquet",
+          "size_bytes": 223779657,
+          "git_blob": "23244d2645dca220027ac9ce528ab2a787cef425",
+          "lfs": true
+        },
+        {
+          "path": "data/train-00004-of-00005.parquet",
+          "size_bytes": 224293052,
+          "git_blob": "10187ad91a98ccafc675298f87bdc1438a31ecfb",
+          "lfs": true
+        },
+        {
+          "path": "data/val-00000-of-00001.parquet",
+          "size_bytes": 123332025,
+          "git_blob": "e7f500319c857fcbd9c36b3a241502c9e45784d5",
+          "lfs": true
+        }
+      ],
+      "disposition": "second_candidate_held",
+      "gates": [
+        "review each upstream source licence and clinical-note lineage independently; no clinical notes ingested",
+        "no assumption that card licence establishes derivative rights",
+        "audit original-source grouping and cross-split near/exact overlap before any fit",
+        "exclude absent-context cases from source-grounded Choice task or define separate general-knowledge protocol",
+        "do not use explanation, source or synthetic flags as answer features; document label and construction provenance"
+      ],
+      "advertised_bytes": 1382937268,
+      "data_bytes_acquired": false,
+      "byte_hashes_verified": false
+    }
+  ],
+  "limitations": [
+    "Card counts and tree byte sizes/IDs are publisher metadata, not observed row counts or downloaded payload SHA-256.",
+    "Git blob IDs are not LFS payload hashes; no source data bytes acquired.",
+    "Candidate order is resource/lineage feasibility, not model performance or rights determination."
+  ]
+}

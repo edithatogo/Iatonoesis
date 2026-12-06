@@ -46,7 +46,9 @@
       ],
       "status": "rights_and_split_pending",
       "group": "source+inner_id",
-      "note": "Apache-2.0 dataset card; check underlying rights/synthetic lineage; no MedNLI rows in published variant."
+      "note": "Apache-2.0 dataset card; check underlying rights/synthetic lineage; no MedNLI rows in published variant.",
+      "revision": "3500188ec0691c1d83e2738592ec01a16e7dbcb5",
+      "metadata_receipt": "datasets/qualification/t20-text-source-metadata-v0.1.0.json"
     },
     {
       "id": "medhallu",
@@ -58,7 +60,9 @@
       ],
       "status": "rights_and_split_pending",
       "group": "original PubMedQA question",
-      "note": "MIT card; paired answers and underlying PubMedQA lineage; synthetic examples not independent gold."
+      "note": "MIT card; paired answers and underlying PubMedQA lineage; synthetic examples not independent gold.",
+      "revision": "515060458a945c633debc6fd5baac7764416b724",
+      "metadata_receipt": "datasets/qualification/t20-text-source-metadata-v0.1.0.json"
     },
     {
       "id": "eyeq",
