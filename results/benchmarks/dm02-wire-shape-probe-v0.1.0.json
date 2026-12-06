@@ -1,0 +1,40 @@
+{
+  "consumer_commit": "01fdbfbdea95e68ad1d5358164fdc224ac25a11f",
+  "consumer_schema_git_blob": "60bf5e16ea04404ba53bea86583fa11aa40bff48",
+  "dispatch_executed": false,
+  "fixture_digest": "sha256:3f843343d9f5917282710c4ce18a38e165a705f31122afbbf7a985103dcbc097",
+  "invalid_shapes_rejected": {
+    "bad_hash_prefix": true,
+    "bad_probability": true,
+    "external_inference": true,
+    "failed_with_output": true,
+    "missing_calibration_field": true,
+    "remote_code": true,
+    "retry_out_of_bounds": true,
+    "timeout_out_of_bounds": true,
+    "unknown_wire_field": true,
+    "wrong_authority": true,
+    "wrong_disposition": true,
+    "wrong_version": true
+  },
+  "jsonschema_version": "4.26.0",
+  "positive_shapes": {
+    "capability": true,
+    "request": true,
+    "result": true,
+    "timeout": true
+  },
+  "provider_calls": 0,
+  "route_eligible": false,
+  "schema_sha256": "536d5b443044af078ae3215eca517b8d1c1c6d038ffa7681799aa34c4270d7b7",
+  "schema_version": "0.1.0",
+  "scope": "synthetic_shape_probe_only",
+  "semantic_negative_controls_schema_valid": {
+    "duplicate_candidate_id": true,
+    "partial_calibration_binding": true,
+    "unnormalized_mass": true,
+    "wrong_candidate": true,
+    "wrong_case_binding": true
+  },
+  "semantic_validation_executed": false
+}
