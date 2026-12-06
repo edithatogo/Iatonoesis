@@ -5,7 +5,7 @@ Issue [#14](https://github.com/edithatogo/Iatonoesis/issues/14). Stable task IDs
 - [ ] **T13.001** — Create source and claim registry (#14)
   - Depends on: T00.002.
   - Accept: Each claim typed as documented/adaptation/hypothesis and tied to source or exact run.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Initial source and claim registry](../../../research/publication/claim-registry-v0.1.0.md), bounded seed evidence; no publication qualification or canonical acceptance before protected receiving integration.
 - [ ] **T13.002** — Develop taxonomy and research-agenda paper protocol (#14)
   - Depends on: T13.001.
   - Accept: Primary-source extraction and independent novelty checks; no fabricated citations.
