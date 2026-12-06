@@ -48,6 +48,10 @@
   "fixture_only": {
     "no_weights": true,
     "never_route_eligible": true,
-    "task": "T20.009"
-  }
+    "task": "T20.009",
+    "manifest_contract": "conductor/tracks/20-lfm-health-decisions/receiving-fixture.md",
+    "consumer_contract": "decision-models/0.1",
+    "detached_digest": "SHA-256 of exact UTF-8 fixture bytes; independently supplied by trusted test harness"
+  },
+  "manifest_digest_boundary": "manifest_sha256 is a detached digest of exact manifest bytes, not a self-referential field inside the hashed manifest; qualification and signature verification remain T20.007"
 }
