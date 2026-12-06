@@ -1,0 +1,39 @@
+# One-time, owner-requested synthetic native compatibility probe. Do not merge.
+name: DM02 pinned native probe (disposable)
+on:
+  push:
+    branches: ['probe/t20-dm02-native-20261206']
+permissions:
+  contents: read
+jobs:
+  native-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: producer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: edithatogo/rcagent
+          ref: '01fdbfbdea95e68ad1d5358164fdc224ac25a11f'
+          path: consumer
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.2'
+      - name: Check consumer revision and install locked validation dependencies only
+        working-directory: consumer
+        run: |
+          test "$(git rev-parse HEAD)" = '01fdbfbdea95e68ad1d5358164fdc224ac25a11f'
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          uv sync --locked --no-default-groups --no-install-project --extra validate
+      - name: Execute pinned synthetic semantic probe without provider or model
+        run: |
+          env -i HOME="$RUNNER_TEMP" "$GITHUB_WORKSPACE/consumer/.venv/bin/python" -I -B "$GITHUB_WORKSPACE/producer/research/methods/check-dm02-native.py" "$GITHUB_WORKSPACE/consumer"
