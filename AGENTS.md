@@ -22,3 +22,5 @@ No patient records, clinical deployment, real clinical recommendations, credenti
 restricted-source text in this public repository. Synthetic or rights-cleared public inputs
 only; all external calls and publication opt-in. No clinical safety claims from simulations.
 No model-generated data may be represented as an independent clinical gold standard.
+
+For new or materially revised experiments, follow [versioned experiment evidence](contracts/experiment-evidence.v0.1.0.md): freeze input/pipeline hashes before execution, retain exact execution/output receipts and failures, generate BPMN/Mermaid process, lineage and entity-relationship views from one versioned definition, and receive durable evidence with claim locators through reviewed PRs. No unverified retroactive freeze or public restricted data. Historical runs may be reconciled retrospectively with explicit limits.

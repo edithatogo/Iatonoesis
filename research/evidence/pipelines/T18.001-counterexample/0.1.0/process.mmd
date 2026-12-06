@@ -1,0 +1,14 @@
+flowchart LR
+    event_start([Start])
+    event_end([End])
+    step_freeze["Freeze code and protocols"]
+    step_environment["Record runtime and checkout"]
+    step_pilot["Run original twice and compare bytes"]
+    step_followup["Run followup twice and compare bytes"]
+    step_checksums["Record output checksums"]
+    event_start --> step_freeze
+    step_freeze --> step_environment
+    step_environment --> step_pilot
+    step_pilot --> step_followup
+    step_followup --> step_checksums
+    step_checksums --> event_end

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="urn:iatonoesis:research">
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:startEvent id="event_start" name="Start"/>
+    <bpmn:task id="step_freeze" name="Freeze code and protocols"/>
+    <bpmn:task id="step_environment" name="Record runtime and checkout"/>
+    <bpmn:task id="step_pilot" name="Run original twice and compare bytes"/>
+    <bpmn:task id="step_followup" name="Run followup twice and compare bytes"/>
+    <bpmn:task id="step_checksums" name="Record output checksums"/>
+    <bpmn:endEvent id="event_end" name="End"/>
+    <bpmn:sequenceFlow id="flow_0" sourceRef="event_start" targetRef="step_freeze"/>
+    <bpmn:sequenceFlow id="flow_1" sourceRef="step_freeze" targetRef="step_environment"/>
+    <bpmn:sequenceFlow id="flow_2" sourceRef="step_environment" targetRef="step_pilot"/>
+    <bpmn:sequenceFlow id="flow_3" sourceRef="step_pilot" targetRef="step_followup"/>
+    <bpmn:sequenceFlow id="flow_4" sourceRef="step_followup" targetRef="step_checksums"/>
+    <bpmn:sequenceFlow id="flow_5" sourceRef="step_checksums" targetRef="event_end"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="shape_event_start" bpmnElement="event_start">
+        <dc:Bounds x="40" y="82" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_step_freeze" bpmnElement="step_freeze">
+        <dc:Bounds x="300" y="60" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_step_environment" bpmnElement="step_environment">
+        <dc:Bounds x="560" y="60" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_step_pilot" bpmnElement="step_pilot">
+        <dc:Bounds x="820" y="60" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_step_followup" bpmnElement="step_followup">
+        <dc:Bounds x="1080" y="60" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_step_checksums" bpmnElement="step_checksums">
+        <dc:Bounds x="1340" y="60" width="200" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_event_end" bpmnElement="event_end">
+        <dc:Bounds x="1600" y="82" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge_0" bpmnElement="flow_0">
+        <di:waypoint x="76" y="100"/>
+        <di:waypoint x="300" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_1" bpmnElement="flow_1">
+        <di:waypoint x="500" y="100"/>
+        <di:waypoint x="560" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_2" bpmnElement="flow_2">
+        <di:waypoint x="760" y="100"/>
+        <di:waypoint x="820" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_3" bpmnElement="flow_3">
+        <di:waypoint x="1020" y="100"/>
+        <di:waypoint x="1080" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_4" bpmnElement="flow_4">
+        <di:waypoint x="1280" y="100"/>
+        <di:waypoint x="1340" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_5" bpmnElement="flow_5">
+        <di:waypoint x="1540" y="100"/>
+        <di:waypoint x="1600" y="100"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

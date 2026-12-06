@@ -9,12 +9,16 @@ on:
       - 'research/results/T18.001*'
       - 'results/exploratory/T18.001*'
       - '.github/workflows/counterexample-replay.yml'
+      - 'src/iatonoesis/experiment_evidence.py'
+      - 'research/evidence/pipelines/T18.001-counterexample/**'
   push:
     branches: [main]
     paths:
       - 'src/iatonoesis/counterexample*.py'
       - 'tests/test_counterexample*.py'
       - '.github/workflows/counterexample-replay.yml'
+      - 'src/iatonoesis/experiment_evidence.py'
+      - 'research/evidence/pipelines/T18.001-counterexample/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,7 +41,18 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.15.2"
+      - name: Freeze experiment inputs and pipeline
+        id: freeze
+        shell: bash
+        env:
+          PYTHONPATH: src
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/counterexample
+          printf 'started_at=%s\n' "$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+          python -m iatonoesis.experiment_evidence freeze --pipeline research/evidence/pipelines/T18.001-counterexample/0.1.0/pipeline.json --out artifacts/counterexample/input-snapshot.json
       - name: Regenerate both exploratory results twice
+        id: replay
         shell: bash
         env:
           PYTHONPATH: src
@@ -52,8 +67,65 @@ jobs:
           python -m iatonoesis.counterexample_followup --output artifacts/counterexample/v0.2.0.json
           python -m iatonoesis.counterexample_followup --output /tmp/counterexample-v2-repeat.json
           cmp artifacts/counterexample/v0.2.0.json /tmp/counterexample-v2-repeat.json
-          sha256sum artifacts/counterexample/*.json > artifacts/counterexample/SHA256SUMS
+          sha256sum artifacts/counterexample/v0.1.0.json artifacts/counterexample/v0.2.0.json > artifacts/counterexample/SHA256SUMS
+      - name: Record versioned run evidence
+        if: ${{ always() && steps.freeze.outcome == 'success' }}
+        shell: bash
+        env:
+          PYTHONPATH: src
+          REPLAY_OUTCOME: ${{ steps.replay.outcome }}
+          STARTED_AT: ${{ steps.freeze.outputs.started_at }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime
+          import json
+          import os
+          import platform
+          import subprocess
+          from pathlib import Path
+
+          pipeline = json.loads(Path("research/evidence/pipelines/T18.001-counterexample/0.1.0/pipeline.json").read_text())
+          outcome = os.environ["REPLAY_OUTCOME"]
+          status = "executed" if outcome == "success" else "skipped" if outcome == "skipped" else "failed"
+          produced = [o["id"] for o in pipeline["outputs"] if Path(o["path"]).is_file()]
+          execution = {
+              "run_id": f"github-actions-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}",
+              "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "command": [
+                  "python --version > artifacts/counterexample/environment.txt",
+                  "git rev-parse HEAD >> artifacts/counterexample/environment.txt",
+                  "python -m iatonoesis.counterexample_pilot --output artifacts/counterexample/v0.1.0.json",
+                  "python -m iatonoesis.counterexample_pilot --output /tmp/counterexample-v1-repeat.json",
+                  "cmp artifacts/counterexample/v0.1.0.json /tmp/counterexample-v1-repeat.json",
+                  "python -m iatonoesis.counterexample_followup --output artifacts/counterexample/v0.2.0.json",
+                  "python -m iatonoesis.counterexample_followup --output /tmp/counterexample-v2-repeat.json",
+                  "cmp artifacts/counterexample/v0.2.0.json /tmp/counterexample-v2-repeat.json",
+                  "sha256sum artifacts/counterexample/v0.1.0.json artifacts/counterexample/v0.2.0.json > artifacts/counterexample/SHA256SUMS",
+              ],
+              "environment": {
+                  "python": platform.python_version(),
+                  "platform": platform.platform(),
+                  "started_at": os.environ["STARTED_AT"],
+                  "finished_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "workflow_url": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              },
+              "seeds": {"pilot": 1107, "followup": 2401},
+              "status": status,
+              "reason": None if status == "executed" else f"replay outcome: {outcome}",
+              "produced_outputs": produced,
+          }
+          Path("artifacts/counterexample/execution.json").write_text(json.dumps(execution, indent=2) + "\n")
+          PY
+          manifest=$(python -m iatonoesis.experiment_evidence record --pipeline research/evidence/pipelines/T18.001-counterexample/0.1.0/pipeline.json --frozen artifacts/counterexample/input-snapshot.json --execution artifacts/counterexample/execution.json --out artifacts/counterexample/evidence)
+          python - "$manifest" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          print("EVIDENCE_MANIFEST_JSON " + json.dumps(json.loads(Path(sys.argv[1]).read_text()), separators=(",", ":")))
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ always() && steps.freeze.outcome == 'success' }}
         with:
           name: synthetic-counterexample-${{ github.sha }}
           path: artifacts/counterexample/

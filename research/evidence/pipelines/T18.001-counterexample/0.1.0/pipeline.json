@@ -1,0 +1,137 @@
+{
+  "experiment_id": "T18.001-counterexample",
+  "inputs": [
+    {
+      "id": "package",
+      "label": "Package entry",
+      "path": "src/iatonoesis/__init__.py"
+    },
+    {
+      "id": "recorder",
+      "label": "Evidence recorder",
+      "path": "src/iatonoesis/experiment_evidence.py"
+    },
+    {
+      "id": "pilot_code",
+      "label": "Original finite domain implementation",
+      "path": "src/iatonoesis/counterexample_pilot.py"
+    },
+    {
+      "id": "followup_code",
+      "label": "Followup implementation",
+      "path": "src/iatonoesis/counterexample_followup.py"
+    },
+    {
+      "id": "pilot_protocol",
+      "label": "Original protocol",
+      "path": "research/protocols/T18.001-counterexample-pilot.v0.1.0.md"
+    },
+    {
+      "id": "followup_protocol",
+      "label": "Followup protocol",
+      "path": "research/protocols/T18.001-counterexample-followup.v0.2.0.md"
+    },
+    {
+      "id": "workflow",
+      "label": "Hosted replay workflow",
+      "path": ".github/workflows/counterexample-replay.yml"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "runtime",
+      "label": "Runtime and checkout",
+      "path": "artifacts/counterexample/environment.txt",
+      "retention": "git"
+    },
+    {
+      "id": "original",
+      "label": "Original raw result",
+      "path": "artifacts/counterexample/v0.1.0.json",
+      "retention": "git"
+    },
+    {
+      "id": "followup",
+      "label": "Followup raw result",
+      "path": "artifacts/counterexample/v0.2.0.json",
+      "retention": "git"
+    },
+    {
+      "id": "checksums",
+      "label": "Output checksums",
+      "path": "artifacts/counterexample/SHA256SUMS",
+      "retention": "git"
+    }
+  ],
+  "schema_version": "0.1.0",
+  "scope": "synthetic_only",
+  "steps": [
+    {
+      "id": "freeze",
+      "label": "Freeze code and protocols",
+      "produces": [
+        "frozen"
+      ],
+      "uses": [
+        "package",
+        "recorder",
+        "pilot_code",
+        "followup_code",
+        "pilot_protocol",
+        "followup_protocol",
+        "workflow"
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "Record runtime and checkout",
+      "produces": [
+        "runtime"
+      ],
+      "uses": [
+        "frozen",
+        "workflow"
+      ]
+    },
+    {
+      "id": "pilot",
+      "label": "Run original twice and compare bytes",
+      "produces": [
+        "original"
+      ],
+      "uses": [
+        "frozen",
+        "runtime",
+        "pilot_code",
+        "pilot_protocol"
+      ]
+    },
+    {
+      "id": "followup",
+      "label": "Run followup twice and compare bytes",
+      "produces": [
+        "followup"
+      ],
+      "uses": [
+        "frozen",
+        "runtime",
+        "pilot_code",
+        "followup_code",
+        "followup_protocol"
+      ]
+    },
+    {
+      "id": "checksums",
+      "label": "Record output checksums",
+      "produces": [
+        "checksums"
+      ],
+      "uses": [
+        "original",
+        "followup"
+      ]
+    }
+  ],
+  "track_task": "T18.001",
+  "version": "0.1.0"
+}

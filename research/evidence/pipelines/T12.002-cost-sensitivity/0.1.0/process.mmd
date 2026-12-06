@@ -1,0 +1,12 @@
+flowchart LR
+    event_start([Start])
+    event_end([End])
+    step_freeze["Freeze assumptions and source"]
+    step_scenario_grid["Generate fixed 45 scenario grid"]
+    step_account["Compute paired resource use and costs"]
+    step_summarize["Summarize all scenarios and limitations"]
+    event_start --> step_freeze
+    step_freeze --> step_scenario_grid
+    step_scenario_grid --> step_account
+    step_account --> step_summarize
+    step_summarize --> event_end
