@@ -91,6 +91,13 @@
       "outcome": "pass",
       "receipt": "research/methods/selective-threshold-protocol-v0.1.0.md",
       "scope": "Bounded model-independent synthetic binary/exclusive Choice evaluation and calibration-only selection protocol. Exact pin reproduction, no candidate and adverse holdout retained. No actual model, clinical threshold, external reference or release qualification."
+    },
+    {
+      "commit": "92f77cedd7470d5056c93e9cc44bfc9a184b2bf4",
+      "command": "Inspect exact receiving CatBoost/TabICL/TabPFN native receipts and B07 workflow sources; four old automatic triggers rejected, six proposed/unchanged manual-only configurations passed static checks, ordinary CI trigger unchanged",
+      "outcome": "partial",
+      "receipt": "conductor/tracks/00-foundation/b07-runtime-reconciliation-20261206.md",
+      "scope": "Reuse pinned d1 snapshot integrity and prior CPU candidate evidence; d1 native loading remains held, no connected local devices. T20.011 not accepted."
     }
   ]
 }
