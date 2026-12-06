@@ -1,0 +1,13 @@
+{
+  "adapter_sha256": null,
+  "artifact_kind": "adapted",
+  "consumer_contract": "decision-models/0.1",
+  "consumer_schema_blob": "60bf5e16ea04404ba53bea86583fa11aa40bff48",
+  "expires_at": "2027-01-01T00:00:00Z",
+  "fixture_id": "fixture-choice-text",
+  "route_eligible": false,
+  "schema_version": "0.1.0",
+  "scope": "synthetic_receiving_fixture",
+  "simulated_adapter_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "weights_sha256": null
+}
