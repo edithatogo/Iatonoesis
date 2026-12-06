@@ -4,14 +4,14 @@ Owner [#113](https://github.com/edithatogo/Iatonoesis/issues/113). Canonical [pr
 
 ## Optimised dispatch — 6 December 2026
 
-User approval covers incorporating the recommendations and reversible, synthetic downstream engineering, not new clinical/data/licence/compute/activation authority. Preserve all historical task IDs; T20.009 and T20.010 add independent early receiving and zero-shot checkpoints. No canonical task is accepted by this update.
+User approval covers incorporating the recommendations and reversible, synthetic downstream engineering, not new clinical/data/licence/compute/activation authority. Preserve all historical task IDs; T20.009 and T20.010 add independent early receiving and zero-shot checkpoints; T20.011 separates the single-case synthetic native feasibility gate. No canonical task is accepted by this update.
 
 | Lane | Dispatch | Completion gate |
 |---|---|---|
 | Common research foundation | Reconcile T00/T11/T14 evidence first; consult the current canonical programme | Exact task receipts and prerequisite acceptance; do not mark globally complete from green software CI |
 | Early parallel preparation | T20.001 source/runtime evidence, T20.002 text data mapping, T20.004 metric fixtures, T20.009 DM02 receiving fixture/envelope; T20.006 schema-only optional | May prepare synthetic/source-metadata artifacts before dependencies accept; formal acceptance and all native/data access remain gated |
-| First native probe | T20.010 one pinned d1-2B text Choice; reuse B07 receipt from PR #112 only after receiving verification; local bytes reverified | Explicit execution authority, reviewed dependency lock, no-network/no-secrets isolation, runtime and memory measurements |
-| First matched benchmark | T20.010 one qualified text dataset; deterministic and conventional controls plus zero-shot; calibration/development only for threshold and adaptation decisions | Freeze independent test partition; no holdout tuning; all attempts including failures; decision on adequacy by prespecified harm, coverage and cost |
+| First native probe | T20.011 one pinned d1-2B text Choice; reuse B07 receipt from PR #112 only after receiving verification; local bytes reverified | Explicit execution authority, reviewed dependency lock, no-network/no-secrets isolation, runtime and memory measurements |
+| First matched benchmark | T20.010 after T20.011 one qualified text dataset; deterministic and conventional controls plus zero-shot; calibration/development only for threshold and adaptation decisions | Freeze independent test partition; no holdout tuning; all attempts including failures; decision on adequacy by prespecified harm, coverage and cost |
 | Conditional adaptation | T20.003 then T20.005 only for justified gap; qualify one hardware/trainer tuple first | Adapted bundles require their own accepted matched evidence and export parity; negative outcome retained |
 | Conditional expansion | Remaining text cohort, vision quality, span extraction, LFM3, 600M/3B/Omni and second hardware | Separate rights/capability and benchmark admission per tuple; no shared all-modalities gate |
 | Package and receive | T20.007 base or adapted manifest; T20.008 final receiving | No adapter file required for base-only bundle; exact tuple qualification, rights, consumer acceptance and disabled-by-default delivery |
@@ -30,7 +30,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 - [ ] **T20.002** — Qualify Tier 1 data and leakage-safe decision JSONL (#113)
   - Depends on: T14.001, T00.004.
   - Accept: Qualify one text cohort first (MedHal, MedHallu only if rights/schema/lineage satisfied); separate source admission and grouped train/calibration/test, cross-source overlap, hashes. Subsequent cohorts independently gated; image rights and modalities cannot block first text study. No restricted/public-CI real data.
-  - Evidence: [MedHallu lineage audit](../../../datasets/qualification/t20-medhallu-lineage-v0.1.0.md), #123 received; partial, no actual data or rights admission. [Article rights pilot and independent reference pathway](../../../datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md); no reference or source admission.
+  - Evidence: [MedHallu lineage audit](../../../datasets/qualification/t20-medhallu-lineage-v0.1.0.md), #123 received; partial, no actual data or rights admission. [Article rights pilot and independent reference pathway](../../../datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md); no reference or source admission. [Expanded metadata screen](../../../datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md); 17 explicit CC BY leads, no admission.
 
 - [ ] **T20.003** — Qualify local training toolchains and resource profiles for justified adaptation (#113)
   - Depends on: T20.001, T20.010, T00.006.
@@ -68,9 +68,14 @@ Prefer deterministic checks first; do not invoke a decision model for an already
   - Evidence: [model-free producer fixture](receiving-fixture.md) received via #116; independent consumer controls and allocation pending.
 
 - [ ] **T20.010** — Qualify one text-only zero-shot decision and matched baseline before training (#113)
-  - Depends on: T20.001, T20.002, T20.004, T00.006, T14.004.
-  - Accept: After explicit native-execution admission and local immutable snapshot verification, run one bounded synthetic Choice probe, then matched rights-cleared text development/calibration comparison with deterministic and conventional controls; freeze thresholds, assess on untouched holdout only after adaptation decision is fixed, or reserve separate final holdout for optional adaptation. Record complete attempt/abstention, calibration, latency and memory receipts; stop or advance per prespecified harm/coverage/resource margins. Images, LFM3 and other candidates separate optional arms.
+  - Depends on: T20.001, T20.002, T20.004, T00.006, T14.004, T20.011.
+  - Accept: After accepted T20.011 exact-tuple native feasibility plus all existing independent data, metric, runtime and reference gates, run matched rights-cleared text development/calibration comparison with deterministic and conventional controls; freeze thresholds, assess on untouched holdout only after adaptation decision is fixed, or reserve separate final holdout for optional adaptation. Record complete attempt/abstention, calibration, latency and memory receipts; stop or advance per prespecified harm/coverage/resource margins. Images, LFM3 and other candidates separate optional arms.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+
+- [ ] **T20.011** — Execute one separately admitted native synthetic text Choice feasibility probe (#113)
+  - Depends on: T20.001, T11.001.
+  - Accept: Only after separate explicit native-execution authority, exact legal-entity/use and licence determination, verified local immutable full snapshot, reviewed locked dependencies, OS-enforced no-network/no-secrets/read-only isolation and resource/deadline/cancellation bounds: execute one predeclared generated B07 text Choice case, preserve validated typed probabilities or explicit unavailable/failure, actual device/runtime/weight/processor hashes, latency and peak memory. Do not use real data or hosted model fallback; no model training, registry admission, clinical use or release. Failed/unavailable feasibility is retained, not a pass; exact native success is needed for the matched benchmark.
+  - Evidence: pending; no native execution. [Gate reconciliation](../../decisions/20261206-t20-engineering-and-scientific-gates.md).
 
 ## T20.001 runtime readiness follow-up — 6 December
 
@@ -87,3 +92,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 ## B07-J controlled synthetic benchmark follow-up
 
 [Executed perturbation matrix](../../../research/methods/b07-counterfactual-matrix-v0.1.0.md) separates wording and option order and exposes missing, conflict, unfamiliar and quoted instruction/evidence cases. 513 attempts on the original template control, 117 false-assurance questions in the quoted-example condition; no independent holdout, native model result or benchmark admission. Preserve the negative baseline. No dependency bypass for T20.010.
+
+## Engineering versus scientific gate amendment
+
+[Reconciliation](../../decisions/20261206-t20-engineering-and-scientific-gates.md): bounded T00.005 metrics are independent of external reference admission; T20.004 is ready for policy-protocol completion. T20.011 is the separately admitted synthetic native measurement before T20.010. T20.010 retains every prior scientific prerequisite. No native execution authority, task-specific calibration, model distribution or activation inferred.

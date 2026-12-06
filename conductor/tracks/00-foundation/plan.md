@@ -17,17 +17,17 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 - [ ] **T00.004** — Freeze calibration/development/test partitions and rights ledger (#1)
   - Depends on: T00.003.
   - Accept: Independent holdouts, site/temporal split where appropriate; no protected data in Git.
-  - Evidence: [Synthetic freeze](partition-freeze-20261206.md), #120 received; external independent reference and rights held. [Article rights pilot and independent reference pathway](../../../datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md); no reference or source admission.
-- [ ] **T00.005** — Implement common metrics and confidence intervals (#1)
-  - Depends on: T00.004.
+  - Evidence: [Synthetic freeze](partition-freeze-20261206.md), #120 received; external independent reference and rights held. [Article rights pilot and independent reference pathway](../../../datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md); no reference or source admission. [Expanded metadata screen](../../../datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md); 17 explicit CC BY leads, no admission.
+- [x] **T00.005** — Implement common metrics and confidence intervals (#1)
+  - Depends on: T00.003.
   - Accept: Known analytic fixtures, denominator/abstention tests and seeded bootstrap; differential reference.
-  - Evidence: [Differential numerical qualification](../../../research/methods/selective-choice-assurance-v0.1.0.md) and [exact interval oracle](../../../research/methods/selective-interval-oracle-v0.1.0.md); partial, T00.004 remains unaccepted.
+  - Evidence: [6 December engineering gate reconciliation](../../decisions/20261206-t20-engineering-and-scientific-gates.md); fresh 94 focused /129 total local regression tests, exact differential receipt and rational interval oracle; accepted for bounded common metric software only.
 - [ ] **T00.006** — Qualify CPU-first model adapter and optional HF runtime (#1)
   - Depends on: T00.005.
   - Accept: Exact model revision, licence, memory/latency budget, offline fail-closed; no default network.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
 - [ ] **T00.007** — Enable CI, one-command assurance, results storage and issue reconciliation (#1)
-  - Depends on: T00.006.
+  - Depends on: T00.006, T00.004.
   - Accept: Required hosted checks, exact-head receipt and bidirectional plan/issue check; no false success on skip.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
 
@@ -54,3 +54,7 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 ## T00.004 synthetic freeze follow-up — 6 December
 
 [Partition freeze and rights-ledger increment](partition-freeze-20261206.md): tested synthetic payload/ledger binding, disjoint groups, temporal separation and explicit non-confirmatory scope. External reference/rights admission still held; no canonical acceptance or dependency bypass.
+
+## Independent engineering dispatch amendment
+
+[Gate reconciliation](../../decisions/20261206-t20-engineering-and-scientific-gates.md): T00.005 proposed accepted for bounded metric software after T00.003; T00.004 remains open, T00.007 retains it explicitly. T00.006 now dependency-ready for adapter engineering; actual native execution remains separately gated.

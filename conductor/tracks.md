@@ -4,7 +4,7 @@ Track-level states are summaries; see exact task evidence and historical ledgers
 
 | ID | Track | Track dependencies | Task-level cross-track prerequisites | Tasks | Issue | State |
 |---|---|---|---|---:|---|---|
-| 00 | [Research infrastructure](tracks/00-foundation/spec.md) | none | none | 7 | [#1](https://github.com/edithatogo/Iatonoesis/issues/1) | in_progress (3/7 engineering tasks accepted) |
+| 00 | [Research infrastructure](tracks/00-foundation/spec.md) | none | none | 7 | [#1](https://github.com/edithatogo/Iatonoesis/issues/1) | in_progress (4/7 engineering tasks accepted) |
 | 01 | [Layout-aware document readers](tracks/01-layout-readers/spec.md) | T00 (#1) | T00 (#1), T11 (#12), T14 (#15) | 13 | [#2](https://github.com/edithatogo/Iatonoesis/issues/2) | planned |
 | 02 | [Extractive taggers](tracks/02-extractive-taggers/spec.md) | T00 (#1) | T00 (#1), T11 (#12), T14 (#15) | 13 | [#3](https://github.com/edithatogo/Iatonoesis/issues/3) | planned |
 | 03 | [Graph models](tracks/03-graph-models/spec.md) | T00 (#1) | T00 (#1), T11 (#12), T14 (#15) | 13 | [#4](https://github.com/edithatogo/Iatonoesis/issues/4) | planned |
@@ -25,6 +25,6 @@ Track-level states are summaries; see exact task evidence and historical ledgers
 | 18 | [Counterexamples, failure attribution and transportability](tracks/18-system-assurance/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 4 | [#19](https://github.com/edithatogo/Iatonoesis/issues/19) | planned |
 | 19 | [Clinical commitment stewardship](tracks/19-commitment-memory/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 2 | [#20](https://github.com/edithatogo/Iatonoesis/issues/20) | planned |
 
-| 20 | [Local Foundation Models and Healthcare Decision Gates](tracks/20-lfm-health-decisions/spec.md) | T00 (#1), T11 (#12), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 10 | [#113](https://github.com/edithatogo/Iatonoesis/issues/113) | in_progress (partial engineering evidence) |
+| 20 | [Local Foundation Models and Healthcare Decision Gates](tracks/20-lfm-health-decisions/spec.md) | T00 (#1), T11 (#12), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 11 | [#113](https://github.com/edithatogo/Iatonoesis/issues/113) | in_progress (partial engineering evidence) |
 
 Original IDs retained. See [roadmap](roadmap.md).

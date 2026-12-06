@@ -100,6 +100,13 @@
               "outcome": "partial",
               "receipt": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
               "scope": "Proposed separately blinded independent reference lane; no actual holdout, source rights determination or reference adjudication."
+            },
+            {
+              "commit": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+              "command": "Actual 500-PMID key-set PMC ID Converter screening (200+200+100), 83 mapped; PubMed copyright status for all 83 (8x10+3), aggregate metadata only",
+              "outcome": "partial",
+              "receipt": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md",
+              "scope": "83/500 PMC mappings; 17 explicit positive CC BY metadata leads; no actual MedHallu row join, exact article-version rights, independent reference or dataset admission"
             }
           ]
         },
@@ -109,10 +116,10 @@
           "title": "Implement common metrics and confidence intervals",
           "acceptance": "Known analytic fixtures, denominator/abstention tests and seeded bootstrap; differential reference.",
           "depends_on": [
-            "T00.004"
+            "T00.003"
           ],
           "issue": 1,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
           "evidence": [
             {
@@ -128,6 +135,13 @@
               "outcome": "partial",
               "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
               "scope": "Exact arithmetic cluster interval oracle; prerequisite T00.004 held"
+            },
+            {
+              "commit": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+              "command": "PYTHONPATH=src python -m pytest -q tests (129 passed); PYTHONPATH=src python -m pytest -q --cov=iatonoesis.selective_assurance --cov=iatonoesis.selective_choice --cov=iatonoesis.selective_binding --cov-report=term-missing tests/test_selective_assurance.py tests/test_selective_choice.py tests/test_selective_binding.py tests/test_selective_interval_oracle.py (94 passed, 324/324 statements); PYTHONPATH=src python research/methods/check-selective-numerics.py (byte-identical existing receipt)",
+              "outcome": "pass",
+              "receipt": "conductor/decisions/20261206-t20-engineering-and-scientific-gates.md",
+              "scope": "Bounded common numerical/denominator/interval engineering only; independent data, statistical validity and clinical gates unchanged"
             }
           ]
         },
@@ -150,7 +164,8 @@
           "title": "Enable CI, one-command assurance, results storage and issue reconciliation",
           "acceptance": "Required hosted checks, exact-head receipt and bidirectional plan/issue check; no false success on skip.",
           "depends_on": [
-            "T00.006"
+            "T00.006",
+            "T00.004"
           ],
           "issue": 1,
           "status": "planned",
@@ -2389,6 +2404,13 @@
               "outcome": "partial",
               "receipt": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
               "scope": "Metadata-only article rights pilot; explicit licence lead on 1/20 PubMedQA development-pool IDs; 19 no positive open-reuse metadata, not legal prohibitions; no corpus admission."
+            },
+            {
+              "commit": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+              "command": "Actual 500-PMID key-set PMC ID Converter screening (200+200+100), 83 mapped; PubMed copyright status for all 83 (8x10+3), aggregate metadata only",
+              "outcome": "partial",
+              "receipt": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md",
+              "scope": "83/500 PMC mappings; 17 explicit positive CC BY metadata leads; no actual MedHallu row join, exact article-version rights, independent reference or dataset admission"
             }
           ]
         },
@@ -2810,6 +2832,13 @@
               "outcome": "partial",
               "receipt": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
               "scope": "Pinned prior PubMedQA source keys; author-test exclusion; 20 source-level rights lookups; no actual MedHallu join or benchmark admission."
+            },
+            {
+              "commit": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+              "command": "Actual 500-PMID key-set PMC ID Converter screening (200+200+100), 83 mapped; PubMed copyright status for all 83 (8x10+3), aggregate metadata only",
+              "outcome": "partial",
+              "receipt": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md",
+              "scope": "83/500 PMC mappings; 17 explicit positive CC BY metadata leads; no actual MedHallu row join, exact article-version rights, independent reference or dataset admission"
             }
           ]
         },
@@ -2968,9 +2997,24 @@
             "T20.002",
             "T20.004",
             "T00.006",
-            "T14.004"
+            "T14.004",
+            "T20.011"
           ],
-          "acceptance": "After explicit native-execution admission and local immutable snapshot verification, run one bounded synthetic Choice probe, then matched rights-cleared text development/calibration comparison with deterministic and conventional controls; freeze thresholds, assess on untouched holdout only after adaptation decision is fixed, or reserve separate final holdout for optional adaptation. Record complete attempt/abstention, calibration, latency and memory receipts; stop or advance per prespecified harm/coverage/resource margins. Images, LFM3 and other candidates separate optional arms.",
+          "acceptance": "After accepted T20.011 exact-tuple native feasibility plus all existing independent data, metric, runtime and reference gates, run matched rights-cleared text development/calibration comparison with deterministic and conventional controls; freeze thresholds, assess on untouched holdout only after adaptation decision is fixed, or reserve separate final holdout for optional adaptation. Record complete attempt/abstention, calibration, latency and memory receipts; stop or advance per prespecified harm/coverage/resource margins. Images, LFM3 and other candidates separate optional arms.",
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.011",
+          "key": "bounded-native-probe",
+          "title": "Execute one separately admitted native synthetic text Choice feasibility probe",
+          "depends_on": [
+            "T20.001",
+            "T11.001"
+          ],
+          "acceptance": "Only after separate explicit native-execution authority, exact legal-entity/use and licence determination, verified local immutable full snapshot, reviewed locked dependencies, OS-enforced no-network/no-secrets/read-only isolation and resource/deadline/cancellation bounds: execute one predeclared generated B07 text Choice case, preserve validated typed probabilities or explicit unavailable/failure, actual device/runtime/weight/processor hashes, latency and peak memory. Do not use real data or hosted model fallback; no model training, registry admission, clinical use or release. Failed/unavailable feasibility is retained, not a pass; exact native success is needed for the matched benchmark.",
           "issue": 113,
           "status": "planned",
           "application": null,

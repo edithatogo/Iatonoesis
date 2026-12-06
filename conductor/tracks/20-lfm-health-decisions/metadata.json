@@ -77,6 +77,13 @@
       "outcome": "partial",
       "receipt": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
       "scope": "Pinned prior PubMedQA source keys; author-test exclusion; 20 source-level rights lookups; no actual MedHallu join or benchmark admission."
+    },
+    {
+      "commit": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+      "command": "Actual 500-PMID key-set PMC ID Converter screening (200+200+100), 83 mapped; PubMed copyright status for all 83 (8x10+3), aggregate metadata only",
+      "outcome": "partial",
+      "receipt": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md",
+      "scope": "83/500 PMC mappings; 17 explicit positive CC BY metadata leads; no actual MedHallu row join, exact article-version rights, independent reference or dataset admission"
     }
   ]
 }
