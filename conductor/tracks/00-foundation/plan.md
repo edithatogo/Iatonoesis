@@ -10,10 +10,10 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
   - Depends on: T00.001.
   - Accept: Schema rejects missing provenance, unknown state, inconsistent metric denominator and leakage.
   - Evidence: [6 December reconciliation](evidence-reconciliation-20261206.md), `2a792fbdd23f7ad41366f2ed6d999c5df2d1e51c`; 12 executed run-contract tests; structural schema only.
-- [ ] **T00.003** — Build deterministic run harness and synthetic dataset manifest (#1)
+- [x] **T00.003** — Build deterministic run harness and synthetic dataset manifest (#1)
   - Depends on: T00.002.
   - Accept: Two same-seed runs produce identical canonical outputs; record hash, runtime, failures.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [two-run receipt](runner-replay-20261206.md), `a60ec2c47b894f85b577cdbf7d6fbdb68e0cf9f7`; same seed and identical prediction/failure hashes, observed elapsed times, explicit failure and unavailable arms.
 - [ ] **T00.004** — Freeze calibration/development/test partitions and rights ledger (#1)
   - Depends on: T00.003.
   - Accept: Independent holdouts, site/temporal split where appropriate; no protected data in Git.
@@ -46,3 +46,7 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 ## 6 December evidence reconciliation
 
 [Exact audit and execution receipts](evidence-reconciliation-20261206.md): T00.001 and .002 accepted for their stated engineering scope. T00.003–.007 remain open. This is not model, dataset or clinical qualification. Historical administrative blocks are retained above as historical observations, not current state.
+
+## T00.003 replay follow-up — 6 December
+
+[Execution receipt](runner-replay-20261206.md) accepts the existing runner for bounded synthetic repeatability. T00.004–.007 remain open; no native model or clinical acceptance.
