@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.2.0",
+  "candidate": "RD27",
+  "source": "https://physionet.org/content/mimic-iv-demo-omop/0.9/",
+  "doi": "10.13026/p1f5-7x35",
+  "source_release": "0.9, 2021-06-21",
+  "reported_people": 100,
+  "reported_license": "ODbL-1.0",
+  "rights_boundary": "Source use and licence terms apply; no vocabulary or raw database redistribution in this increment",
+  "source_family": "MIMIC",
+  "upstream_etl": {
+    "repo": "https://github.com/OHDSI/MIMIC",
+    "matching_release": "v0.9-beta",
+    "commit": "e4d55f1e8050a99d8331cffb74299728b6e3a7ba",
+    "current_main_inspected": "d209ed37bcc533a69923dfd413fb15d53a6dad58",
+    "note": "Publisher identifies matching release; not a validated upgrade path or run of ETL"
+  },
+  "publisher_limits": [
+    "100-person demonstration, not independent external validation",
+    "Local custom concepts only; full standard vocabulary separately obtained/licensed",
+    "Notes and some clinical input/output mappings incomplete; historical prescription/administration gaps",
+    "Source dates may be shifted; verify within-person chronology and observation periods before time-dependent tasks"
+  ],
+  "required_files": [
+    "SHA256SUMS.txt",
+    "1_omop_data_csv/person.csv",
+    "1_omop_data_csv/visit_occurrence.csv",
+    "1_omop_data_csv/observation_period.csv",
+    "1_omop_data_csv/condition_occurrence.csv",
+    "1_omop_data_csv/cdm_source.csv"
+  ],
+  "audit": {
+    "implementation": "src/iatonoesis/hospital_outcomes_omop.py",
+    "workflow": ".github/workflows/b07-omop-source-audit.yml",
+    "trigger": "manual workflow_dispatch only",
+    "state": "actual_selected_tables_structural_audit_completed_not_admitted",
+    "checks": [
+      "publisher manifest SHA256 and selected file checksums",
+      "reported native CDM version",
+      "100 distinct persons",
+      "required subset headers and row shape",
+      "duplicate/missing primary keys, person and visit linkage",
+      "visit and observation-period date plausibility",
+      "zero/missing condition concept IDs (not proof of standard mapping)"
+    ],
+    "limitation": "Actual limited subset checks passed. No full CDM conformance, DQD, vocabulary mapping validation, cohort label definition, migration or clinical admission. Main manual-only dispatch unchanged.",
+    "receipt": "results/benchmarks/b07-omop-source-audit-v0.1.0.json",
+    "run": 47592577372,
+    "artifact": 15963337457,
+    "artifact_sha256": "e2638c4223eef3cd53c6befdc91dc2bc730eb2942f9022dbd8f90d516b4ec2ea",
+    "native_cdm_version": "5.3.1",
+    "actual_results": {
+      "person_count": 100,
+      "visit_occurrence_rows": 852,
+      "condition_occurrence_rows": 16441,
+      "observation_period_rows": 100,
+      "all_selected_file_checksums_matched": true,
+      "summary": {
+        "cdm_source": {
+          "rows": "1–9"
+        },
+        "condition_occurrence": {
+          "duplicate_key": 0,
+          "missing_key": 0,
+          "orphan_person": 0,
+          "orphan_visit": 0,
+          "rows": 16441,
+          "visit_person_mismatch": 0,
+          "zero_concept": 0
+        },
+        "observation_period": {
+          "duplicate_key": 0,
+          "invalid_date_order": 0,
+          "missing_key": 0,
+          "missing_or_invalid_date": 0,
+          "orphan_person": 0,
+          "rows": 100
+        },
+        "person": {
+          "rows": 100
+        },
+        "visit_occurrence": {
+          "duplicate_key": 0,
+          "invalid_date_order": 0,
+          "missing_key": 0,
+          "missing_or_invalid_date": 0,
+          "orphan_person": 0,
+          "rows": 852
+        }
+      }
+    }
+  },
+  "qualification": "not_admitted",
+  "supersedes": "datasets/qualification/b07-rd27.v0.1.0.json"
+}

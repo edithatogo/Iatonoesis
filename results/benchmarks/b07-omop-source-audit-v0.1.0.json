@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.1.0",
+  "scope": "actual_public_source_aggregate_integrity_and_interoperability_only",
+  "qualification": "not_admitted",
+  "execution": {
+    "repository": "edithatogo/Iatonoesis",
+    "base_commit": "a269fc02cb4763dc479f4274e4a348f78dfe95d1",
+    "execution_head": "f8a0bd47734f783a62992897d35125be236178cd",
+    "pr": 108,
+    "pr_disposition": "closed_unmerged",
+    "run": 47592577372,
+    "workflow": "one-time explicit opt-in; unchanged audit body; two fixed same-repository PR-opened jobs; no trigger merged into main",
+    "artifact_verification": "Independently downloaded both ZIPs and matched GitHub SHA256; each contains exactly one aggregate JSON."
+  },
+  "uci": {
+    "job": 145902107398,
+    "artifact": 15963441807,
+    "artifact_zip_bytes": 578,
+    "artifact_zip_sha256": "8152651e4fbfaf90d915fe230da61ab0afd018203c8b5a82b9af7c78ceb0ba7a",
+    "artifact_json_sha256": "b6321ef2bd101cf067e67c8ed1858f48a5f334c310542fc38a88b6a888e5e972",
+    "result": {
+      "cdm_conformant": false,
+      "clinical_fit": false,
+      "dates_available": false,
+      "eligible": {
+        "disposition_category": 97062,
+        "expired_disposition": 97062,
+        "recorded_readmission_lt30": 94639,
+        "recorded_stay_days": 97062,
+        "stay_at_least_7_days": 97062
+      },
+      "missing_diagnosis_slots": {
+        "diag_1": 21,
+        "diag_2": 358,
+        "diag_3": 1423
+      },
+      "person_groups": 71518,
+      "qualification": "not_admitted",
+      "raw_records_in_receipt": false,
+      "representation": "omop_aligned_projection",
+      "rows": 101766,
+      "source": "B07",
+      "source_family": "UCI diabetes",
+      "source_integrity": {
+        "bytes": 3170254,
+        "sha256": "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a"
+      },
+      "standard_concepts_mapped": 0,
+      "status": "projection_audit_completed"
+    }
+  },
+  "mimic": {
+    "job": 145902107098,
+    "artifact": 15963337457,
+    "artifact_zip_bytes": 876,
+    "artifact_zip_sha256": "e2638c4223eef3cd53c6befdc91dc2bc730eb2942f9022dbd8f90d516b4ec2ea",
+    "artifact_json_sha256": "aaef7eadf09428c410988475d6cca74e26e04b2aa2948aaae045b25a2c1c0ade",
+    "result": {
+      "cdm_conformance": "not_established",
+      "cdm_version_reported": "5.3.1",
+      "clinical_fit": false,
+      "person_count": 100,
+      "publisher_manifest_sha256": "411539303b25534e26af4057b60e8a3727433808a100fd95c92da6113c786220",
+      "raw_records_in_receipt": false,
+      "scope": "interoperability_smoke_only",
+      "source": "RD27",
+      "source_family": "MIMIC",
+      "source_version": "0.9",
+      "status": "structural_audit_completed",
+      "tables": {
+        "cdm_source": {
+          "rows": "1–9"
+        },
+        "condition_occurrence": {
+          "duplicate_key": 0,
+          "missing_key": 0,
+          "orphan_person": 0,
+          "orphan_visit": 0,
+          "rows": 16441,
+          "visit_person_mismatch": 0,
+          "zero_concept": 0
+        },
+        "observation_period": {
+          "duplicate_key": 0,
+          "invalid_date_order": 0,
+          "missing_key": 0,
+          "missing_or_invalid_date": 0,
+          "orphan_person": 0,
+          "rows": 100
+        },
+        "person": {
+          "rows": 100
+        },
+        "visit_occurrence": {
+          "duplicate_key": 0,
+          "invalid_date_order": 0,
+          "missing_key": 0,
+          "missing_or_invalid_date": 0,
+          "orphan_person": 0,
+          "rows": 852
+        }
+      },
+      "verified_files": {
+        "cdm_source": {
+          "bytes": 449,
+          "sha256": "69c720a89e846384cba872feb019b409afb14b3e82f84572c8ea5ab9bf00999e"
+        },
+        "condition_occurrence": {
+          "bytes": 2788295,
+          "sha256": "1eb2a5a62c3cc30816fa49f92910e7d63fa55910c27b26a05e3e704ebf13f4e1"
+        },
+        "observation_period": {
+          "bytes": 6991,
+          "sha256": "b0c263713d3bc71059e9673a9890f855171ab94e14355afba517c96a0c4109f8"
+        },
+        "person": {
+          "bytes": 8380,
+          "sha256": "f816b5c57d8b13858a3c924e2cf8d30d838f2eb5e50ffcf74f0339448d0e831f"
+        },
+        "visit_occurrence": {
+          "bytes": 151595,
+          "sha256": "ee4f46e12beef45ae0447277b291b0b6af64f3f74207cfc48a92d15bfd5c16f2"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Source byte/structural audits only; no full CDM conformance, vocabulary mapping or clinical model fit.",
+    "UCI outcomes have differing candidate denominators; no actual visit dates or diabetes-negative cohort. MIMIC demo is same source family, not independent clinical validation.",
+    "No raw participant records, actual clinical pooling, model calls, paid compute or rights expansion."
+  ]
+}

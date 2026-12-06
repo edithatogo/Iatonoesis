@@ -52,3 +52,7 @@ See [machine-readable B01–B16](../contracts/benchmark-candidates.v1.json), [st
 ### RD02/RD03 publication-level qualification supplement
 
 [Exact catalogue receipt](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/0182cd6afc266945b94b4181d13a5398167c769d/qualification/rd02-rd03-publication-feasibility-v0.1.0.json). Published aggregate event support, follow-up losses and source-specific model scope; RD02 low-dimensional penalised comparator, RD03 frequency-weighted representation. No codebook or RD03 file acquisition; no additional patient data or admission.
+
+### Actual B07 source audit results
+
+[UCI/RD27 aggregate receipt](../results/benchmarks/b07-omop-source-audit-v0.1.0.json), [RD27 qualification v0.2.0](qualification/b07-rd27.v0.2.0.json), [pinned catalogue](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/45cedba366229c98695e36ca7490e61a04228202/qualification/b07-omop-source-audit-v0.1.0.json). Actual public-source projection and selected native 5.3.1 table audit passed; no raw mirror, vocabulary or CDM conformance, clinical admission or independent validation.
