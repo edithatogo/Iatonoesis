@@ -1,4 +1,4 @@
-import io,json,tarfile,zipfile
+import gzip,io,json,tarfile,zipfile
 import pytest
 from iatonoesis import biomedical_sources as b
 
@@ -19,16 +19,16 @@ def test_pubmedqa_reference_and_group_checks():
 def zipbytes(names):
     f=io.BytesIO()
     with zipfile.ZipFile(f,'w') as z:
-        for n in names:z.writestr(n,b'fixture')
+        for n in names:z.writestr(zipfile.ZipInfo(n,date_time=(1980,1,1,0,0,0)),b'fixture')
     return f.getvalue()
 
 
 def tarbytes(names):
     f=io.BytesIO()
-    with tarfile.open(fileobj=f,mode='w:gz') as t:
+    with tarfile.open(fileobj=f,mode='w') as t:
         for n in names:
             x=tarfile.TarInfo(n);x.size=7;t.addfile(x,io.BytesIO(b'fixture'))
-    return f.getvalue()
+    return gzip.compress(f.getvalue(),mtime=0)
 
 
 def test_safe_archive_inventory():
@@ -98,3 +98,12 @@ def test_archive_inventory_has_source_specific_limits():
     with pytest.raises(ValueError,match='expansion limit'):b.inventory(raw,'tar',max_members=1)
     assert b.inventory(raw,'tar',max_members=2)['files']==2
     with pytest.raises(ValueError,match='expansion limit'):b.inventory(raw,'tar',max_expanded=13)
+
+
+@pytest.mark.parametrize('make', [zipbytes, tarbytes])
+def test_archive_fixture_bytes_independent_of_wall_clock(monkeypatch,make):
+    import time
+    monkeypatch.setattr(time,'time',lambda:1700000000)
+    first=make(['train/a.txt','test/b.txt'])
+    monkeypatch.setattr(time,'time',lambda:1700000060)
+    assert make(['train/a.txt','test/b.txt'])==first
