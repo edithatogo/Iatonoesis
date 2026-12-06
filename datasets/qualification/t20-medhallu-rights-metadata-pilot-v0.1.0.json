@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1.0",
+  "observed_date": "2026-12-06",
+  "scope": "public_publication_rights_metadata_feasibility_only",
+  "status": "not_admitted",
+  "producer_baseline": "938559df98f0c6fd1e32401c2ed94278748411bf",
+  "source": {
+    "repository": "pubmedqa/pubmedqa",
+    "commit": "1cbae8e92f72f20c8d3747cbb3bf5bc53554d997",
+    "labeled_source_blob": "38db7750761c78950ed32303e7545bdaa513390c",
+    "author_test_gold_blob": "825bf8f262c3cca0e3bd1c6f38eecf5e581b0659",
+    "source_keys": 1000,
+    "excluded_author_test_keys": 500,
+    "remaining_keys": 500,
+    "selection": "Numeric ascending PMID sort after excluding author test keys; indexes 0,25,...,475. Metadata only, not random, representative, matched MedHallu, or unseen."
+  },
+  "provider": "PubMed copyright status; 2 batches of 10 known publication IDs",
+  "observed": {
+    "requested": 20,
+    "records_returned": 20,
+    "pmc_rights_source": 4,
+    "pubmed_rights_source": 5,
+    "rights_source_not_available": 11,
+    "explicit_license_url": 1,
+    "explicit_cc_by": 1,
+    "open_access_true": 1,
+    "full_text_retrieval_allowed_true": 1,
+    "not_positive_for_open_reuse_metadata": 19
+  },
+  "positive_metadata_example": {
+    "pmid": "18670651",
+    "pmcid": "PMC2486352",
+    "doi": "10.1155/2008/481560",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "publisher_record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2486352/",
+    "scope": "One article-version rights lead only; original MedHallu row not joined; no derivative or institutional use approval"
+  },
+  "current_access": {
+    "pmc_oa_service": "retired 25 August 2026",
+    "official_metadata": "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+    "copyright": "https://pmc.ncbi.nlm.nih.gov/about/copyright/",
+    "allowed_retrieval": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+  },
+  "limitations": [
+    "Prior public original PubMedQA files inspected by connector for keys only; no article text, source answers, or labels persisted by this pilot; no MedHallu Parquet, PMC full text, or new benchmark rows downloaded.",
+    "Not_available means no rights metadata obtained in this lookup, not that an article is absent from PubMed or legally unusable.",
+    "Article-level licence cannot be inferred from PubMedQA or MedHallu MIT labels; actual version/context lineage, third-party exclusions, generated answer rights and intended use remain held.",
+    "This 20-ID systematic feasibility sample has no statistical representativeness or population coverage claim; non-author-test membership is not proof of absence of benchmark/pretraining exposure.",
+    "No data admission, reference adjudication, training, model execution, or release."
+  ]
+}
