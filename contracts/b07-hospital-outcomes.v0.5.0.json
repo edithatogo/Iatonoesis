@@ -1,0 +1,602 @@
+{
+  "schema_version": "0.5.0",
+  "programme": "B07-H/B07-O/B07-X (optional extensions; not new canonical task IDs)",
+  "state": "candidate_not_admitted",
+  "primary": "Keep frozen B07-P diabetes readmission and B07-J decision experiments; optional cohort/outcome availability never blocks them.",
+  "catalogue_revision": "https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/tree/45cedba366229c98695e36ca7490e61a04228202",
+  "owners": {
+    "T14.001": "source/rights/ETL qualification",
+    "T14.002": "cohort/endpoint/reference/split freeze",
+    "T14.003": "matched comparison",
+    "T14.004": "run/release",
+    "T04": "model comparators",
+    "T11": "assurance and equity",
+    "T15.004": "observation process",
+    "T18.004": "external transport and synthesis",
+    "T12": "economic comparability"
+  },
+  "omop": {
+    "core_compatibility": "5.4 common fields",
+    "preferred_native": "5.5 when exact upstream conversion/toolchain qualifies; retain legacy CDM version if migration not justified",
+    "specifications": [
+      "https://ohdsi.github.io/CommonDataModel/cdm54.html",
+      "https://ohdsi.github.io/CommonDataModel/cdm55.html"
+    ],
+    "versioning": [
+      "source file digest and rights receipt",
+      "ETL/mapping revision and CDM release",
+      "vocabulary release/license",
+      "cohort/label/feature contract version",
+      "split and experiment manifest"
+    ],
+    "reuse": [
+      "https://github.com/OHDSI/MIMIC",
+      "https://physionet.org/content/mimic-iv-demo-omop/0.9/",
+      "https://github.com/OHDSI/PatientLevelPrediction",
+      "https://github.com/OHDSI/DataQualityDashboard",
+      "https://github.com/OHDSI/Achilles",
+      "https://github.com/OHDSI/CohortDiagnostics"
+    ],
+    "rules": [
+      "PERSON only with valid within-source person linkage; no manufactured persons for encounter-only data.",
+      "VISIT_OCCURRENCE/DETAIL, CONDITION_OCCURRENCE, DRUG_EXPOSURE, PROCEDURE_OCCURRENCE, MEASUREMENT, OBSERVATION, DEATH and COST only where required dates, grain and semantics are supported; use source values and reviewed standard concepts; unknown/unmapped and not measured remain distinct.",
+      "Keep source ID/family, person/encounter namespace, date precision, source time shift, recording/availability status, source values, original units, survey/design/frequency weights and derived flags in source-specific provenance/staging or separate analytical view; do not invent full CDM events from aggregate counts, age bands, duration, code positions or encounter IDs.",
+      "No inferred cross-source identity; duplicates and derivatives are not independent; no row-level public release. DUA/restricted sources stay local unless specifically authorised.",
+      "Run DQD conformance/completeness/plausibility, ACHILLES/diagnostics and outcome-specific reconciliation; missing mapping or insufficient follow-up may preclude a particular task but not the source's other qualified tasks."
+    ],
+    "implementation_receipt": "results/benchmarks/b07-omop-projection-engineering-v0.1.0.json",
+    "projection": {
+      "module": "src/iatonoesis/hospital_outcomes_omop.py",
+      "source": "B07",
+      "state": "actual_archive_projection_aggregate_audit_passed_not_admitted",
+      "representation": "non-CDM encounter analytical projection",
+      "person_key": "internal source namespace and original person key; never export as public identifiers",
+      "partition": "existing B07 group_partition unchanged",
+      "dates": "explicitly absent",
+      "diagnosis_codes": "preserve source value/position; standard_concept_id null until qualified vocabulary mapping",
+      "features": "reuse admission/discharge views; only eligible time-specific allowlist for each outcome",
+      "outcomes": "reuse optional outcome definitions plus recorded <30 readmission on original live eligible disposition population",
+      "output": "aggregate audit only; no raw record publication or model fitting",
+      "workflow": ".github/workflows/b07-omop-source-audit.yml",
+      "receipt": "results/benchmarks/b07-omop-source-audit-v0.1.0.json",
+      "eligible_encounters": {
+        "disposition_category": 97062,
+        "expired_disposition": 97062,
+        "recorded_readmission_lt30": 94639,
+        "recorded_stay_days": 97062,
+        "stay_at_least_7_days": 97062
+      }
+    },
+    "rd27_qualification": "datasets/qualification/b07-rd27.v0.2.0.json",
+    "receiving_evidence": {
+      "receipt": "results/benchmarks/b07-omop-source-audit-v0.1.0.json",
+      "run": 47592577372,
+      "source_version": "RD27 0.9; native CDM 5.3.1",
+      "state": "actual_selected_source_audits_passed_not_admitted",
+      "scope": "No vocabulary mapping, complete DQD, clinical model fit or pooling approval. Main manual-only trigger unchanged; execution-only draft closed unmerged."
+    }
+  },
+  "sources": [
+    {
+      "ids": [
+        "B07",
+        "RD25"
+      ],
+      "family": "UCI diabetes",
+      "grain": "encounter, patient groups",
+      "representation": "omop_aligned_projection",
+      "cohorts": [
+        "recorded diabetes; principal-diagnosis subgroups, not diabetes-negative"
+      ],
+      "candidate_outcomes": [
+        "source recorded <30 readmission",
+        "recorded stay days",
+        "stay >=7 days",
+        "expired-coded disposition",
+        "disposition category"
+      ],
+      "limitations": "No actual dates/site IDs, source selected stays 1–14 days, in-stay treatments not admission exposures, no complete mortality or follow-up. RD25 is derivative, not replication.",
+      "access": "open; original mirror source verified; scientific gate open",
+      "source": "https://doi.org/10.24432/C5230J",
+      "state": "source_projection_audited_not_admitted"
+    },
+    {
+      "ids": [
+        "RD02"
+      ],
+      "family": "India discharge survey",
+      "grain": "participant survey, discrete follow-ups",
+      "representation": "survey_projection",
+      "cohorts": [
+        "cardiovascular",
+        "respiratory",
+        "diabetes",
+        "overlap/unknown"
+      ],
+      "candidate_outcomes": [
+        "5/18-week recorded readmission",
+        "death",
+        "self-reported deterioration",
+        "communication outcomes"
+      ],
+      "limitations": "Source bytes verified, codebook/eligibility/identifier risk and follow-up completeness pending. Published study reports 25 deaths, 69 readmissions, 62 deteriorations by 18 weeks; not qualified analytic counts or exact 30-day labels.",
+      "access": "CC0 source; no raw mirror yet",
+      "source": "https://doi.org/10.5061/dryad.qnk98sfcm",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD03"
+      ],
+      "family": "Italian COVID ED",
+      "grain": "frequency-collapsed records",
+      "representation": "weighted_projection",
+      "cohorts": [
+        "COVID ED discharge"
+      ],
+      "candidate_outcomes": [
+        "14-day return with hospitalization or death composite"
+      ],
+      "limitations": "Preserve frequency weights; no reconstructed persons, individual bootstrap or separate endpoint without evidence.",
+      "access": "open candidate; source audit pending",
+      "source": "https://doi.org/10.5061/dryad.mgqnk9918",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD04",
+        "RD05",
+        "RD27"
+      ],
+      "family": "MIMIC",
+      "grain": "demo person/events",
+      "representation": "existing_omop_demo_or_qualified_conversion",
+      "cohorts": [
+        "broad hospital/ICU; exploratory diabetes phenotype"
+      ],
+      "candidate_outcomes": [
+        "readmission",
+        "stay",
+        "death",
+        "ICU transfer if captured"
+      ],
+      "limitations": "All MIMIC derivatives share source family; 100-patient OMOP demo v0.9 historical transform, incomplete modules and vocabulary; migration and equivalence checks first, smoke only.",
+      "access": "ODbL reported; component and vocabulary terms separate",
+      "source": "https://physionet.org/content/mimic-iv-demo-omop/0.9/",
+      "state": "candidate_not_admitted",
+      "rd27_audit": "selected_tables_verified_native_5.3.1_interoperability_only_not_admitted"
+    },
+    {
+      "ids": [
+        "RD06"
+      ],
+      "family": "MEPS",
+      "grain": "linked household person and event survey",
+      "representation": "survey_projection",
+      "cohorts": [
+        "self-reported diagnosed diabetes",
+        "reported no diagnosis",
+        "unknown",
+        "other NCD groups"
+      ],
+      "candidate_outcomes": [
+        "inpatient nights",
+        "utilisation and repeat stays at identifiable horizons",
+        "expenditures",
+        "health status/function if temporally supported"
+      ],
+      "limitations": "HC-256 + HC-254D via DUPERSID, survey weights/strata/PSU, panel overlap and design variance. Event time month/year, not exact 30-day. Same-year outcomes are not automatically prospective predictions.",
+      "access": "public-use terms and files pending",
+      "source": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-254D",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD07",
+        "RD08"
+      ],
+      "family": "MIMIC",
+      "grain": "longitudinal person/encounter",
+      "representation": "candidate_full_omop",
+      "cohorts": [
+        "medical",
+        "surgical",
+        "ICU",
+        "diabetes positive/negative/unknown with sufficient ascertainment"
+      ],
+      "candidate_outcomes": [
+        "within-system readmission",
+        "mortality",
+        "LOS",
+        "ICU transfer",
+        "eligible labs/complications"
+      ],
+      "limitations": "Reuse OHDSI/MIMIC ETL; qualify source version, time shift, coverage, coding and observation periods. Notes complementary only, not independent; no external hosted inference.",
+      "access": "credentialed DUA; source-local only unless authorised",
+      "source": "https://github.com/OHDSI/MIMIC",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD09"
+      ],
+      "family": "HCUP NRD",
+      "grain": "linked inpatient claims within state/year",
+      "representation": "candidate_full_omop_or_claims_projection",
+      "cohorts": [
+        "general inpatient",
+        "diabetes and other diagnoses"
+      ],
+      "candidate_outcomes": [
+        "within-state/year readmission",
+        "LOS",
+        "discharge status",
+        "costs where qualified"
+      ],
+      "limitations": "Relative timing and year boundary, survey design and no cross-state linkage; costs distinguished from charges. Do not invent actual dates.",
+      "access": "paid DUA; no raw redistribution",
+      "source": "https://hcup-us.ahrq.gov/nrdoverview.jsp",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD10"
+      ],
+      "family": "eICU",
+      "grain": "ICU encounter/person linkage as captured",
+      "representation": "candidate_full_omop_or_relative_time_projection",
+      "cohorts": [
+        "ICU conditions",
+        "diabetes where ascertained"
+      ],
+      "candidate_outcomes": [
+        "ICU/hospital mortality",
+        "ICU/ hospital stay",
+        "ICU return where defined"
+      ],
+      "limitations": "Relative time, site metadata and linkage qualification; ICU return is not hospital readmission.",
+      "access": "credentialed DUA",
+      "source": "https://physionet.org/content/eicu-crd/2.0/",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD11"
+      ],
+      "family": "Zigong heart failure",
+      "grain": "person/encounter",
+      "representation": "candidate_full_omop_or_relative_time_projection",
+      "cohorts": [
+        "heart failure with/without known diabetes"
+      ],
+      "candidate_outcomes": [
+        "source-specific readmission horizons",
+        "mortality"
+      ],
+      "limitations": "Endpoint windows, origin, coverage and rights qualify; no assumed exact equivalence.",
+      "access": "restricted; terms pending",
+      "source": "https://physionet.org/content/heart-failure-zigong/1.3/",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD12"
+      ],
+      "family": "INSPIRE",
+      "grain": "perioperative cases",
+      "representation": "candidate_full_omop_or_relative_time_projection",
+      "cohorts": [
+        "surgery types",
+        "diabetes where available"
+      ],
+      "candidate_outcomes": [
+        "hospital LOS",
+        "ICU LOS",
+        "in-hospital death",
+        "supported complications"
+      ],
+      "limitations": "Perioperative index; retain anesthesia/surgery boundaries and date precision; repeat surgery not comprehensive readmission.",
+      "access": "credentialed DUA",
+      "source": "https://physionet.org/content/inspire/1.4.2/",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD13"
+      ],
+      "family": "CONCERN trial",
+      "grain": "cluster-randomised inpatient encounters",
+      "representation": "trial_projection_or_qualified_omop",
+      "cohorts": [
+        "general adult inpatients",
+        "diabetes if released and supported"
+      ],
+      "candidate_outcomes": [
+        "mortality",
+        "LOS",
+        "cardiopulmonary arrest",
+        "sepsis",
+        "unanticipated ICU transfer",
+        "30-day readmission"
+      ],
+      "limitations": "Preserve unit randomisation, arm, intervention/control estimand; no naive individual pooling or causal transport. Source reports 60,893 encounters/74 units; verify actual release.",
+      "access": "PhysioNet Restricted Health Data License 1.5.0",
+      "source": "https://physionet.org/content/concern-early-warning/1.0.0/",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD14"
+      ],
+      "family": "EHRSHOT",
+      "grain": "longitudinal OMOP-derived event stream",
+      "representation": "reuse_omop_derived_events",
+      "cohorts": [
+        "general longitudinal EHR population",
+        "phenotypes where supported"
+      ],
+      "candidate_outcomes": [
+        "all 15 published tasks: operational outcomes, lab results, new diagnoses, chest X-ray findings"
+      ],
+      "limitations": "Preserve canonical split and exact task implementation; resolve documentation/code differences for label type/index time before comparisons. Derived events not automatically full CDM.",
+      "access": "Stanford research DUA",
+      "source": "https://github.com/som-shahlab/ehrshot-benchmark",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD15",
+        "RD16",
+        "RD17",
+        "RD18",
+        "RD19",
+        "RD20"
+      ],
+      "family": "source-specific administrative summaries",
+      "grain": "aggregate",
+      "representation": "aggregate_context_only",
+      "cohorts": [
+        "reported population strata"
+      ],
+      "candidate_outcomes": [
+        "published rates, costs and burden indicators"
+      ],
+      "limitations": "Not patient-level; preventable hospitalisation is not preventable readmission. No individual prediction or row pooling.",
+      "access": "public aggregate; table terms pending",
+      "source": "https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD21",
+        "RD22"
+      ],
+      "family": "synthetic source-specific",
+      "grain": "synthetic",
+      "representation": "engineering_only",
+      "cohorts": [
+        "generated cohorts"
+      ],
+      "candidate_outcomes": [
+        "pipeline/known simulator outcomes"
+      ],
+      "limitations": "Never independent clinical evidence or pool with real patients.",
+      "access": "source/generator terms",
+      "source": "https://github.com/synthetichealth/synthea",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD23",
+        "RD24"
+      ],
+      "family": "Australian linked collections",
+      "grain": "approved linked person/events",
+      "representation": "candidate_full_omop_or_linked_projection",
+      "cohorts": [
+        "general/diabetes and other conditions if supported"
+      ],
+      "candidate_outcomes": [
+        "readmission",
+        "mortality",
+        "LOS",
+        "ED utilisation",
+        "cost and service outcomes if available"
+      ],
+      "limitations": "Custodian, Indigenous data governance, linkage, coverage, terms and appropriate release controls; no actual access assumed.",
+      "access": "approval required",
+      "source": "https://www.health.qld.gov.au/dsb/how-to-access-data-from-dsb",
+      "state": "candidate_not_admitted"
+    },
+    {
+      "ids": [
+        "RD26"
+      ],
+      "family": "NY SPARCS 2024",
+      "grain": "discharge-level",
+      "representation": "omop_aligned_projection",
+      "cohorts": [
+        "principal-diagnosis groups",
+        "diabetes principal-diagnosis positive; no reliable negative phenotype"
+      ],
+      "candidate_outcomes": [
+        "LOS",
+        "disposition",
+        "charges"
+      ],
+      "limitations": "No linked person IDs or actual day/month, secondary diagnoses omitted; billing fields not admission predictors; hospital/year holdout not patient-level independence.",
+      "access": "public-use terms; file qualification pending",
+      "source": "https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/sf4k-39ay",
+      "state": "candidate_not_admitted"
+    }
+  ],
+  "optional_uci_outcomes": {
+    "implementation": "src/iatonoesis/readmission_outcomes.py",
+    "index_time": "admission-proxy; six existing admission fields, availability still to qualify",
+    "targets": [
+      "recorded_stay_days",
+      "stay_at_least_7_days",
+      "expired_disposition",
+      "disposition_category"
+    ],
+    "eligibility": "Source-selected 1–14 day window; conservative completed, known disposition only, including death/hospice; unknown/incomplete returns null for this first common view; LOS-only wider sensitivity separately specify. No true all-cause mortality or unrestricted LOS population inference.",
+    "model_fit": false,
+    "tests": {
+      "scope": "isolated Python helper copy from inspected main; not full checkout",
+      "python": "3.13.5",
+      "result": "13 passed; 12/12 statements covered",
+      "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_outcomes --cov-report=term-missing tests/test_readmission_outcomes.py",
+      "source_sha256": "b843f15f07c42df8dd73595f664cbdcf477bd46f8d902f9c01e29fbdccc49779",
+      "test_sha256": "08e21e358ba2980429182a391dab11c6a5a10fffc88f22c6741fdc492683078a"
+    },
+    "actual_source_counts": {
+      "disposition_category": 97062,
+      "expired_disposition": 97062,
+      "recorded_readmission_lt30": 94639,
+      "recorded_stay_days": 97062,
+      "stay_at_least_7_days": 97062
+    },
+    "source_receipt": "results/benchmarks/b07-omop-source-audit-v0.1.0.json"
+  },
+  "admission_per_source_task": [
+    "Independent reference/label and temporal feature availability; identical or explicitly different index, horizon, competing events, ascertainment and population; freeze before evaluation.",
+    "Audit events/non-events, distinct groups and precision for intended performance estimates; sparse or unsupported tasks marked not_available/insufficient_support; do not impose universal minimum n or require every source to contribute.",
+    "Qualify privacy, rights, institutional decision, exact source and runtime, release; data access alone is not pooling approval.",
+    "Preserve all eligible cohorts, overlapping disease flags, diabetes positive/negative/unknown; absence of code only counts as negative with validated adequate ascertainment."
+  ],
+  "pooling": {
+    "default": "source-local and source-stratified; no central pool currently admitted",
+    "eligibility": [
+      "Same estimand/label, index and horizon; comparable observation/follow-up and units; compatible eligible population and feature set",
+      "Nonoverlapping source families and verified patient/site grouping; rights and approved processing environment",
+      "Preprocessing, harmonisation and splits frozen without target-test leakage; appropriate source, design and frequency weights; sensitivity to heterogeneity and source dominance"
+    ],
+    "modes": [
+      "source_local_same_task",
+      "frozen_train_source_to_other_source",
+      "eligible_pooled_training_with_source_strata_and_leave_one_source_family_out",
+      "hierarchical_partial_pooling_if_supported",
+      "federated_same_protocol_or_meta_analysis_of_comparable_estimates",
+      "noncomparable_descriptive_only"
+    ],
+    "never_pool": [
+      "different horizons or composite vs component labels",
+      "no person linkage with longitudinal person-level task",
+      "real with synthetic",
+      "overlapping derivatives as independent",
+      "restricted data without authorisation",
+      "charges with actual costs or unadjusted different currency/price years"
+    ],
+    "current_pooled_rows": 0
+  },
+  "comparison": {
+    "sequence": [
+      "Within each admitted source/cohort/outcome, matched local prevalence/statistical/learned comparators, same feature view and budget.",
+      "Frozen cross-source transfer, untouched target test; separately report target-development-only adaptation and target-calibration-only recalibration.",
+      "Where eligible, compare pooled common-feature training, source-aware/partial pooling and local training on identical untouched source-family holdouts; retain failure/unavailability and learning curves.",
+      "Summarise task-specific source/cohort performance matrix and paired differences with uncertainty; no universal leaderboard across noncomparable tasks. Aggregate eligible effects with heterogeneity/prediction intervals where estimable."
+    ],
+    "metrics": {
+      "binary": [
+        "AUROC",
+        "AUPRC and baseline prevalence",
+        "Brier and calibration intercept/slope",
+        "decision curves where utility defined",
+        "risk-coverage"
+      ],
+      "continuous": [
+        "MAE",
+        "RMSE",
+        "calibration/interval coverage"
+      ],
+      "multiclass": [
+        "macro F1",
+        "multiclass Brier",
+        "class-wise error"
+      ],
+      "time_to_event": [
+        "time-dependent discrimination/calibration",
+        "integrated Brier",
+        "competing risk/censoring methods"
+      ],
+      "economics": [
+        "cost and resource quantities separately",
+        "currency and price year/perspective",
+        "INMB only with intervention-effect evidence"
+      ]
+    },
+    "uncertainty": "Patient clusters; site/source holdouts; preserve survey strata/PSUs/weights, trial clusters and frequency weights. Matched test cases for paired differences; report macro source and target-population weighted summaries separately, not pooled AUROC across incompatible tasks; test set untouched; subgroup denominator/suppression and uncertainty.",
+    "primary_gate_unchanged": true,
+    "synthetic_execution": {
+      "state": "synthetic_engineering_executed_not_admitted",
+      "implementation": "src/iatonoesis/hospital_outcomes_transport.py",
+      "receipt": "results/benchmarks/b07-x-synthetic-comparison-v0.1.0.json",
+      "source_families": 3,
+      "groups_per_source": 300,
+      "rows_per_group": 2,
+      "tasks": [
+        "generated readmission within 30 days",
+        "generated index stay >=7 days"
+      ],
+      "features": [
+        "age",
+        "number_inpatient",
+        "number_emergency"
+      ],
+      "cohorts": [
+        "diabetes_positive",
+        "diabetes_negative",
+        "unknown"
+      ],
+      "training_budgets": [
+        30,
+        60
+      ],
+      "calibration_budget": 30,
+      "comparators": [
+        "local",
+        "individual frozen source transfer",
+        "other-two-source pooled",
+        "pooled with target-calibration-only joint intercept/slope"
+      ],
+      "uncertainty": "100 conditional paired whole-patient resamples at 60-group budget; subgroup whole-panel support guard; equal-source descriptive averages separately from source estimates",
+      "guards": [
+        "reject non-synthetic scope and duplicate source families",
+        "match exact task definition and shared feature keys",
+        "validate source namespaces, group-disjoint partitions and equal group/encounter budget",
+        "target family excluded from frozen pooled fits; mutate test/calibration labels without changing development fit"
+      ],
+      "limits": "No general clinical pooling admission API. Generated cohort labels have no clinical significance. Partial pooling, real source mappings, privacy/rights and prospective validation remain separate."
+    },
+    "partial_pooling_synthetic": {
+      "state": "synthetic_engineering_executed_not_admitted",
+      "implementation": "src/iatonoesis/hospital_outcomes_partial_pooling.py",
+      "receipt": "results/benchmarks/b07-x-partial-pooling-v0.1.0.json",
+      "method": "Shared logistic slopes and unpenalised overall intercept; source-specific intercept deviations shrunk by L2 on scaled source indicators. Fixed scale .5 implies .04 L2 on source logit deviations vs .01 shared coefficients. Not estimated variance.",
+      "development_group_budgets": [
+        30,
+        60
+      ],
+      "target_labels": "Local all target; external pooled none; complete and partial mixed use one-third target, one-third each other family. Identical mixed rows and encoder, no calibration labels; target test remains disjoint. Mixed arms explicitly target-informed, not external validation.",
+      "comparators": [
+        "local",
+        "pooled_external",
+        "mixed_complete",
+        "mixed_partial"
+      ],
+      "uncertainty": "Existing 100 conditional paired patient bootstrap draws at 60 groups; macro source mean descriptive only. Same synthetic fixture, not independent confirmation.",
+      "remaining": "Real-source admission, scalable convergence, hierarchical variance/priors, source-level uncertainty and fresh replication pending. No clinical pooling."
+    }
+  },
+  "sources_references": [
+    "https://ohdsi.github.io/CommonDataModel/index.html",
+    "https://ohdsi.github.io/DataQualityDashboard/news/index.html",
+    "https://ohdsi.github.io/PatientLevelPrediction/articles/BuildingPredictiveModels.html",
+    "https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.shtml",
+    "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_codebook.jsp?PUFId=H254D",
+    "https://som-shahlab.github.io/ehrshot-website/docs/intro/benchmark/",
+    "https://physionet.org/content/concern-early-warning/1.0.0/"
+  ],
+  "limitations": "No source transformation, vocabulary download, OMOP conformance assessment, new raw acquisition, actual fit/pooling, clinical admission or change in canonical acceptance.",
+  "supersedes": "contracts/b07-hospital-outcomes.v0.4.0.json"
+}
