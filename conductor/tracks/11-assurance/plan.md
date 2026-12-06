@@ -62,3 +62,7 @@ Issue [#12](https://github.com/edithatogo/Iatonoesis/issues/12). Stable task IDs
 ### T11.001 hazard register preparation — 6 December
 
 [Hazard design and intended-use boundaries](hazard-register-20261206.md), [machine-readable register](../../../contracts/research-hazards.v0.1.0.json). Explicit clinical responsibility, no live decisions, unsafe completion/under-triage controls, and eleven other risk domains; design only. T11.001 design acceptance is recorded in the canonical programme on this branch, subject to exact-head review and receiving integration. No empirically qualified control or residual-risk acceptance.
+
+### T11.002 frozen binary calibration increment — 6 December
+
+[Protocol and actual local verification](../../../research/methods/selective-binary-assurance-v0.1.0.md): prespecified calibration-only temperature grid, independent tuple/digest, scored reliability, complete attempted denominators, risk–coverage, group/site point summaries and conditional grouped bootstrap. Initial synthetic binary scope only; full hosted and receiving checks required. No canonical acceptance, clinical threshold or empirical control effectiveness.
