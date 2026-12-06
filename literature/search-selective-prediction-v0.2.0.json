@@ -1,0 +1,1019 @@
+{
+  "schema_version": "0.2.0",
+  "status": "complete_one_query_metadata_retrieval_not_review",
+  "observed_date": "2026-12-06",
+  "source_commit": "c57c0f7ad0570548d13904b24c869919330735fa",
+  "database": "PubMed",
+  "query": "((\"selective prediction\"[Title/Abstract] OR \"confidence calibration\"[Title/Abstract] OR abstention[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"language models\"[Title/Abstract]) AND (clinical[Title/Abstract] OR healthcare[Title/Abstract] OR medical[Title/Abstract]))",
+  "translation": "(\"selective prediction\"[Title/Abstract] OR \"confidence calibration\"[Title/Abstract] OR \"abstention\"[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"language models\"[Title/Abstract]) AND (\"clinical\"[Title/Abstract] OR \"healthcare\"[Title/Abstract] OR \"medical\"[Title/Abstract]) AND 2019/01/01:2026/12/06[Date - Publication]",
+  "publication_date_from": "2019/01/01",
+  "publication_date_to": "2026/12/06",
+  "sort": "relevance",
+  "page_size": 50,
+  "pages": [
+    {
+      "reported_total": 84,
+      "offset": 0,
+      "returned_count": 50,
+      "next_offset": 50,
+      "has_more": true,
+      "pagination_limited": false
+    },
+    {
+      "reported_total": 84,
+      "offset": 50,
+      "returned_count": 34,
+      "next_offset": null,
+      "has_more": false,
+      "pagination_limited": false
+    }
+  ],
+  "previous_pilot_pmids": [
+    "33402680",
+    "36980440",
+    "41242672",
+    "41586201",
+    "42039377",
+    "40215480",
+    "33444149",
+    "35727773",
+    "39050572",
+    "41840134"
+  ],
+  "previous_pilot_pmids_all_present": true,
+  "counts": {
+    "provider_hits": 84,
+    "retrieved_records": 84,
+    "unique_pmids": 84,
+    "duplicate_pmids": 0,
+    "normalized_doi_collision_groups": 1,
+    "normalized_title_collision_groups": 0,
+    "screened": 0,
+    "full_text_assessed": 0,
+    "included": 0,
+    "awaiting_screening": 84
+  },
+  "normalized_doi_collisions": [
+    {
+      "key": "10.2196/102330",
+      "pmids": [
+        "43096762",
+        "42933376"
+      ]
+    }
+  ],
+  "normalized_title_collisions": [],
+  "study_family_adjudication": "pending; identical normalized titles/DOIs flagged, not automatically excluded; overlaps with hallucination and other searches not yet resolved",
+  "records": [
+    {
+      "pmid": "33402680",
+      "doi": "10.1038/s41746-020-00367-3",
+      "publication_date": "2021 Jan 05",
+      "title": "Second opinion needed: communicating uncertainty in medical machine learning.",
+      "first_author": "Benjamin Kompa",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "36980440",
+      "doi": "10.3390/diagnostics13061132",
+      "publication_date": "2023 Mar 16",
+      "title": "Uncertainty-Aware Deep Learning Classification of Adamantinomatous Craniopharyngioma from Preoperative MRI.",
+      "first_author": "Eric W Prince",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41242672",
+      "doi": "10.1016/j.jbi.2025.104957",
+      "publication_date": "2025 Dec",
+      "title": "Turning Dialogues Into Event Data: Lessons From GPT-Based Recognition of Nursing Actions.",
+      "first_author": "Iris Beerepoot",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41586201",
+      "doi": "10.3389/fdgth.2025.1697825",
+      "publication_date": "2025",
+      "title": "AI-supported clinical decision-making: in silico simulation of physician-AI interactions.",
+      "first_author": "Amun Hofmann",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42039377",
+      "doi": "10.64898/2026.04.10.717865",
+      "publication_date": "2026 Apr 14",
+      "title": "CALM-VLM: CALIBRATION AND SELECTIVE PREDICTION IN VISION-LANGUAGE MODELS FOR RELIABLE BRAIN MRI CLASSIFICATION.",
+      "first_author": "Nikhil J Dhinagar",
+      "publication_types": [
+        "Journal Article",
+        "Preprint"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "40215480",
+      "doi": "10.2196/69504",
+      "publication_date": "2025 Apr 11",
+      "title": "Identifying Deprescribing Opportunities With Large Language Models in Older Adults: Retrospective Cohort Study.",
+      "first_author": "Vimig Socrates",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "33444149",
+      "doi": "10.1109/TNNLS.2020.3047335",
+      "publication_date": "2022 Jul",
+      "title": "Dynamically Weighted Balanced Loss: Class Imbalanced Learning and Confidence Calibration of Deep Neural Networks.",
+      "first_author": "K Ruwani M Fernando",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "35727773",
+      "doi": "10.1109/TMI.2022.3185008",
+      "publication_date": "2022 Nov",
+      "title": "VQAMix: Conditional Triplet Mixup for Medical Visual Question Answering.",
+      "first_author": "Haifan Gong",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "39050572",
+      "doi": "10.3389/fonc.2024.1394448",
+      "publication_date": "2024",
+      "title": "Preoperative prediction of nodal status using clinical data and artificial intelligence derived mammogram features enabling abstention of sentinel lymph node biopsy in breast cancer.",
+      "first_author": "Cornelia Rejmer",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41840134",
+      "doi": "10.1007/s10278-025-01822-x",
+      "publication_date": "2026 Dec",
+      "title": "Automated Prediction of Radiological Protocols Using Retrieval Augmented Generation.",
+      "first_author": "Conrad Testagrose",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42008960",
+      "doi": "10.1016/j.jmgm.2026.109415",
+      "publication_date": "2026 Jul",
+      "title": "NeuroBACE-ML: A reliability-aware screening framework for high-throughput prioritization of potent BACE1 inhibitors.",
+      "first_author": "Kunal Bhattacharya",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "40595005",
+      "doi": "10.1038/s41598-025-92964-z",
+      "publication_date": "2025 Jul 01",
+      "title": "Closed circuit artificial ıntelligence model named morgaf for childhood onset systemic lupus erythematosus diagnosis.",
+      "first_author": "Emil Aliyev",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41761651",
+      "doi": "10.1002/adhm.202505765",
+      "publication_date": "2026 May",
+      "title": "Skin-Interfaced Wireless Biomechanical System for Detecting Aspiration in Elderly Populations.",
+      "first_author": "Shaotong Zhang",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "39778467",
+      "doi": "10.1016/j.ijmedinf.2024.105752",
+      "publication_date": "2025 Mar",
+      "title": "The use of machine learning for the prediction of response to follow-up in spine registries.",
+      "first_author": "Alice Baroncini",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41966058",
+      "doi": "10.1016/j.therap.2025.10.001",
+      "publication_date": "2026",
+      "title": "Artificial intelligence in personalized prescription: A narrative review of promise, peril, and practicality.",
+      "first_author": "Guillaume L Martin",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42306396",
+      "doi": "10.7759/cureus.108961",
+      "publication_date": "2026 May",
+      "title": "Safety-Constrained Agentic AI for Autism Screening: A Multimodal, Clinician-Guided Architecture.",
+      "first_author": "Debashis Patra",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41961248",
+      "doi": "10.1007/s12194-026-01044-y",
+      "publication_date": "2026 Jun",
+      "title": "Uncertainty-aware deep learning for classifying colonic fdg-pet uptake using radiomic features.",
+      "first_author": "Kazuhiro Ishida",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41652828",
+      "doi": "10.1111/jne.70134",
+      "publication_date": "2026",
+      "title": "A new, machine learning-based approach to metastatic neuroendocrine tumors of unknown origin.",
+      "first_author": "Jiaxi Lü",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42196826",
+      "doi": "10.3390/diagnostics16101460",
+      "publication_date": "2026 May 11",
+      "title": "Diagnostic Performance and Confidence Calibration of Large Language Models for Bone Tumor Radiographs.",
+      "first_author": "Sanjana Arun",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "43096762",
+      "doi": "10.2196/102330",
+      "publication_date": "2026 Nov 25",
+      "title": "Trustworthiness Evaluation of Medical Vision-Language Models: Scoping Review and Proposed Minimum Evaluation Checklist.",
+      "first_author": "Binesh Sadanandan",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42072570",
+      "doi": "10.3390/e28040445",
+      "publication_date": "2026 Apr 14",
+      "title": "A Unified Information Bottleneck Framework for Multimodal Biomedical Machine Learning.",
+      "first_author": "Liang Dong",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42169066",
+      "doi": "10.1186/s13195-026-02079-4",
+      "publication_date": "2026 May 21",
+      "title": "Predicting future dementia from routine clinical MRI and linked healthcare data.",
+      "first_author": "Parminder Singh Reel",
+      "publication_types": [
+        "Journal Article",
+        "Validation Study",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42886453",
+      "doi": "10.1007/s44313-026-00177-8",
+      "publication_date": "2026 Oct 16",
+      "title": "Toward integrated multimodal artificial intelligence in bone marrow examination: current state and open challenges.",
+      "first_author": "Seung Yeob Lee",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42812777",
+      "doi": "10.3389/fopht.2026.1951354",
+      "publication_date": "2026",
+      "title": "Artificial intelligence in corneal endothelial disease and endothelial keratoplasty: current evidence, clinical readiness, and future directions.",
+      "first_author": "Anđela Jukić",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42792921",
+      "doi": "10.3390/genes17091026",
+      "publication_date": "2026 Aug 28",
+      "title": "AI-Guided Systems Neurogenomics in Neurodevelopmental Disorders.",
+      "first_author": "Himanshu Goel",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42884534",
+      "doi": "10.3390/s26196334",
+      "publication_date": "2026 Oct 07",
+      "title": "Data-Minimizing Motion-Gated Artificial Intelligence Decision Support for Electric Micro-Mobility: An Architecture-Feasibility Study.",
+      "first_author": "Syed Tahir Ali Shah",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42174195",
+      "doi": "10.1038/s43856-026-01653-z",
+      "publication_date": "2026 May 22",
+      "title": "Evaluating large language models for diagnostic reasoning from unstructured clinical narratives in epilepsy.",
+      "first_author": "Meghal Dani",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42933376",
+      "doi": "10.2196/102330",
+      "publication_date": "2026 Oct 26",
+      "title": "Trustworthiness Evaluation of Medical Vision-Language Models: A Scoping Review and a Proposed Minimum Evaluation Checklist.",
+      "first_author": "Binesh Sadanandan",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41775852",
+      "doi": "10.1038/s44259-026-00187-7",
+      "publication_date": "2026 Mar 03",
+      "title": "Enhancing quality of antimicrobial prescribing through 'Ask Eolas' (language model): a user-testing and simulation evaluation.",
+      "first_author": "William J Waldock",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41336353",
+      "doi": "10.1109/EMBC58623.2025.11252988",
+      "publication_date": "2025 Jul",
+      "title": "Automated Multi-Objective ER-rule ensemble model for Locoregional Recurrence Prediction in Head and Neck Cancer.",
+      "first_author": "Zeyu Wang",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42874665",
+      "doi": "10.1055/a-2972-4974",
+      "publication_date": "2026 Aug",
+      "title": "Do Large Language Models Link to Incorrect Citations? A PubMed and DOI Benchmark.",
+      "first_author": "Goktug Ozkan",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42217263",
+      "doi": "10.1016/j.ijmedinf.2026.106514",
+      "publication_date": "2026 Sep 15",
+      "title": "Clinical agents fail silently on patient identity.",
+      "first_author": "Eyal Klang",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42574819",
+      "doi": "10.1016/j.neunet.2026.109438",
+      "publication_date": "2027 Jan",
+      "title": "DAVLMF-Seg: Vision-language model guided latent frequency-aware diffusion for semi-supervised medical image segmentation.",
+      "first_author": "Jiu Jiang",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "35289753",
+      "doi": "10.2196/30587",
+      "publication_date": "2022 Mar 15",
+      "title": "Selective Prediction With Long Short-term Memory Using Unit-Wise Batch Standardization for Time Series Health Data Sets: Algorithm Development and Validation.",
+      "first_author": "Borum Nam",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "40941691",
+      "doi": "10.3390/diagnostics15172204",
+      "publication_date": "2025 Aug 30",
+      "title": "Enhancing Clinician Trust in AI Diagnostics: A Dynamic Framework for Confidence Calibration and Transparency.",
+      "first_author": "Yunguo Yu",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "43051393",
+      "doi": "10.1016/j.cca.2026.122987",
+      "publication_date": "2026 Nov 18",
+      "title": "AI-assisted liquid biopsy for early breast cancer detection: a laboratory translation framework for future multimodal integration.",
+      "first_author": "Bader A Alhazmi",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42106063",
+      "doi": "10.1016/j.amjcard.2026.04.065",
+      "publication_date": "2026 Aug 01",
+      "title": "Confidence-Accuracy Alignment in Cardiology Knowledge: Comparing Medical-Specific and General-Purpose Large Language Models Using ACCSAP.",
+      "first_author": "Ali Zidan",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "37647308",
+      "doi": "10.1371/journal.pone.0289930",
+      "publication_date": "2023",
+      "title": "Paying attention to cardiac surgical risk: An interpretable machine learning approach using an uncertainty-aware attentive neural network.",
+      "first_author": "Jahan C Penny-Dimri",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "43020129",
+      "doi": "10.1055/s-0046-1829453",
+      "publication_date": "2026 Nov 12",
+      "title": "Attention-Guided Hybrid Deep Learning Framework for Automated Oral Lichen Planus Classification.",
+      "first_author": "Zohaib Khurshid",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "34854476",
+      "doi": "10.1111/biom.13612",
+      "publication_date": "2023 Jun",
+      "title": "Selective prediction-set models with coverage rate guarantees.",
+      "first_author": "Jean Feng",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42492064",
+      "doi": "10.2196/97588",
+      "publication_date": "2026 Jul 23",
+      "title": "Impact of Responsibility Allocation Structures on Diagnostic Quality in AI-Assisted Diagnosis: Randomized Controlled Experiment.",
+      "first_author": "Tianya Liu",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41506175",
+      "doi": "10.1016/j.ijmedinf.2025.106247",
+      "publication_date": "2026 Apr 01",
+      "title": "Leveraging large language models to automate the identification of healthcare access barriers for veterans.",
+      "first_author": "Sudarshan Srinivasan",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42939039",
+      "doi": "10.3390/bioengineering13101184",
+      "publication_date": "2026 Oct 12",
+      "title": "Uncertainty-Aware Selective Prediction in Brain-Tumour MRI Classification: Selective Risk Reduction and Component-Wise Reliability Findings.",
+      "first_author": "Hala Alshamlan",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42981919",
+      "doi": "10.1016/j.media.2026.104364",
+      "publication_date": "2026 Oct 29",
+      "title": "Estimating performance for safe deployment of machine learning models.",
+      "first_author": "Zeju Li",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42375201",
+      "doi": "10.3389/fmed.2026.1836430",
+      "publication_date": "2026",
+      "title": "Leveraging transformer-based artificial intelligence for enhanced anesthetic decision-making in orthopedic surgery.",
+      "first_author": "Yuanzhou Mao",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42142612",
+      "doi": "10.1016/j.jdent.2026.106754",
+      "publication_date": "2026 Oct",
+      "title": "Accuracy and hallucination behaviors of artificial intelligence-based large language models for dental implant identification on radiographs.",
+      "first_author": "Nan Hsu Myat Mon Hlaing",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42278924",
+      "doi": "10.3390/jcm15114058",
+      "publication_date": "2026 May 24",
+      "title": "Benchmarking General Purpose Artificial Intelligence for Accessory Pathway Localisation on 12-Lead Electrocardiograms: A Proof-of-Concept Study.",
+      "first_author": "Ahmed Abdelrazik",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42278743",
+      "doi": "10.3390/healthcare14111490",
+      "publication_date": "2026 May 27",
+      "title": "Patient-Facing Radiology Communication with LLMs: Calibration Deficit and the Metadata Paradox.",
+      "first_author": "Cheong Shin",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42949520",
+      "doi": "10.1148/ryai.260591",
+      "publication_date": "2026 Nov",
+      "title": "Automation Bias and Deskilling in Radiology AI: A Confidence-stratified Triage Model for Workflow Integration.",
+      "first_author": "Nalan Karunanayake",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42299154",
+      "doi": "10.1093/jamiaopen/ooag093",
+      "publication_date": "2026 Jun",
+      "title": "Benchmarking reliability and calibration of LLMs for multi-cancer early detection test communication.",
+      "first_author": "Koki Takabatake",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41758129",
+      "doi": "10.1142/9789819824755_0001",
+      "publication_date": "2026",
+      "title": "Session Introduction: AI and Machine Learning in Clinical Medicine Bridging or Separating Model Intelligence and Human Expertise.",
+      "first_author": "Fateme Nateghi Haredasht",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41890858",
+      "doi": "10.21203/rs.3.rs-9096790/v1",
+      "publication_date": "2026 Mar 22",
+      "title": "Uncertainty-Aware Explainable AI for Pancreatic Cysts: Identifying Deep Learning Vulnerabilities and Ensuring Safe Clinical Triage in IPMN Management.",
+      "first_author": "Halil Ertugrul Aktas",
+      "publication_types": [
+        "Journal Article",
+        "Preprint"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42298124",
+      "doi": "10.1038/s41746-026-02882-1",
+      "publication_date": "2026 Jun 16",
+      "title": "When silence is safer: a review and decision-theoretic framework for LLM abstention in healthcare.",
+      "first_author": "Oriana Presacan",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "34702225",
+      "doi": "10.1186/s12911-021-01655-y",
+      "publication_date": "2021 Oct 26",
+      "title": "Machine learning with asymmetric abstention for biomedical decision-making.",
+      "first_author": "Mariem Gandouz",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42061228",
+      "doi": "10.2196/94234",
+      "publication_date": "2026 Apr 30",
+      "title": "Backcasting the Trust Gap: A Strategic Road Map for Clinician Adoption of AI Diagnostics by 2040.",
+      "first_author": "Yunguo Yu",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "43082850",
+      "doi": "10.3390/jof12110813",
+      "publication_date": "2026 Oct 29",
+      "title": "Neither More Agents nor Different Backbone Models Consistently Reduces Directional Diagnostic Error of Artificial Intelligence Agents in Pulmonary Mucormycosis Versus Invasive Pulmonary Aspergillosis.",
+      "first_author": "Jiao Xu",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42778754",
+      "doi": "10.1007/s10278-026-02326-y",
+      "publication_date": "2026 Sep 23",
+      "title": "RADAR: A Prototype for Grounding Large Language Model Consult Support in an ACR-Structured Appropriateness Knowledge Base with Citation Validation and Abstention.",
+      "first_author": "Chiranjeevi Vantaku",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "39324329",
+      "doi": "10.2196/58572",
+      "publication_date": "2024 Oct 31",
+      "title": "Automated Speech Analysis for Risk Detection of Depression, Anxiety, Insomnia, and Fatigue: Algorithm Development and Validation Study.",
+      "first_author": "Rachid Riad",
+      "publication_types": [
+        "Journal Article",
+        "Validation Study"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42696739",
+      "doi": "10.2196/91809",
+      "publication_date": "2026 Sep 04",
+      "title": "Multimodal Large Language Models for Dental Chart Image Interpretation: Cross-Sectional Benchmarking Study With Students and Clinicians.",
+      "first_author": "Ah-Young Cho",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42355546",
+      "doi": "10.3390/life16061020",
+      "publication_date": "2026 Jun 17",
+      "title": "The Impact of Artificial Intelligence on BI-RADS Classification and Diagnostic Confidence in Mammography Interpretation by Radiology Residents.",
+      "first_author": "Ioana-Andreea Cîrlig",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42976380",
+      "doi": "10.1088/2057-1976/aebcf4",
+      "publication_date": "2026 Nov 23",
+      "title": "MaskRet-Oto: region-conditioned evidence retrieval and calibration for otoscopic image classification and selective referral.",
+      "first_author": "Ankit Kumar Singh",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "43102976",
+      "doi": "10.2196/105832",
+      "publication_date": "2026 Nov 27",
+      "title": "Verification Behavior and Metacognitive Calibration in AI-Assisted Clinical Reasoning Among Physiotherapy Students: Cross-Sectional, 3-Group Comparative Study.",
+      "first_author": "Doğukan Kurç",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42491761",
+      "doi": "10.3389/fmed.2026.1849346",
+      "publication_date": "2026",
+      "title": "Scene graph-guided uncertainty decomposition improves confidence calibration in surgical visual question answering.",
+      "first_author": "Junzhuo Song",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42213673",
+      "doi": "10.1371/journal.pdig.0001072",
+      "publication_date": "2026 May",
+      "title": "Multidimensional evaluation of large language models on the AAP in-service examination: Assessing accuracy, calibration, and citation reliability.",
+      "first_author": "Prita Abhay Dhaimade",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42903271",
+      "doi": "10.3389/frai.2026.1931579",
+      "publication_date": "2026",
+      "title": "R-GCRED: a retrieval-grounded and calibrated risk estimation for depression prediction and screening recommendation framework.",
+      "first_author": "Firas Saidi",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42132999",
+      "doi": "10.1007/s00417-026-07264-7",
+      "publication_date": "2026 Nov",
+      "title": "A large comprehensive comparison of large language models on ophthalmology board exams.",
+      "first_author": "Alon Moore Galindo",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42314450",
+      "doi": "10.1016/j.iccn.2026.104466",
+      "publication_date": "2026 Dec",
+      "title": "A selective deep learning framework for pressure injury staging with calibrated confidence and automated clinical documentation.",
+      "first_author": "Jack Lott",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42381984",
+      "doi": "10.3389/fpsyt.2026.1842005",
+      "publication_date": "2026",
+      "title": "Multimodal behavioral phenotyping for depressive-spectrum classification and severity estimation using eye tracking, facial behavior, and transcript-derived language.",
+      "first_author": "Xiang-Ting Chen",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42055714",
+      "doi": "10.1177/14604582261448687",
+      "publication_date": "2026",
+      "title": "Assessing the clinical reasoning of large language models on complex rheumatology cases: A multidimensional evaluation of four artificial intelligence.",
+      "first_author": "Yannick Laurent Tchenadoyo Bayala",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42590195",
+      "doi": "10.3390/jcm15156094",
+      "publication_date": "2026 Aug 05",
+      "title": "Explainable Machine Learning for Detecting Pancreatic Cancer from Structured Endoscopic Ultrasound Data: A Retrospective Multicenter Observational Study.",
+      "first_author": "Nunzio Zignani",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42938136",
+      "doi": "10.3390/diagnostics16203296",
+      "publication_date": "2026 Oct 10",
+      "title": "Sycophancy in Large Language Models in Oral and Maxillofacial Radiology: The Impact of Misleading Context on Image- and Text-Based Diagnostic Scenarios.",
+      "first_author": "Gediz Geduk",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42277776",
+      "doi": "10.1186/s12909-026-09597-7",
+      "publication_date": "2026 Jun 12",
+      "title": "Exploring the use of AI-generated counterfactual chest X-rays to enhance diagnostic learning in medical education.",
+      "first_author": "Greta Mohr",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41966636",
+      "doi": "10.1007/s10266-026-01380-w",
+      "publication_date": "2026 Apr 12",
+      "title": "Prompt engineering shapes diagnostic accuracy and explanation quality of LLM in oral lesion diagnosis: a prospective, expert-blinded benchmark study.",
+      "first_author": "Fatma E A Hassanein",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42082102",
+      "doi": "10.1016/j.wneu.2026.125023",
+      "publication_date": "2026 Jul",
+      "title": "Generalist Large-Language Models for Spine Imaging Diagnostics: An Early Analysis of Detection Performance for Scoliosis and Lumbar Stenosis.",
+      "first_author": "Zachary T Hoglund",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42698102",
+      "doi": "10.1186/s12873-026-01716-3",
+      "publication_date": "2026 Aug 07",
+      "title": "ECG-based detection of occlusion myocardial infarction: a dedicated deep neural network versus multimodal large language models and physicians - a retrospective diagnostic accuracy study.",
+      "first_author": "Emin Hüseyin Akar",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42814992",
+      "doi": "10.2196/101942",
+      "publication_date": "2026 Sep 30",
+      "title": "Navigating AI in Mental Health Care and Psychotherapy: Proposing the GUIDE Framework.",
+      "first_author": "Grant H Brenner",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41404998",
+      "doi": "10.1002/ksa.70222",
+      "publication_date": "2026 Feb",
+      "title": "Reasoning-optimised large language models reach near-expert accuracy on board-style orthopaedic exams: A multi-model comparison on 702 multiple-choice questions.",
+      "first_author": "Pedro Diniz",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "43142108",
+      "doi": "10.1093/jamiaopen/ooag149",
+      "publication_date": "2026 Dec",
+      "title": "A novel method for analyzing output variations from large language model caused by different input option orders and improving applications of large language models in medicine.",
+      "first_author": "Hui Gao",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42973524",
+      "doi": "10.3389/fgene.2026.1969295",
+      "publication_date": "2026",
+      "title": "Deep learning-based genetic disease prediction with Monte Carlo (MC) dropout uncertainty estimation: a comparative study with classical machine learning baselines.",
+      "first_author": "V S Keerthana",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "41737097",
+      "doi": "10.7759/cureus.102219",
+      "publication_date": "2026 Jan",
+      "title": "Enabling Episode-Level Transparency in Value-Based Care Through Large Language Model-Driven Provider Directories.",
+      "first_author": "Amol Kodan",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42990461",
+      "doi": "10.64898/2026.10.27.26366616",
+      "publication_date": "2026 Nov 18",
+      "title": "PedDx: An End-to-End Deep Learning Framework for Pediatric Posterior Fossa Tumor Diagnosis with Agentic AI-Enabled Independent External Evaluation.",
+      "first_author": "Anahita Fathi Kazerooni",
+      "publication_types": [
+        "Journal Article",
+        "Preprint"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42485959",
+      "doi": "10.1016/j.ijmedinf.2026.106628",
+      "publication_date": "2026 Nov 01",
+      "title": "Safety-aware AI for NSCLC trial pre-screening: a comparative proof-of-concept study of rule-based, single-agent, and multi-agent approaches.",
+      "first_author": "Tianzuo Yuan",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "43129095",
+      "doi": "10.3389/fdgth.2026.1981579",
+      "publication_date": "2026",
+      "title": "Changes in apparent system performance after post hoc human review of a large language model-generated benchmark for hospital wayfinding search: a comparative methodological evaluation.",
+      "first_author": "Joe Hasei",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    },
+    {
+      "pmid": "42652551",
+      "doi": "10.3390/jcm15166147",
+      "publication_date": "2026 Aug 07",
+      "title": "Perforator-Aware Explainable Microsurgical Intelligence for Basilar Trunk Aneurysm Reconstruction: A Human-Centred Clinical AI Framework for Precision Neurovascular Surgery-A Retrospective Single-Centre Study.",
+      "first_author": "Matei Șerban",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "screening_status": "awaiting_title_abstract_screening"
+    }
+  ]
+}

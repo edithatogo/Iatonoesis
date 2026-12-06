@@ -1955,6 +1955,13 @@
               "outcome": "partial",
               "receipt": "literature/search-protocol-v0.1.0.md",
               "scope": "20 unique PMIDs, zero screened; full taxonomy and retrieval open"
+            },
+            {
+              "commit": "ac1140eb87479aa08bae956368a8f12efde5fc11",
+              "command": "PubMed metadata retrieval of frozen selective-prediction query with publication date 2019/01/01–2026/12/06, relevance pages offsets 0/50, 50+34 results; verify identity, paging and normalized DOI/title collisions; freeze 22 prospective role queries",
+              "outcome": "partial",
+              "receipt": "literature/search-protocol-v0.2.0.md",
+              "scope": "84/84 unique PMIDs, one DOI collision group, no title collision groups; 0 screened; 22 role queries not executed, other databases and full review pending."
             }
           ]
         },
@@ -2285,9 +2292,9 @@
         "00"
       ],
       "issue": 14,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "hosted_executed",
       "tasks": [
         {
           "id": "T13.001",
@@ -2298,9 +2305,17 @@
             "T00.002"
           ],
           "issue": 14,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "5c73832b4a8cc3e3fe0a59c7451995be357a239c",
+              "command": "Remote exact-revision registry re-read; verify 43 unique IDs, 38 canonical application IDs and 22 role IDs, original classifications, typed source/scope/gates and five pinned observed source blobs; original #140 CI/privacy/community/Codecov patch passed",
+              "outcome": "pass",
+              "receipt": "research/publication/claim-registry-v0.1.0.md",
+              "scope": "Bounded initial machine-readable claim register; no primary-source capability confirmation, scientific admission, publication or novelty claim."
+            }
+          ]
         },
         {
           "id": "T13.002",
@@ -2677,9 +2692,9 @@
         "14"
       ],
       "issue": 19,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "hosted_executed",
       "tasks": [
         {
           "id": "T18.001",
@@ -2692,9 +2707,18 @@
             "T11.001"
           ],
           "issue": 19,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "e6cee826778a56e0d7f02afb474440cceef1e977",
+              "command": "Hosted run 47653092717, replay job 146093312800: Python 3.15.2, PYTHONPATH=src python -m iatonoesis.counterexample_pilot and counterexample_followup twice each; cmp both repeated outputs; independently download artifact 15989570869 and verify ZIP and both raw SHA256 digests; exact source/test blobs match receiving tree",
+              "outcome": "pass",
+              "receipt": "research/results/T18.001-receiving-20261206.md",
+              "job": 146093312800,
+              "scope": "Bounded synthetic finite-domain exploratory pilot; matching test-case budgets, exhaustive authored oracle and distinct semantic signatures. No clinical or CQL evidence, independent external reference, matched computational/information cost, or learned-superiority claim."
+            }
+          ]
         },
         {
           "id": "T18.002",
