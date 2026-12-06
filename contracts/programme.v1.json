@@ -63,9 +63,17 @@
             "T00.002"
           ],
           "issue": 1,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "a60ec2c47b894f85b577cdbf7d6fbdb68e0cf9f7",
+              "command": "PYTHONPATH=src python replay.py (isolated exact source blobs; committed replay script byte-identical)",
+              "outcome": "pass",
+              "receipt": "conductor/tracks/00-foundation/runner-replay-20261206.md",
+              "scope": "two same-seed deterministic synthetic runs; identical prediction/failure digests; observed elapsed times and failed/unavailable arms"
+            }
+          ]
         },
         {
           "id": "T00.004",

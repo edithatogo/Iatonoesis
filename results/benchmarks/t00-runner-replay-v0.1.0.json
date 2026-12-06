@@ -1,0 +1,155 @@
+{
+  "dataset_manifest_sha256": "25135df3227fa540b134f594b40edca5a2d2e9e371ee6498b4939a0d6dea86c1",
+  "environment": "3.13.5",
+  "experiment_sha256": "da2877d2713bc821fa22ac2838e94b1f16bf51a77cd9c4582f415e1c98719839",
+  "failure_artifacts_sha256": "d55e407f5ead1e77f307cb9bd11d2926a3e2786e335d683933bf7c7f8ade8766",
+  "limitations": [
+    "isolated exact source blobs, not full checkout",
+    "observational elapsed times, not a hard timeout or performance claim"
+  ],
+  "predictions_sha256": "e53c32bcce40326c83afa3e35cf2b027621fee08ee9d0b28d41a12aec1e5f410",
+  "repeat_failure_artifacts_identical": true,
+  "repeat_predictions_identical": true,
+  "runs": [
+    {
+      "arms": [
+        {
+          "elapsed_seconds": 3.8325999980770575e-05,
+          "id": "rules",
+          "metrics": {
+            "abstained": 0,
+            "accuracy": 1.0,
+            "coverage": 1.0,
+            "errors": 0,
+            "exact": 2,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "scored": 2,
+            "selective_accuracy": 1.0,
+            "total": 2,
+            "tp": 2
+          },
+          "predictions_sha256": "29d5903fc98a2f02c48b3f8775b8fdd68b64fd9d1c20b0042c190afba023678c",
+          "status": "executed"
+        },
+        {
+          "elapsed_seconds": 1.5732999997908337e-05,
+          "id": "review",
+          "metrics": {
+            "abstained": 2,
+            "accuracy": 0.0,
+            "coverage": 0.0,
+            "errors": 0,
+            "exact": 0,
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "scored": 0,
+            "selective_accuracy": null,
+            "total": 2,
+            "tp": 0
+          },
+          "predictions_sha256": "46cf2c1b48a416bd8ccd78c246b8d8d59a8092b730e4372f31a1c485d1d7819c",
+          "status": "executed"
+        },
+        {
+          "id": "failure",
+          "reason": "RuntimeError",
+          "status": "failed"
+        },
+        {
+          "id": "absent",
+          "reason": "adapter unavailable",
+          "status": "unavailable"
+        }
+      ],
+      "claim_boundary": "synthetic_only",
+      "config_sha256": "da2877d2713bc821fa22ac2838e94b1f16bf51a77cd9c4582f415e1c98719839",
+      "dataset_manifest_sha256": "25135df3227fa540b134f594b40edca5a2d2e9e371ee6498b4939a0d6dea86c1",
+      "dataset_sha256": "edf602e01525f83e342d3616dd11ef757201d13d948186023f55352cbcdfced8",
+      "environment": "3.13.5",
+      "experiment_id": "t00-replay",
+      "reference_sha256": "edf602e01525f83e342d3616dd11ef757201d13d948186023f55352cbcdfced8",
+      "schema_version": "0.1.0",
+      "seed": 17,
+      "source_commit": "a60ec2c47b894f85b577cdbf7d6fbdb68e0cf9f7"
+    },
+    {
+      "arms": [
+        {
+          "elapsed_seconds": 2.0599999999149077e-05,
+          "id": "rules",
+          "metrics": {
+            "abstained": 0,
+            "accuracy": 1.0,
+            "coverage": 1.0,
+            "errors": 0,
+            "exact": 2,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "scored": 2,
+            "selective_accuracy": 1.0,
+            "total": 2,
+            "tp": 2
+          },
+          "predictions_sha256": "29d5903fc98a2f02c48b3f8775b8fdd68b64fd9d1c20b0042c190afba023678c",
+          "status": "executed"
+        },
+        {
+          "elapsed_seconds": 1.1946999990186669e-05,
+          "id": "review",
+          "metrics": {
+            "abstained": 2,
+            "accuracy": 0.0,
+            "coverage": 0.0,
+            "errors": 0,
+            "exact": 0,
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "scored": 0,
+            "selective_accuracy": null,
+            "total": 2,
+            "tp": 0
+          },
+          "predictions_sha256": "46cf2c1b48a416bd8ccd78c246b8d8d59a8092b730e4372f31a1c485d1d7819c",
+          "status": "executed"
+        },
+        {
+          "id": "failure",
+          "reason": "RuntimeError",
+          "status": "failed"
+        },
+        {
+          "id": "absent",
+          "reason": "adapter unavailable",
+          "status": "unavailable"
+        }
+      ],
+      "claim_boundary": "synthetic_only",
+      "config_sha256": "da2877d2713bc821fa22ac2838e94b1f16bf51a77cd9c4582f415e1c98719839",
+      "dataset_manifest_sha256": "25135df3227fa540b134f594b40edca5a2d2e9e371ee6498b4939a0d6dea86c1",
+      "dataset_sha256": "edf602e01525f83e342d3616dd11ef757201d13d948186023f55352cbcdfced8",
+      "environment": "3.13.5",
+      "experiment_id": "t00-replay",
+      "reference_sha256": "edf602e01525f83e342d3616dd11ef757201d13d948186023f55352cbcdfced8",
+      "schema_version": "0.1.0",
+      "seed": 17,
+      "source_commit": "a60ec2c47b894f85b577cdbf7d6fbdb68e0cf9f7"
+    }
+  ],
+  "schema_version": "0.1.0",
+  "scope": "synthetic_runner_replay_only",
+  "seed": 17,
+  "source_commit": "a60ec2c47b894f85b577cdbf7d6fbdb68e0cf9f7"
+}
