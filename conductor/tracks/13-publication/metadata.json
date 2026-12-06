@@ -3,13 +3,21 @@
   "track_id": "13",
   "slug": "13-publication",
   "title": "Publication and dissemination",
-  "status": "planned",
-  "implementation_state": "not_started",
-  "evidence_level": "contracted",
+  "status": "in_progress",
+  "implementation_state": "in_progress",
+  "evidence_level": "hosted_executed",
   "dependencies": [
     "00"
   ],
   "issue": 14,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-06",
+  "evidence": [
+    {
+      "commit": "5c73832b4a8cc3e3fe0a59c7451995be357a239c",
+      "command": "Remote exact-revision registry re-read; verify 43 unique IDs, 38 canonical application IDs and 22 role IDs, original classifications, typed source/scope/gates and five pinned observed source blobs; original #140 CI/privacy/community/Codecov patch passed",
+      "outcome": "pass",
+      "receipt": "research/publication/claim-registry-v0.1.0.md",
+      "scope": "Bounded initial machine-readable claim register; no primary-source capability confirmation, scientific admission, publication or novelty claim."
+    }
+  ]
 }

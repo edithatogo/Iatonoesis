@@ -1,0 +1,256 @@
+{
+  "schema_version": "0.2.0",
+  "status": "prospective_queries_frozen_not_executed",
+  "source_protocol": "literature/search-protocol-v0.1.0.md",
+  "source_taxonomy": "taxonomy/roles.v0.1.0.json",
+  "date_from": "2019/01/01",
+  "date_to": "2026/12/06",
+  "database": "PubMed",
+  "sort": "relevance",
+  "queries": [
+    {
+      "role": "R01",
+      "terms": [
+        "document layout analysis",
+        "document understanding",
+        "table extraction",
+        "layout-aware"
+      ],
+      "query": "(\"document layout analysis\"[Title/Abstract] OR \"document understanding\"[Title/Abstract] OR \"table extraction\"[Title/Abstract] OR \"layout-aware\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R02",
+      "terms": [
+        "named entity recognition",
+        "information extraction",
+        "span extraction",
+        "sequence labeling"
+      ],
+      "query": "(\"named entity recognition\"[Title/Abstract] OR \"information extraction\"[Title/Abstract] OR \"span extraction\"[Title/Abstract] OR \"sequence labeling\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R03",
+      "terms": [
+        "graph neural network",
+        "knowledge graph",
+        "relation extraction",
+        "graph embedding"
+      ],
+      "query": "(\"graph neural network\"[Title/Abstract] OR \"knowledge graph\"[Title/Abstract] OR \"relation extraction\"[Title/Abstract] OR \"graph embedding\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R04",
+      "terms": [
+        "decision model",
+        "decision support",
+        "selective prediction",
+        "abstention"
+      ],
+      "query": "(\"decision model\"[Title/Abstract] OR \"decision support\"[Title/Abstract] OR \"selective prediction\"[Title/Abstract] OR \"abstention\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R05",
+      "terms": [
+        "reranking",
+        "re-ranking",
+        "learning to rank",
+        "neural retrieval"
+      ],
+      "query": "(\"reranking\"[Title/Abstract] OR \"re-ranking\"[Title/Abstract] OR \"learning to rank\"[Title/Abstract] OR \"neural retrieval\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R06",
+      "terms": [
+        "model routing",
+        "mixture of experts",
+        "task routing",
+        "model selection"
+      ],
+      "query": "(\"model routing\"[Title/Abstract] OR \"mixture of experts\"[Title/Abstract] OR \"task routing\"[Title/Abstract] OR \"model selection\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R07",
+      "terms": [
+        "evidence retrieval",
+        "claim verification",
+        "fact checking",
+        "natural language inference"
+      ],
+      "query": "(\"evidence retrieval\"[Title/Abstract] OR \"claim verification\"[Title/Abstract] OR \"fact checking\"[Title/Abstract] OR \"natural language inference\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R08",
+      "terms": [
+        "process verification",
+        "step verification",
+        "clinical pathway conformance",
+        "rule verification"
+      ],
+      "query": "(\"process verification\"[Title/Abstract] OR \"step verification\"[Title/Abstract] OR \"clinical pathway conformance\"[Title/Abstract] OR \"rule verification\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R09",
+      "terms": [
+        "state estimation",
+        "state reconstruction",
+        "irregular time series",
+        "missing data imputation"
+      ],
+      "query": "(\"state estimation\"[Title/Abstract] OR \"state reconstruction\"[Title/Abstract] OR \"irregular time series\"[Title/Abstract] OR \"missing data imputation\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R10",
+      "terms": [
+        "world model",
+        "action-conditioned prediction",
+        "dynamics model",
+        "model-based reinforcement learning"
+      ],
+      "query": "(\"world model\"[Title/Abstract] OR \"action-conditioned prediction\"[Title/Abstract] OR \"dynamics model\"[Title/Abstract] OR \"model-based reinforcement learning\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R11",
+      "terms": [
+        "value of information",
+        "active feature acquisition",
+        "adaptive testing",
+        "cost-sensitive acquisition"
+      ],
+      "query": "(\"value of information\"[Title/Abstract] OR \"active feature acquisition\"[Title/Abstract] OR \"adaptive testing\"[Title/Abstract] OR \"cost-sensitive acquisition\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R12",
+      "terms": [
+        "affordance",
+        "action feasibility",
+        "resource constraints",
+        "feasibility prediction"
+      ],
+      "query": "(\"affordance\"[Title/Abstract] OR \"action feasibility\"[Title/Abstract] OR \"resource constraints\"[Title/Abstract] OR \"feasibility prediction\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R13",
+      "terms": [
+        "recoverability",
+        "rescue intervention",
+        "time to intervention",
+        "predictive process monitoring"
+      ],
+      "query": "(\"recoverability\"[Title/Abstract] OR \"rescue intervention\"[Title/Abstract] OR \"time to intervention\"[Title/Abstract] OR \"predictive process monitoring\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R14",
+      "terms": [
+        "adaptive experimental design",
+        "Bayesian experimental design",
+        "sequential design",
+        "active learning"
+      ],
+      "query": "(\"adaptive experimental design\"[Title/Abstract] OR \"Bayesian experimental design\"[Title/Abstract] OR \"sequential design\"[Title/Abstract] OR \"active learning\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R15",
+      "terms": [
+        "ascertainment",
+        "reporting delay",
+        "nowcasting",
+        "observation process"
+      ],
+      "query": "(\"ascertainment\"[Title/Abstract] OR \"reporting delay\"[Title/Abstract] OR \"nowcasting\"[Title/Abstract] OR \"observation process\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R16",
+      "terms": [
+        "learned optimization",
+        "learning to optimize",
+        "branch and bound",
+        "solver acceleration"
+      ],
+      "query": "(\"learned optimization\"[Title/Abstract] OR \"learning to optimize\"[Title/Abstract] OR \"branch and bound\"[Title/Abstract] OR \"solver acceleration\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R17",
+      "terms": [
+        "constraint acquisition",
+        "constraint learning",
+        "interactive constraint",
+        "inverse optimization"
+      ],
+      "query": "(\"constraint acquisition\"[Title/Abstract] OR \"constraint learning\"[Title/Abstract] OR \"interactive constraint\"[Title/Abstract] OR \"inverse optimization\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R18",
+      "terms": [
+        "failure attribution",
+        "root cause analysis",
+        "process mining",
+        "causal attribution"
+      ],
+      "query": "(\"failure attribution\"[Title/Abstract] OR \"root cause analysis\"[Title/Abstract] OR \"process mining\"[Title/Abstract] OR \"causal attribution\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R19",
+      "terms": [
+        "counterexample generation",
+        "mutation testing",
+        "adversarial testing",
+        "falsification"
+      ],
+      "query": "(\"counterexample generation\"[Title/Abstract] OR \"mutation testing\"[Title/Abstract] OR \"adversarial testing\"[Title/Abstract] OR \"falsification\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R20",
+      "terms": [
+        "transportability",
+        "dataset shift",
+        "domain adaptation",
+        "external validation"
+      ],
+      "query": "(\"transportability\"[Title/Abstract] OR \"dataset shift\"[Title/Abstract] OR \"domain adaptation\"[Title/Abstract] OR \"external validation\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R21",
+      "terms": [
+        "commitment tracking",
+        "task state tracking",
+        "long-term memory",
+        "plan monitoring"
+      ],
+      "query": "(\"commitment tracking\"[Title/Abstract] OR \"task state tracking\"[Title/Abstract] OR \"long-term memory\"[Title/Abstract] OR \"plan monitoring\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    },
+    {
+      "role": "R22",
+      "terms": [
+        "data valuation",
+        "data value",
+        "dataset selection",
+        "data Shapley"
+      ],
+      "query": "(\"data valuation\"[Title/Abstract] OR \"data value\"[Title/Abstract] OR \"dataset selection\"[Title/Abstract] OR \"data Shapley\"[Title/Abstract]) AND (clinical[Title/Abstract] OR medical[Title/Abstract] OR healthcare[Title/Abstract] OR biomedical[Title/Abstract]) AND (\"machine learning\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"language model\"[Title/Abstract] OR \"artificial intelligence\"[Title/Abstract])",
+      "status": "not_executed"
+    }
+  ],
+  "technical_database_plan": "Translate role synonyms without healthcare restriction for IEEE/ACM, ACL Anthology, arXiv/OpenReview; preserve exact platform-specific syntax, dates, retrieval counts and query amendments before execution. Not executed; do not claim systematic coverage.",
+  "deduplication": "PMID, normalized DOI; title/author/year collision manual review; link preprint/journal and overlapping study families; preserve all query memberships. Screen title/abstract then full text using original protocol. No automatic exclusions or primary efficacy claims."
+}

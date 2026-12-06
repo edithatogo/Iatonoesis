@@ -2,10 +2,10 @@
 
 Issue [#19](https://github.com/edithatogo/Iatonoesis/issues/19). Stable task IDs; canonical [programme](../../../contracts/programme.v1.json). Cross-track prerequisites: T00 (#1), T11 (#12), T14 (#15). Downstream consumers: T09 (#10), T11 (#12). [Roadmap](../../roadmap.md).
 
-- [ ] **T18.001** — Finite-domain counterexample pilot (#19)
+- [x] **T18.001** — Finite-domain counterexample pilot (#19)
   - Depends on: T00.002, T00.003, T11.001.
   - Accept: Toy executable rules, exhaustive oracle, non-equivalent mutants, random/boundary/learned candidate selection at matched budget; exploratory not clinical evidence.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [6 December hosted receiving replay](../../../research/results/T18.001-receiving-20261206.md), exact checkout `e6cee826778a56e0d7f02afb474440cceef1e977`, both historical raw outputs byte-identical; archive independently verified. Accepted for bounded synthetic exploratory pilot only, subject to protected integration; T18.002–.004 remain held.
 - [ ] **T18.002** — Clinical-rule counterexample benchmark (#19)
   - Depends on: T18.001, T14.004, T00.006.
   - Accept: Rights-qualified CQL and synthetic cases; held-out rule/mutation families; independent oracle; distinct defects per budget and invalid cases.

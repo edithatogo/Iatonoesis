@@ -8,7 +8,7 @@ No patient data in this public repository.
 
 The programme preserves eight initial model families and 24 applications, adds fourteen
 candidate roles and applications (38 total), and retains two integrated workflow studies
-across 20 Conductor tracks.
+across 21 Conductor tracks.
 The question is when specialist learned models add measurable value over simple
 rules, conventional software and professional judgment.
 
