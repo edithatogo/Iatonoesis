@@ -50,3 +50,7 @@ Issue [#12](https://github.com/edithatogo/Iatonoesis/issues/12). Stable task IDs
 ### B07 optional multi-cohort/outcome and OMOP extension (not accepted)
 
 [Protocol](../../../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [machine-readable contract](../../../contracts/b07-hospital-outcomes.v0.1.0.json). T11.002/.003/.004/.005/.007: task-specific calibration, group/source shift, missingness/ascertainment, sparse-cell safety and matched uncertainty. Diabetes positive/negative/unknown only with appropriate ascertainment; no negative inference from absent records or no secondary diagnosis. Rights/clinical gates unchanged. Canonical task states unchanged.
+
+### B07-J d1-2B full snapshot verification and partial review (not accepted)
+
+[Contract v0.4.0](../../../contracts/b07-decision.v0.4.0.json), [review](../../../research/runtime/b07-d1-2b-code-review-v0.1.0.md), [local receipt](../../../results/benchmarks/b07-d1-full-snapshot-engineering-v0.1.0.json). Exact 26 source Python blobs matched; targeted static risk review, not execution clearance. Tested offline full-payload verifier reuses pinned evidence and existing streaming digests, no import/execution, reports installed versions. Actual snapshot acquisition, dependency/rights/security and resource approval, isolated native one-case/full fixture execution remain open. No clinical data, hosted calls, paid compute or canonical acceptance.
