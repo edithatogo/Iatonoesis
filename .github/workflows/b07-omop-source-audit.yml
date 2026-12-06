@@ -1,24 +1,21 @@
-name: B07 OMOP source projection and demo audit
+name: B07 one-time authorised public-source audit (do not merge)
 on:
-  workflow_dispatch:
-    inputs:
-      source:
-        description: Explicit opt-in public source to audit (aggregate output only)
-        required: true
-        type: choice
-        options:
-          - uci
-          - mimic
+  pull_request:
+    types: [opened]
 permissions:
   contents: read
 jobs:
   audit:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' && github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/b07-public-source-once-20261206' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.base.sha == 'a269fc02cb4763dc479f4274e4a348f78dfe95d1'
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [uci, mimic]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       PYTHONPATH: src
-      AUDIT_SOURCE: ${{ inputs.source }}
+      AUDIT_SOURCE: ${{ matrix.source }}
     steps:
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
@@ -26,6 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13.5'
@@ -69,7 +67,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: b07-omop-aggregate
+          name: b07-omop-aggregate-${{ matrix.source }}
           path: b07-omop-aggregate.json
           if-no-files-found: error
           retention-days: 30
