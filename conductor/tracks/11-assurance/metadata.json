@@ -5,7 +5,7 @@
   "title": "Safety, equity and model assurance",
   "status": "in_progress",
   "implementation_state": "in_progress",
-  "evidence_level": "source_verified",
+  "evidence_level": "local_executed",
   "dependencies": [
     "00"
   ],
@@ -19,6 +19,27 @@
       "receipt": "conductor/tracks/11-assurance/hazard-register-20261206.md",
       "register_blob": "1ee06bf960de1d08cc33f9361763cccc7f575bcb",
       "scope": "design register only; no empirical validation, clinical authority or residual-risk acceptance"
+    },
+    {
+      "commit": "cc8a7340cb57f8a8eccd07f0bcb5db3f90739d9c",
+      "command": "Receive #122 binary calibration, 29 isolated tests; required PR checks passed",
+      "outcome": "pass",
+      "receipt": "research/methods/selective-binary-assurance-v0.1.0.md",
+      "scope": "Bounded synthetic calibration-only fit and reliability, full attempted denominators, group/site summaries"
+    },
+    {
+      "commit": "8d20afc7fdc069a5cf914ecce53e8d3d2a2a1d58",
+      "command": "Receive #124 exclusive Choice and independent numerical agreement; required PR checks passed",
+      "outcome": "pass",
+      "receipt": "research/methods/selective-choice-assurance-v0.1.0.md",
+      "scope": "Synthetic multiclass protocol and differential numerical verification"
+    },
+    {
+      "commit": "cf9618d35b487f8e9168b75ff9a39ebed836d796",
+      "command": "PYTHONPATH=src python -m pytest -q tests/test_selective_interval_oracle.py (22 passed, isolated exact source and test blob identities)",
+      "outcome": "pass",
+      "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
+      "scope": "Independent rational bootstrap and undefined denominator oracle; no empirical clinical calibration"
     }
   ]
 }

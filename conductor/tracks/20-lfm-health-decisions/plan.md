@@ -30,7 +30,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 - [ ] **T20.002** — Qualify Tier 1 data and leakage-safe decision JSONL (#113)
   - Depends on: T14.001, T00.004.
   - Accept: Qualify one text cohort first (MedHal, MedHallu only if rights/schema/lineage satisfied); separate source admission and grouped train/calibration/test, cross-source overlap, hashes. Subsequent cohorts independently gated; image rights and modalities cannot block first text study. No restricted/public-CI real data.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [MedHallu lineage audit](../../../datasets/qualification/t20-medhallu-lineage-v0.1.0.md), #123 received; partial, no actual data or rights admission.
 
 - [ ] **T20.003** — Qualify local training toolchains and resource profiles for justified adaptation (#113)
   - Depends on: T20.001, T20.010, T00.006.
@@ -40,7 +40,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 - [ ] **T20.004** — Implement model-independent evaluation, calibration protocol and abstention policy (#113)
   - Depends on: T00.005, T11.001.
   - Accept: Independent numeric and malformed/all-abstain fixtures, prespecified severity endpoints, risk/coverage, confidence intervals, calibration split and policy selection protocol; no data acquisition, model execution or operational threshold inferred. Dataset-specific fitted calibration and observed latency are required under T20.010 or T20.005 for each tuple.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Shared Choice assurance](../../../research/methods/selective-choice-assurance-v0.1.0.md) and [interval oracle](../../../research/methods/selective-interval-oracle-v0.1.0.md); partial; no prerequisite bypass or operational threshold.
 
 - [ ] **T20.005** — Run matched Tier 1 fine-tuning comparison when justified (#113)
   - Depends on: T20.003, T20.010, T14.004.

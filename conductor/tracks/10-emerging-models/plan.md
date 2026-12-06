@@ -5,7 +5,7 @@ Issue [#11](https://github.com/edithatogo/Iatonoesis/issues/11). Stable task IDs
 - [ ] **T10.001** — Freeze systematic search protocol and taxonomy (#11)
   - Depends on: T00.002.
   - Accept: Record databases, dates, search strings, inclusion/exclusion, PRISMA-style counts and deduplication.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Search protocol and bounded PubMed pilot](../../../literature/search-protocol-v0.1.0.md), #121 received; no screening or full taxonomy search.
 - [ ] **T10.002** — Extract author-proposed roles from LeCun and COLING review (#11)
   - Depends on: T10.001.
   - Accept: Verify primary source, exact inputs/outputs, built versus proposed and model versus prompted role.

@@ -6,10 +6,10 @@ Issue [#12](https://github.com/edithatogo/Iatonoesis/issues/12). Stable task IDs
   - Depends on: T00.002.
   - Accept: Explicit clinical responsibility, no live decisions, unsafe completion/under-triage controls.
   - Evidence: [hazard design and intended-use register](hazard-register-20261206.md); exact reviewed revision `def8cdb0cd51a6c3ff6a74b54973bc1a07b17092`; 13 unique hazard domains, explicit responsibility and no-live-decision boundary, unsafe completion and under-triage controls. Design acceptance only, not clinical qualification.
-- [ ] **T11.002** — Implement selective prediction and calibration protocol (#12)
+- [x] **T11.002** — Implement selective prediction and calibration protocol (#12)
   - Depends on: T11.001.
   - Accept: Reliability curves, risk–coverage, group/site error, confidence intervals; frozen calibration.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Binary protocol](../../../research/methods/selective-binary-assurance-v0.1.0.md), [exclusive Choice](../../../research/methods/selective-choice-assurance-v0.1.0.md), [exact rational interval oracle](../../../research/methods/selective-interval-oracle-v0.1.0.md); received #122/#124, 22 new local tests, exact receipt revision `cf9618d35b487f8e9168b75ff9a39ebed836d796`. Accepted for bounded synthetic software/protocol only; no empirical clinical calibration or authority.
 - [ ] **T11.003** — Test counterfactuals, missingness, OOD, prompt injection and leakage (#12)
   - Depends on: T11.002.
   - Accept: Source-bound outputs, explicit abstentions; holdout invariance and adversarial fixtures.

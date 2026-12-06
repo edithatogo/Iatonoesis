@@ -27,6 +27,27 @@
       "outcome": "partial",
       "receipt": "conductor/tracks/20-lfm-health-decisions/receiving-fixture.md",
       "scope": "producer-only fixture, no shared receiving allocation or runtime activation"
+    },
+    {
+      "commit": "8be706d8bf35092b96e530409893ecdf4a1cb50d",
+      "command": "Receive #123 source lineage audit and 17 synthetic exact-join tests",
+      "outcome": "partial",
+      "receipt": "datasets/qualification/t20-medhallu-lineage-v0.1.0.md",
+      "scope": "No real matching, rights or independent reference qualification"
+    },
+    {
+      "commit": "8d20afc7fdc069a5cf914ecce53e8d3d2a2a1d58",
+      "command": "Receive #122/#124 shared binary and exclusive Choice assurance with differential numerical receipt",
+      "outcome": "partial",
+      "receipt": "research/methods/selective-choice-assurance-v0.1.0.md",
+      "scope": "Synthetic prep only; T00.005 prerequisite held"
+    },
+    {
+      "commit": "cf9618d35b487f8e9168b75ff9a39ebed836d796",
+      "command": "22 local exact-arithmetic interval oracle tests passed",
+      "outcome": "partial",
+      "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
+      "scope": "No empirical calibration or threshold, prerequisite T00.005 held"
     }
   ]
 }

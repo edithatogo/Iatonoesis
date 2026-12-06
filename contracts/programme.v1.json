@@ -86,7 +86,15 @@
           "issue": 1,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "ac3302d528aa85a7ee0da84efe4488cba15ab776",
+              "command": "Receive #120 synthetic partition freeze; 18 isolated tests, exact tested blobs verified; required PR checks passed",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/00-foundation/partition-freeze-20261206.md",
+              "scope": "Synthetic partition and rights binding only; external independent reference/rights unqualified"
+            }
+          ]
         },
         {
           "id": "T00.005",
@@ -99,7 +107,22 @@
           "issue": 1,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "8d20afc7fdc069a5cf914ecce53e8d3d2a2a1d58",
+              "command": "Receive #124 SciPy/sklearn differential numerical receipt; 2/3/5-class synthetic cases",
+              "outcome": "partial",
+              "receipt": "research/methods/selective-choice-assurance-v0.1.0.md",
+              "scope": "Synthetic differential agreement, prerequisite T00.004 held"
+            },
+            {
+              "commit": "cf9618d35b487f8e9168b75ff9a39ebed836d796",
+              "command": "PYTHONPATH=src python -m pytest -q tests/test_selective_interval_oracle.py (22 passed, isolated exact dependency blobs)",
+              "outcome": "partial",
+              "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
+              "scope": "Exact arithmetic cluster interval oracle; prerequisite T00.004 held"
+            }
+          ]
         },
         {
           "id": "T00.006",
@@ -1888,9 +1911,9 @@
         "00"
       ],
       "issue": 11,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "source_verified",
       "tasks": [
         {
           "id": "T10.001",
@@ -1903,7 +1926,15 @@
           "issue": 11,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "7eef199c0d8f6a301240c8bdeeb1287d5abf3ccf",
+              "command": "Receive #121 prospective protocol and actual bounded PubMed first-page search",
+              "outcome": "partial",
+              "receipt": "literature/search-protocol-v0.1.0.md",
+              "scope": "20 unique PMIDs, zero screened; full taxonomy and retrieval open"
+            }
+          ]
         },
         {
           "id": "T10.002",
@@ -1982,7 +2013,7 @@
       "issue": 12,
       "status": "in_progress",
       "implementation_state": "in_progress",
-      "evidence_level": "source_verified",
+      "evidence_level": "local_executed",
       "tasks": [
         {
           "id": "T11.001",
@@ -2015,9 +2046,31 @@
             "T11.001"
           ],
           "issue": 12,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "cc8a7340cb57f8a8eccd07f0bcb5db3f90739d9c",
+              "command": "Receive #122 binary calibration, 29 isolated tests; required PR checks passed",
+              "outcome": "pass",
+              "receipt": "research/methods/selective-binary-assurance-v0.1.0.md",
+              "scope": "Bounded synthetic calibration-only fit and reliability, full attempted denominators, group/site summaries"
+            },
+            {
+              "commit": "8d20afc7fdc069a5cf914ecce53e8d3d2a2a1d58",
+              "command": "Receive #124 exclusive Choice and independent numerical agreement; required PR checks passed",
+              "outcome": "pass",
+              "receipt": "research/methods/selective-choice-assurance-v0.1.0.md",
+              "scope": "Synthetic multiclass protocol and differential numerical verification"
+            },
+            {
+              "commit": "cf9618d35b487f8e9168b75ff9a39ebed836d796",
+              "command": "PYTHONPATH=src python -m pytest -q tests/test_selective_interval_oracle.py (22 passed, isolated exact source and test blob identities)",
+              "outcome": "pass",
+              "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
+              "scope": "Independent rational bootstrap and undefined denominator oracle; no empirical clinical calibration"
+            }
+          ]
         },
         {
           "id": "T11.003",
@@ -2713,7 +2766,15 @@
           "issue": 113,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "8be706d8bf35092b96e530409893ecdf4a1cb50d",
+              "command": "Receive #123 source lineage audit and 17 synthetic exact-join tests",
+              "outcome": "partial",
+              "receipt": "datasets/qualification/t20-medhallu-lineage-v0.1.0.md",
+              "scope": "No real matching, rights or independent reference qualification"
+            }
+          ]
         },
         {
           "id": "T20.003",
@@ -2742,7 +2803,22 @@
           "issue": 113,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "8d20afc7fdc069a5cf914ecce53e8d3d2a2a1d58",
+              "command": "Receive #122/#124 shared binary and exclusive Choice assurance with differential numerical receipt",
+              "outcome": "partial",
+              "receipt": "research/methods/selective-choice-assurance-v0.1.0.md",
+              "scope": "Synthetic prep only; T00.005 prerequisite held"
+            },
+            {
+              "commit": "cf9618d35b487f8e9168b75ff9a39ebed836d796",
+              "command": "22 local exact-arithmetic interval oracle tests passed",
+              "outcome": "partial",
+              "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
+              "scope": "No empirical calibration or threshold, prerequisite T00.005 held"
+            }
+          ]
         },
         {
           "id": "T20.005",

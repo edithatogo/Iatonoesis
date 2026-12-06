@@ -17,11 +17,11 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 - [ ] **T00.004** — Freeze calibration/development/test partitions and rights ledger (#1)
   - Depends on: T00.003.
   - Accept: Independent holdouts, site/temporal split where appropriate; no protected data in Git.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Synthetic freeze](partition-freeze-20261206.md), #120 received; external independent reference and rights held.
 - [ ] **T00.005** — Implement common metrics and confidence intervals (#1)
   - Depends on: T00.004.
   - Accept: Known analytic fixtures, denominator/abstention tests and seeded bootstrap; differential reference.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Differential numerical qualification](../../../research/methods/selective-choice-assurance-v0.1.0.md) and [exact interval oracle](../../../research/methods/selective-interval-oracle-v0.1.0.md); partial, T00.004 remains unaccepted.
 - [ ] **T00.006** — Qualify CPU-first model adapter and optional HF runtime (#1)
   - Depends on: T00.005.
   - Accept: Exact model revision, licence, memory/latency budget, offline fail-closed; no default network.
