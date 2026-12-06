@@ -83,3 +83,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 ## T20.009 receiving qualification follow-up
 
 [Static crosswalk](dm02-static-crosswalk-20261206.md), [wire shape probe](dm02-wire-probe-20261206.md) and [actual native semantic probe](dm02-native-probe-20261206.md): 47 controls passed on exact rcagent code using the locked CPU-only validation environment. Shared receiving allocation, production broker dispatch/zero-call controls and any model admission remain held. Canonical T20.009 partial, no activation. T11.003 source binding #129 received; T20.004 prerequisites remain unchanged.
+
+## B07-J controlled synthetic benchmark follow-up
+
+[Executed perturbation matrix](../../../research/methods/b07-counterfactual-matrix-v0.1.0.md) separates wording and option order and exposes missing, conflict, unfamiliar and quoted instruction/evidence cases. 513 attempts on the original template control, 117 false-assurance questions in the quoted-example condition; no independent holdout, native model result or benchmark admission. Preserve the negative baseline. No dependency bypass for T20.010.

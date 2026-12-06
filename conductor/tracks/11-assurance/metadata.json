@@ -47,6 +47,13 @@
       "outcome": "partial",
       "receipt": "research/methods/selective-source-binding-v0.1.0.md",
       "scope": "Synthetic complete-attempt and frozen source/reference/calibration binding; no actual model robustness or clinical evidence"
+    },
+    {
+      "commit": "e0dabfd5ee9ca002a5bca71d99354a1d7ada5192",
+      "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_counterfactuals --cov-report=term-missing tests/test_readmission_counterfactuals.py; PYTHONPATH=src python -m iatonoesis.readmission_counterfactuals twice",
+      "outcome": "partial",
+      "receipt": "research/methods/b07-counterfactual-matrix-v0.1.0.md",
+      "scope": "6/6 focused tests, 67/67 statements; 513 constructed baseline attempts, deterministic receipt; negative outcomes retained: missing/OOD failures, quoted-example 117 false assurances; no model robustness or confirmatory qualification"
     }
   ]
 }
