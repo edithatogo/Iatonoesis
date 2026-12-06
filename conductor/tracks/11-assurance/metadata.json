@@ -40,6 +40,13 @@
       "outcome": "pass",
       "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
       "scope": "Independent rational bootstrap and undefined denominator oracle; no empirical clinical calibration"
+    },
+    {
+      "commit": "e9a12b75140aca83f891b2d60acedf1c7672c2fc",
+      "command": "Receive #129; isolated 17 focused tests and combined 129 regression tests passed on exact source/test blobs; full required PR checks passed",
+      "outcome": "partial",
+      "receipt": "research/methods/selective-source-binding-v0.1.0.md",
+      "scope": "Synthetic complete-attempt and frozen source/reference/calibration binding; no actual model robustness or clinical evidence"
     }
   ]
 }
