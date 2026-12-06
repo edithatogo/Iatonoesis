@@ -30,7 +30,7 @@ def test_initial_programme():
     assert len(data["tracks"]) == 21
     assert data["tracks"][-1]["id"] == "20"
     assert data["tracks"][-1]["issue"] == 113
-    assert {x["id"] for x in ready(data)} >= {"T00.004", "T11.001", "T20.001"}
+    assert {x["id"] for x in ready(data)} >= {"T00.004", "T11.002", "T20.001", "T20.009"}
     assert [x["id"] for x in ready(initial_programme())] == ["T00.001"]
 
 

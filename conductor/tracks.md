@@ -15,7 +15,7 @@ Track-level states are summaries; see exact task evidence and historical ledgers
 | 08 | [Step verifiers](tracks/08-step-verifiers/spec.md) | T00 (#1) | T00 (#1), T11 (#12), T14 (#15) | 13 | [#9](https://github.com/edithatogo/Iatonoesis/issues/9) | planned |
 | 09 | [Integrated multi-model workflows](tracks/09-orchestration/spec.md) | T00 (#1) | T00 (#1), T01 (#2), T02 (#3), T03 (#4), T04 (#5), T05 (#6), T06 (#7), T07 (#8), T08 (#9), T15 (#16), T17 (#18), T18 (#19), T19 (#20) | 7 | [#10](https://github.com/edithatogo/Iatonoesis/issues/10) | planned |
 | 10 | [Emerging models and literature discovery](tracks/10-emerging-models/spec.md) | T00 (#1) | T00 (#1) | 6 | [#11](https://github.com/edithatogo/Iatonoesis/issues/11) | planned |
-| 11 | [Safety, equity and model assurance](tracks/11-assurance/spec.md) | T00 (#1) | T00 (#1), T17 (#18), T18 (#19), T19 (#20) | 7 | [#12](https://github.com/edithatogo/Iatonoesis/issues/12) | planned |
+| 11 | [Safety, equity and model assurance](tracks/11-assurance/spec.md) | T00 (#1) | T00 (#1), T17 (#18), T18 (#19), T19 (#20) | 7 | [#12](https://github.com/edithatogo/Iatonoesis/issues/12) | in_progress (1/7 design task accepted) |
 | 12 | [Health economics and implementation science](tracks/12-economics/spec.md) | T00 (#1) | T00 (#1), T16 (#17), T17 (#18) | 5 | [#13](https://github.com/edithatogo/Iatonoesis/issues/13) | planned |
 | 13 | [Publication and dissemination](tracks/13-publication/spec.md) | T00 (#1) | T00 (#1), T09 (#10), T10 (#11), T11 (#12), T12 (#13), T14 (#15) | 7 | [#14](https://github.com/edithatogo/Iatonoesis/issues/14) | planned |
 | 14 | [Public data, reference standards and comparative benchmark](tracks/14-benchmark-data/spec.md) | T00 (#1), T10 (#11), T12 (#13) | T00 (#1), T10 (#11), T12 (#13) | 4 | [#15](https://github.com/edithatogo/Iatonoesis/issues/15) | planned |
@@ -25,6 +25,6 @@ Track-level states are summaries; see exact task evidence and historical ledgers
 | 18 | [Counterexamples, failure attribution and transportability](tracks/18-system-assurance/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 4 | [#19](https://github.com/edithatogo/Iatonoesis/issues/19) | planned |
 | 19 | [Clinical commitment stewardship](tracks/19-commitment-memory/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 2 | [#20](https://github.com/edithatogo/Iatonoesis/issues/20) | planned |
 
-| 20 | [Local Foundation Models and Healthcare Decision Gates](tracks/20-lfm-health-decisions/spec.md) | T00 (#1), T11 (#12), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 10 | [#113](https://github.com/edithatogo/Iatonoesis/issues/113) | planned |
+| 20 | [Local Foundation Models and Healthcare Decision Gates](tracks/20-lfm-health-decisions/spec.md) | T00 (#1), T11 (#12), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 10 | [#113](https://github.com/edithatogo/Iatonoesis/issues/113) | in_progress (partial engineering evidence) |
 
 Original IDs retained. See [roadmap](roadmap.md).
