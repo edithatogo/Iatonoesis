@@ -1,0 +1,385 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-X",
+  "scope": "synthetic_engineering_only",
+  "clinical_fit": false,
+  "clinical_pooling_authorised": false,
+  "qualification": "not_admitted",
+  "base_commit": "f42e112752a3222b8ac87a66bf62aae0b0152478",
+  "execution": {
+    "python": "3.13.5",
+    "environment": "Isolated local package using copied relevant helper definitions from inspected receiving-main modules. Not a full repository checkout: DNS lookup failed for GitHub, PhysioNet, UCI and Hugging Face. Hosted full-suite validation required.",
+    "red": "ImportError during pytest collection before new module",
+    "green": "4 passed in 7.88s; 114/121 statements covered (94% rounded)",
+    "test_command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.hospital_outcomes_transport --cov-report=term-missing tests/test_hospital_outcomes_transport.py",
+    "result_command": "PYTHONPATH=src python -m iatonoesis.hospital_outcomes_transport",
+    "repeat_stdout_sha256": [
+      "93cb1b6bbb8d427e74e9d66a2a0f94c8c52db43d3f716533da06b5803929d61a",
+      "93cb1b6bbb8d427e74e9d66a2a0f94c8c52db43d3f716533da06b5803929d61a"
+    ],
+    "file_sha256": {
+      "module": "a3b857f2e456db782955726f00a6368822a07ddc85a11dff87ec1ba093a688bf",
+      "tests": "5debc3ad9120efe1842831a44718f8ccae84131d76b5deacfee308714d6905a5"
+    }
+  },
+  "seed": 20261205,
+  "source_families": 3,
+  "groups_per_source": 300,
+  "rows_per_group": 2,
+  "training_group_budgets": [
+    30,
+    60
+  ],
+  "target_calibration_groups": 30,
+  "draws": 100,
+  "macro_source_summary": {
+    "readmission": {
+      "30": {
+        "local": {
+          "auroc": 0.657077,
+          "average_precision": 0.634191,
+          "brier": 0.220862,
+          "ece": 0.111049
+        },
+        "pooled_external": {
+          "auroc": 0.575448,
+          "average_precision": 0.514352,
+          "brier": 0.25501,
+          "ece": 0.155245
+        },
+        "pooled_recalibrated": {
+          "auroc": 0.575448,
+          "average_precision": 0.514352,
+          "brier": 0.237357,
+          "ece": 0.062714
+        }
+      },
+      "60": {
+        "local": {
+          "auroc": 0.635308,
+          "average_precision": 0.60278,
+          "brier": 0.224505,
+          "ece": 0.082138
+        },
+        "pooled_external": {
+          "auroc": 0.577161,
+          "average_precision": 0.519461,
+          "brier": 0.258921,
+          "ece": 0.160554
+        },
+        "pooled_recalibrated": {
+          "auroc": 0.577161,
+          "average_precision": 0.519461,
+          "brier": 0.239028,
+          "ece": 0.098464
+        }
+      }
+    },
+    "prolonged_stay": {
+      "30": {
+        "local": {
+          "auroc": 0.60756,
+          "average_precision": 0.555578,
+          "brier": 0.246167,
+          "ece": 0.131439
+        },
+        "pooled_external": {
+          "auroc": 0.616188,
+          "average_precision": 0.583958,
+          "brier": 0.255176,
+          "ece": 0.173676
+        },
+        "pooled_recalibrated": {
+          "auroc": 0.616188,
+          "average_precision": 0.583958,
+          "brier": 0.233398,
+          "ece": 0.047183
+        }
+      },
+      "60": {
+        "local": {
+          "auroc": 0.592213,
+          "average_precision": 0.541106,
+          "brier": 0.23259,
+          "ece": 0.094851
+        },
+        "pooled_external": {
+          "auroc": 0.618049,
+          "average_precision": 0.573796,
+          "brier": 0.26033,
+          "ece": 0.172479
+        },
+        "pooled_recalibrated": {
+          "auroc": 0.618049,
+          "average_precision": 0.573796,
+          "brier": 0.229815,
+          "ece": 0.069935
+        }
+      }
+    }
+  },
+  "selected_60_group_targets": {
+    "readmission": {
+      "synthetic_1": {
+        "test_groups": 68,
+        "test_rows": 136,
+        "arms": {
+          "local": {
+            "auroc": 0.720999,
+            "brier": 0.19982
+          },
+          "pooled_external": {
+            "auroc": 0.64027,
+            "brier": 0.240994
+          },
+          "pooled_recalibrated": {
+            "auroc": 0.64027,
+            "brier": 0.217631
+          },
+          "transfer_synthetic_2": {
+            "auroc": 0.697798,
+            "brier": 0.231029
+          },
+          "transfer_synthetic_3": {
+            "auroc": 0.69117,
+            "brier": 0.242676
+          }
+        },
+        "pooled_minus_local": {
+          "auroc": {
+            "difference": -0.080729,
+            "lower": -0.182814,
+            "upper": 0.023642,
+            "valid_draws": 100
+          },
+          "brier": {
+            "difference": 0.041173,
+            "lower": 0.009846,
+            "upper": 0.074628,
+            "valid_draws": 100
+          }
+        },
+        "subgroup_status": "released_synthetic_only",
+        "recalibration_status": "fitted"
+      },
+      "synthetic_2": {
+        "test_groups": 55,
+        "test_rows": 110,
+        "arms": {
+          "local": {
+            "auroc": 0.662222,
+            "brier": 0.227679
+          },
+          "pooled_external": {
+            "auroc": 0.582906,
+            "brier": 0.251509
+          },
+          "pooled_recalibrated": {
+            "auroc": 0.582906,
+            "brier": 0.242515
+          },
+          "transfer_synthetic_1": {
+            "auroc": 0.650256,
+            "brier": 0.228236
+          },
+          "transfer_synthetic_3": {
+            "auroc": 0.645128,
+            "brier": 0.243741
+          }
+        },
+        "pooled_minus_local": {
+          "auroc": {
+            "difference": -0.079316,
+            "lower": -0.218333,
+            "upper": 0.043333,
+            "valid_draws": 100
+          },
+          "brier": {
+            "difference": 0.02383,
+            "lower": -0.011367,
+            "upper": 0.056621,
+            "valid_draws": 100
+          }
+        },
+        "subgroup_status": "withheld_insufficient_group_or_class_support",
+        "recalibration_status": "fitted"
+      },
+      "synthetic_3": {
+        "test_groups": 53,
+        "test_rows": 106,
+        "arms": {
+          "local": {
+            "auroc": 0.522702,
+            "brier": 0.246017
+          },
+          "pooled_external": {
+            "auroc": 0.508306,
+            "brier": 0.284259
+          },
+          "pooled_recalibrated": {
+            "auroc": 0.508306,
+            "brier": 0.256938
+          },
+          "transfer_synthetic_1": {
+            "auroc": 0.487265,
+            "brier": 0.292055
+          },
+          "transfer_synthetic_2": {
+            "auroc": 0.460687,
+            "brier": 0.256011
+          }
+        },
+        "pooled_minus_local": {
+          "auroc": {
+            "difference": -0.014396,
+            "lower": -0.083211,
+            "upper": 0.063578,
+            "valid_draws": 100
+          },
+          "brier": {
+            "difference": 0.038242,
+            "lower": 0.00811,
+            "upper": 0.0708,
+            "valid_draws": 100
+          }
+        },
+        "subgroup_status": "withheld_insufficient_group_or_class_support",
+        "recalibration_status": "fitted"
+      }
+    },
+    "prolonged_stay": {
+      "synthetic_1": {
+        "test_groups": 68,
+        "test_rows": 136,
+        "arms": {
+          "local": {
+            "auroc": 0.566911,
+            "brier": 0.221779
+          },
+          "pooled_external": {
+            "auroc": 0.633089,
+            "brier": 0.211486
+          },
+          "pooled_recalibrated": {
+            "auroc": 0.633089,
+            "brier": 0.214629
+          },
+          "transfer_synthetic_2": {
+            "auroc": 0.584005,
+            "brier": 0.232322
+          },
+          "transfer_synthetic_3": {
+            "auroc": 0.605983,
+            "brier": 0.228379
+          }
+        },
+        "pooled_minus_local": {
+          "auroc": {
+            "difference": 0.066178,
+            "lower": -0.02542,
+            "upper": 0.11977,
+            "valid_draws": 100
+          },
+          "brier": {
+            "difference": -0.010293,
+            "lower": -0.02458,
+            "upper": 0.005245,
+            "valid_draws": 100
+          }
+        },
+        "subgroup_status": "withheld_insufficient_group_or_class_support",
+        "recalibration_status": "fitted"
+      },
+      "synthetic_2": {
+        "test_groups": 55,
+        "test_rows": 110,
+        "arms": {
+          "local": {
+            "auroc": 0.533833,
+            "brier": 0.261454
+          },
+          "pooled_external": {
+            "auroc": 0.565833,
+            "brier": 0.278533
+          },
+          "pooled_recalibrated": {
+            "auroc": 0.565833,
+            "brier": 0.250462
+          },
+          "transfer_synthetic_1": {
+            "auroc": 0.615833,
+            "brier": 0.259743
+          },
+          "transfer_synthetic_3": {
+            "auroc": 0.592833,
+            "brier": 0.2538
+          }
+        },
+        "pooled_minus_local": {
+          "auroc": {
+            "difference": 0.032,
+            "lower": -0.087366,
+            "upper": 0.15932,
+            "valid_draws": 100
+          },
+          "brier": {
+            "difference": 0.017079,
+            "lower": -0.030842,
+            "upper": 0.061735,
+            "valid_draws": 100
+          }
+        },
+        "subgroup_status": "released_synthetic_only",
+        "recalibration_status": "fitted"
+      },
+      "synthetic_3": {
+        "test_groups": 53,
+        "test_rows": 106,
+        "arms": {
+          "local": {
+            "auroc": 0.675895,
+            "brier": 0.214535
+          },
+          "pooled_external": {
+            "auroc": 0.655223,
+            "brier": 0.290972
+          },
+          "pooled_recalibrated": {
+            "auroc": 0.655223,
+            "brier": 0.224353
+          },
+          "transfer_synthetic_1": {
+            "auroc": 0.668512,
+            "brier": 0.275545
+          },
+          "transfer_synthetic_2": {
+            "auroc": 0.441491,
+            "brier": 0.263739
+          }
+        },
+        "pooled_minus_local": {
+          "auroc": {
+            "difference": -0.020672,
+            "lower": -0.081537,
+            "upper": 0.051916,
+            "valid_draws": 100
+          },
+          "brier": {
+            "difference": 0.076436,
+            "lower": 0.021953,
+            "upper": 0.116633,
+            "valid_draws": 100
+          }
+        },
+        "subgroup_status": "withheld_insufficient_group_or_class_support",
+        "recalibration_status": "fitted"
+      }
+    }
+  },
+  "limitations": [
+    "Selected actual aggregate values rounded to six decimal places; regenerate full JSON with command and hashes. Conditional patient bootstrap at larger budget only; no source-level or training uncertainty.",
+    "Generated diabetes categories are assigned by construction, not clinical phenotypes. Two of six subgroup panels released; four withheld by existing support guard.",
+    "Equal-source means are descriptive, not pooled AUROC. Local fits use target development labels; recalibration uses extra target calibration labels, explicitly not equal total labels.",
+    "No clinical source records, OMOP ETL, actual pooling, provider inference, paid compute or canonical task acceptance."
+  ]
+}
