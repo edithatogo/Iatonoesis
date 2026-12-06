@@ -48,3 +48,7 @@ See [machine-readable B01–B16](../contracts/benchmark-candidates.v1.json), [st
 ### B07 OMOP source mapping implementation
 
 [RD27 v0.9 qualification](qualification/b07-rd27.v0.1.0.json) records the matching historical ETL release, native subset audit scope and explicit rights/vocabulary gaps. [B07 projection receipt](../results/benchmarks/b07-omop-projection-engineering-v0.1.0.json) records tested non-CDM encounter representation. No new raw archives or mapped concepts.
+
+### RD02/RD03 publication-level qualification supplement
+
+[Exact catalogue receipt](https://huggingface.co/datasets/edithatogo/iatonoesis-readmission-sources/blob/0182cd6afc266945b94b4181d13a5398167c769d/qualification/rd02-rd03-publication-feasibility-v0.1.0.json). Published aggregate event support, follow-up losses and source-specific model scope; RD02 low-dimensional penalised comparator, RD03 frequency-weighted representation. No codebook or RD03 file acquisition; no additional patient data or admission.
