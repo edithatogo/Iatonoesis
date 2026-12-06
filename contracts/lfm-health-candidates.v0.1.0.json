@@ -65,7 +65,8 @@
       "metadata_receipt": "datasets/qualification/t20-text-source-metadata-v0.1.0.json",
       "lineage_receipt": "datasets/qualification/t20-medhallu-lineage-v0.1.0.md",
       "rights_metadata_pilot": "datasets/qualification/t20-medhallu-rights-metadata-pilot-v0.1.0.json",
-      "independent_reference_protocol": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md"
+      "independent_reference_protocol": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
+      "expanded_rights_metadata_screen": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.json"
     },
     {
       "id": "eyeq",

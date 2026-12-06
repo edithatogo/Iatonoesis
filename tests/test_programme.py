@@ -30,7 +30,7 @@ def test_initial_programme():
     assert len(data["tracks"]) == 21
     assert data["tracks"][-1]["id"] == "20"
     assert data["tracks"][-1]["issue"] == 113
-    assert {x["id"] for x in ready(data)} >= {"T00.004", "T11.003", "T20.001", "T20.009"}
+    assert {x["id"] for x in ready(data)} >= {"T00.004", "T00.006", "T11.003", "T20.001", "T20.004", "T20.009"}
     assert [x["id"] for x in ready(initial_programme())] == ["T00.001"]
 
 
@@ -132,3 +132,23 @@ def test_foundation_reconciliation_evidence_is_revision_bound():
         assert any(e["outcome"] == "pass" for e in task["evidence"])
         assert all((ROOT / e["receipt"]).is_file() for e in task["evidence"] if "receipt" in e)
     validate(data)
+
+
+def test_engineering_dispatch_preserves_scientific_and_receiving_gates():
+    tasks = {x["id"]: x for track in programme()["tracks"] for x in track["tasks"]}
+
+    def ancestors(task):
+        return {d for dep in tasks[task]["depends_on"] for d in {dep, *ancestors(dep)}}
+
+    assert tasks["T00.005"]["depends_on"] == ["T00.003"]
+    assert "T00.004" in ancestors("T00.007")
+    assert "T00.004" not in ancestors("T20.004")
+    assert set(tasks["T20.011"]["depends_on"]) == {"T20.001", "T11.001"}
+    assert "T00.004" not in ancestors("T20.011")
+    assert set(tasks["T20.010"]["depends_on"]) >= {
+        "T20.001", "T20.002", "T20.004", "T00.006", "T14.004", "T20.011"
+    }
+    for task in ("T14.002", "T14.003", "T14.004", "T20.002", "T20.010",
+                 "T20.003", "T20.005", "T20.007", "T20.008"):
+        assert "T00.004" in ancestors(task)
+    assert "T20.011" in ancestors("T20.008")

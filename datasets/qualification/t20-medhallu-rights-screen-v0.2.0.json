@@ -1,0 +1,578 @@
+{
+  "schema_version": "0.2.0",
+  "date": "2026-12-06",
+  "scope": "publication_identity_and_rights_metadata_only",
+  "producer_baseline": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+  "source": {
+    "repository": "pubmedqa/pubmedqa",
+    "revision": "1cbae8e92f72f20c8d3747cbb3bf5bc53554d997",
+    "labeled_source_blob": "38db7750761c78950ed32303e7545bdaa513390c",
+    "author_test_blob": "825bf8f262c3cca0e3bd1c6f38eecf5e581b0659",
+    "selection": "All 500 remaining keys after excluding 500 original author-test keys from 1,000 expert-source keys; numeric PMID ascending."
+  },
+  "id_converter_batches": [
+    {
+      "requested": 200,
+      "returned": 200,
+      "pmcid_mapped": 24,
+      "unmapped": 176
+    },
+    {
+      "requested": 200,
+      "returned": 200,
+      "pmcid_mapped": 45,
+      "unmapped": 155
+    },
+    {
+      "requested": 100,
+      "returned": 100,
+      "pmcid_mapped": 14,
+      "unmapped": 86
+    }
+  ],
+  "rights_batches": [
+    {
+      "batch": 1,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 0,
+      "full_text_retrievable": 0
+    },
+    {
+      "batch": 2,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 0,
+      "full_text_retrievable": 0
+    },
+    {
+      "batch": 3,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 1,
+      "full_text_retrievable": 5
+    },
+    {
+      "batch": 4,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 2,
+      "full_text_retrievable": 5
+    },
+    {
+      "batch": 5,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 6,
+      "full_text_retrievable": 7
+    },
+    {
+      "batch": 6,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 4,
+      "full_text_retrievable": 8
+    },
+    {
+      "batch": 7,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 5,
+      "full_text_retrievable": 7
+    },
+    {
+      "batch": 8,
+      "requested": 10,
+      "returned": 10,
+      "open_access": 5,
+      "full_text_retrievable": 9
+    },
+    {
+      "batch": 9,
+      "requested": 3,
+      "returned": 3,
+      "open_access": 3,
+      "full_text_retrievable": 3
+    }
+  ],
+  "observed": {
+    "source_keys": 1000,
+    "excluded_author_test": 500,
+    "screened": 500,
+    "pmcid_mapped": 83,
+    "no_pmcid_mapping_returned": 417,
+    "rights_records_checked": 83,
+    "rights_records_returned": 83,
+    "open_access_reported": 26,
+    "full_text_retrievable_reported": 44,
+    "explicit_license_urls": 18,
+    "explicit_cc_by_positive": 17,
+    "cc_by_nc_positive": 1,
+    "cc_by_versions": {
+      "2.0": 12,
+      "3.0": 2,
+      "4.0": 3
+    }
+  },
+  "metadata_shortlist": [
+    {
+      "pmid": "18670651",
+      "pmcid": "PMC2486352",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2486352/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "21569408",
+      "pmcid": "PMC3103414",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3103414/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "21592383",
+      "pmcid": "PMC3123207",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3123207/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "21801416",
+      "pmcid": "PMC3156753",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3156753/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "21914194",
+      "pmcid": "PMC3182934",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3182934/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "21951591",
+      "pmcid": "PMC3196736",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3196736/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "22303473",
+      "pmcid": "PMC3267736",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3267736/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "22768311",
+      "pmcid": "PMC3388091",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3388091/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "22849512",
+      "pmcid": "PMC3479015",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3479015/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "23360491",
+      "pmcid": "PMC3616832",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3616832/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "23506394",
+      "pmcid": "PMC3608064",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3608064/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "23587089",
+      "pmcid": "PMC3637056",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3637056/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "24098953",
+      "pmcid": "PMC3851812",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3851812/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "24160268",
+      "pmcid": "PMC4016416",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4016416/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "24267613",
+      "pmcid": "PMC3851262",
+      "license_url": "http://creativecommons.org/licenses/by/2.0",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3851262/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "24783217",
+      "pmcid": "PMC3982412",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3982412/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    },
+    {
+      "pmid": "25859857",
+      "pmcid": "PMC4393094",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4393094/",
+      "disposition": "candidate_metadata_only_pending_exact_version_and_use_review"
+    }
+  ],
+  "pmc_mapping_pmids": [
+    {
+      "pmid": "1571683",
+      "pmcid": "PMC1881607"
+    },
+    {
+      "pmid": "2224269",
+      "pmcid": "PMC1663948"
+    },
+    {
+      "pmid": "2503176",
+      "pmcid": "PMC1836764"
+    },
+    {
+      "pmid": "8017535",
+      "pmcid": "PMC1614756"
+    },
+    {
+      "pmid": "9854965",
+      "pmcid": "PMC2170423"
+    },
+    {
+      "pmid": "10605400",
+      "pmcid": "PMC501488"
+    },
+    {
+      "pmid": "11053064",
+      "pmcid": "PMC1753022"
+    },
+    {
+      "pmid": "11247896",
+      "pmcid": "PMC1728231"
+    },
+    {
+      "pmid": "11334578",
+      "pmcid": "PMC7676013"
+    },
+    {
+      "pmid": "11729377",
+      "pmcid": "PMC1422130"
+    },
+    {
+      "pmid": "15000338",
+      "pmcid": "PMC2214543"
+    },
+    {
+      "pmid": "15112004",
+      "pmcid": "PMC2585935"
+    },
+    {
+      "pmid": "15588538",
+      "pmcid": "PMC1326111"
+    },
+    {
+      "pmid": "16155169",
+      "pmcid": "PMC8148835"
+    },
+    {
+      "pmid": "16216859",
+      "pmcid": "PMC1860667"
+    },
+    {
+      "pmid": "16428354",
+      "pmcid": "PMC2672724"
+    },
+    {
+      "pmid": "16498158",
+      "pmcid": "PMC2464444"
+    },
+    {
+      "pmid": "17113061",
+      "pmcid": "PMC1828111"
+    },
+    {
+      "pmid": "17179167",
+      "pmcid": "PMC1954836"
+    },
+    {
+      "pmid": "17329379",
+      "pmcid": "PMC2598266"
+    },
+    {
+      "pmid": "17453263",
+      "pmcid": "PMC2583798"
+    },
+    {
+      "pmid": "17595200",
+      "pmcid": "PMC2083247"
+    },
+    {
+      "pmid": "17610439",
+      "pmcid": "PMC1955270"
+    },
+    {
+      "pmid": "17916877",
+      "pmcid": "PMC2600133"
+    },
+    {
+      "pmid": "18670651",
+      "pmcid": "PMC2486352"
+    },
+    {
+      "pmid": "18799291",
+      "pmcid": "PMC2729541"
+    },
+    {
+      "pmid": "19054501",
+      "pmcid": "PMC3577057"
+    },
+    {
+      "pmid": "19131405",
+      "pmcid": "PMC7051445"
+    },
+    {
+      "pmid": "19145527",
+      "pmcid": "PMC2713580"
+    },
+    {
+      "pmid": "19615731",
+      "pmcid": "PMC2733240"
+    },
+    {
+      "pmid": "20011163",
+      "pmcid": "PMC2792412"
+    },
+    {
+      "pmid": "20363841",
+      "pmcid": "PMC2881631"
+    },
+    {
+      "pmid": "20382292",
+      "pmcid": "PMC3607197"
+    },
+    {
+      "pmid": "21080127",
+      "pmcid": "PMC3048274"
+    },
+    {
+      "pmid": "21172844",
+      "pmcid": "PMC3013590"
+    },
+    {
+      "pmid": "21368683",
+      "pmcid": "PMC3784995"
+    },
+    {
+      "pmid": "21558951",
+      "pmcid": "PMC3129616"
+    },
+    {
+      "pmid": "21569408",
+      "pmcid": "PMC3103414"
+    },
+    {
+      "pmid": "21592383",
+      "pmcid": "PMC3123207"
+    },
+    {
+      "pmid": "21669959",
+      "pmcid": "PMC3430443"
+    },
+    {
+      "pmid": "21801416",
+      "pmcid": "PMC3156753"
+    },
+    {
+      "pmid": "21900017",
+      "pmcid": "PMC3241113"
+    },
+    {
+      "pmid": "21914194",
+      "pmcid": "PMC3182934"
+    },
+    {
+      "pmid": "21951591",
+      "pmcid": "PMC3196736"
+    },
+    {
+      "pmid": "22302658",
+      "pmcid": "PMC3369104"
+    },
+    {
+      "pmid": "22303473",
+      "pmcid": "PMC3267736"
+    },
+    {
+      "pmid": "22411435",
+      "pmcid": "PMC3330193"
+    },
+    {
+      "pmid": "22427593",
+      "pmcid": "PMC3358127"
+    },
+    {
+      "pmid": "22564465",
+      "pmcid": "PMC3417642"
+    },
+    {
+      "pmid": "22768311",
+      "pmcid": "PMC3388091"
+    },
+    {
+      "pmid": "22849512",
+      "pmcid": "PMC3479015"
+    },
+    {
+      "pmid": "22979954",
+      "pmcid": "PMC4082821"
+    },
+    {
+      "pmid": "23002947",
+      "pmcid": "PMC3470758"
+    },
+    {
+      "pmid": "23072266",
+      "pmcid": "PMC8276047"
+    },
+    {
+      "pmid": "23228527",
+      "pmcid": "PMC3604093"
+    },
+    {
+      "pmid": "23264436",
+      "pmcid": "PMC3640354"
+    },
+    {
+      "pmid": "23360491",
+      "pmcid": "PMC3616832"
+    },
+    {
+      "pmid": "23506394",
+      "pmcid": "PMC3608064"
+    },
+    {
+      "pmid": "23587089",
+      "pmcid": "PMC3637056"
+    },
+    {
+      "pmid": "23598835",
+      "pmcid": "PMC7965646"
+    },
+    {
+      "pmid": "23792130",
+      "pmcid": "PMC6301077"
+    },
+    {
+      "pmid": "24098953",
+      "pmcid": "PMC3851812"
+    },
+    {
+      "pmid": "24160268",
+      "pmcid": "PMC4016416"
+    },
+    {
+      "pmid": "24235894",
+      "pmcid": "PMC3805798"
+    },
+    {
+      "pmid": "24237112",
+      "pmcid": "PMC4231575"
+    },
+    {
+      "pmid": "24267613",
+      "pmcid": "PMC3851262"
+    },
+    {
+      "pmid": "24433626",
+      "pmcid": "PMC3899849"
+    },
+    {
+      "pmid": "24487044",
+      "pmcid": "PMC4006219"
+    },
+    {
+      "pmid": "24783217",
+      "pmcid": "PMC3982412"
+    },
+    {
+      "pmid": "25155638",
+      "pmcid": "PMC4242874"
+    },
+    {
+      "pmid": "25274085",
+      "pmcid": "PMC4197237"
+    },
+    {
+      "pmid": "25417760",
+      "pmcid": "PMC4414245"
+    },
+    {
+      "pmid": "25691513",
+      "pmcid": "PMC4414659"
+    },
+    {
+      "pmid": "25859857",
+      "pmcid": "PMC4393094"
+    },
+    {
+      "pmid": "25885219",
+      "pmcid": "PMC4423481"
+    },
+    {
+      "pmid": "26044262",
+      "pmcid": "PMC4461897"
+    },
+    {
+      "pmid": "26194560",
+      "pmcid": "PMC4626507"
+    },
+    {
+      "pmid": "26298839",
+      "pmcid": "PMC4548836"
+    },
+    {
+      "pmid": "26701174",
+      "pmcid": "PMC8278804"
+    },
+    {
+      "pmid": "27146470",
+      "pmcid": "PMC4857377"
+    },
+    {
+      "pmid": "27448572",
+      "pmcid": "PMC5101270"
+    },
+    {
+      "pmid": "27491658",
+      "pmcid": "PMC4973101"
+    },
+    {
+      "pmid": "27581329",
+      "pmcid": "PMC5007802"
+    }
+  ],
+  "limits": [
+    "No PMCID mapping is not evidence of absent publication or prohibited reuse. Nonmapped articles were not screened individually for article-level rights in this pass.",
+    "Only positive CC BY metadata leads are retained as a candidate shortlist; no inference of permission for remaining articles. The provider's retrieval flag is not a licence.",
+    "No MedHallu row join, text acquisition, independent reference, pretraining independence, dataset admission, or redistribution rights claimed. Prior article rights pilot retained. The candidate set is enriched by PMC coverage and is not representative."
+  ],
+  "admitted": false
+}

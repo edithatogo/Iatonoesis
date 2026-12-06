@@ -25,3 +25,7 @@ Use an isolated local environment separate from the repository Python toolchain.
 ## Sequencing amendment (6 December 2026)
 
 See [optimised dispatch](plan.md). First qualify one text-only zero-shot candidate on a rights-cleared dataset with deterministic and conventional baselines; split the engineering work from formal source/model/clinical acceptance. Decide whether adaptation is warranted before accessing final holdout. If adequate without training, package the qualified base-only tuple; do not claim trained results. T20.005 remains required for any adapted artifact. Additional modalities, checkpoints, second device and Tier 2 are separately gated and cannot delay that first bounded study. Reuse B07 #112 snapshot integrity evidence after receiving, never assume its nonretained bytes or native execution. Deterministic verified results and hard holds never invoke models. No automatic external fallback.
+
+## Dependency reconciliation
+
+[Gate amendment](../../decisions/20261206-t20-engineering-and-scientific-gates.md): single-case synthetic native feasibility T20.011 is distinct from the full T20.010 benchmark. All native admission and independent scientific prerequisites remain held until evidenced. No new execution authority.

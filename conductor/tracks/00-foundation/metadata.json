@@ -59,6 +59,20 @@
       "outcome": "partial",
       "receipt": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
       "scope": "Proposed separately blinded independent reference lane; no actual holdout, source rights determination or reference adjudication."
+    },
+    {
+      "commit": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+      "command": "PYTHONPATH=src python -m pytest -q tests (129 passed); PYTHONPATH=src python -m pytest -q --cov=iatonoesis.selective_assurance --cov=iatonoesis.selective_choice --cov=iatonoesis.selective_binding --cov-report=term-missing tests/test_selective_assurance.py tests/test_selective_choice.py tests/test_selective_binding.py tests/test_selective_interval_oracle.py (94 passed, 324/324 statements); PYTHONPATH=src python research/methods/check-selective-numerics.py (byte-identical existing receipt)",
+      "outcome": "pass",
+      "receipt": "conductor/decisions/20261206-t20-engineering-and-scientific-gates.md",
+      "scope": "Bounded common numerical/denominator/interval engineering only; independent data, statistical validity and clinical gates unchanged"
+    },
+    {
+      "commit": "d7ff2df0a6d4dafb4e0598611cbbb4104ff6adbd",
+      "command": "Actual 500-PMID key-set PMC ID Converter screening (200+200+100), 83 mapped; PubMed copyright status for all 83 (8x10+3), aggregate metadata only",
+      "outcome": "partial",
+      "receipt": "datasets/qualification/t20-medhallu-rights-screen-v0.2.0.md",
+      "scope": "83/500 PMC mappings; 17 explicit positive CC BY metadata leads; no actual MedHallu row join, exact article-version rights, independent reference or dataset admission"
     }
   ]
 }
