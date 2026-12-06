@@ -25,7 +25,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 - [ ] **T20.001** — Reconcile pinned LFM and d1 candidates and B07 runtime evidence (#113)
   - Depends on: T00.002.
   - Accept: Start with pinned B07 d1-2B text Choice; consume the verified snapshot receipt from #112 after receiving integration, reverify exact local bytes before use, resolve licence and isolated runtime compatibility. Other candidates are separate optional fit-gap branches, not prerequisites.
-  - Evidence: [runtime readiness receipt](runtime-preflight-20261206.md); partial only at `def8cdb0cd51a6c3ff6a74b54973bc1a07b17092`. Native execution and licence-use determination remain held.
+  - Evidence: [runtime readiness receipt](runtime-preflight-20261206.md); partial only at `def8cdb0cd51a6c3ff6a74b54973bc1a07b17092`. Native execution and licence-use determination remain held. [B07 native/runtime reconciliation](../00-foundation/b07-runtime-reconciliation-20261206.md); no new model execution; hardware, rights and OS isolation remain held.
 
 - [ ] **T20.002** — Qualify Tier 1 data and leakage-safe decision JSONL (#113)
   - Depends on: T14.001, T00.004.
