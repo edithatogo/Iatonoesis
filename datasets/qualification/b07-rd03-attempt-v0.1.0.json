@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "candidate": "RD03",
+  "source": "https://doi.org/10.5061/dryad.mgqnk9918",
+  "linked_zenodo": "https://doi.org/10.5281/zenodo.5675150",
+  "execution": {
+    "base_commit": "f42a4ab851e1b59c5e2213b73a853a32e5d959e9",
+    "head": "8c21d77ccf416f291c2980d4411859f4314f7592",
+    "pr": 111,
+    "pr_disposition": "closed_unmerged",
+    "run": 47593538796,
+    "job": 145905192147,
+    "status": "failure",
+    "artifact": 15964096362,
+    "artifact_zip_bytes": 356,
+    "artifact_zip_sha256": "24ea18149ab266b6059ebe55479ceb4ad0365e7ce6e7831c7fb58791bcf37e76",
+    "artifact_json_sha256": "49e7441c78e774e6a76f516a557d2f5e5bf6cc2ae8e20738fd03cc593affb02e"
+  },
+  "result": {
+    "clinical_fit": false,
+    "doi": "10.5281/zenodo.5675150",
+    "error_type": "ValueError",
+    "linked_dryad_doi": "10.5061/dryad.mgqnk9918",
+    "qualification": "not_admitted",
+    "raw_data_retained": false,
+    "source": "RD03",
+    "stage": "publisher_metadata",
+    "status": "failed_acquisition"
+  },
+  "limits": "Metadata response did not satisfy frozen checks. Generic error does not identify which predicate. No source data or codebook acquired, no weighted denominator verified. Next inspect authoritative publisher metadata or canonical Dryad version; do not relax rights/identity checks, substitute an unrelated record, or reconstruct individual patients. Main opt-in workflow unchanged."
+}

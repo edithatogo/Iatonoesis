@@ -36,3 +36,10 @@ The verifier pins both checked-in evidence files by their Git blob and size, ver
 4. With separate explicit permission and above receipts, use the publisher's local System One interface with the frozen B07-J generated text fixture and existing parser/evaluator. No network or external patient records. One-case smoke then full matched 54-case evaluation, record unavailability rather than substitute a chat model. No native model run or clinical qualification yet.
 
 Publisher sources: https://huggingface.co/LiquidAI/d1-2B/tree/8d1a2371d74692795ed438fef5c425f2978c80f0 and exact LICENSE, README, config and source files at that revision. Prior workflow artifact 15933336565, SHA256 8735b2ab1c3c43bea34253995ea4d6c01409d50afff61013a37e6d348f81af61.
+
+## Actual snapshot acquisition addendum (2026-12-06)
+
+
+### B07-J actual full Liquid snapshot integrity (not admitted)
+
+[Decision contract v0.5.0](../../contracts/b07-decision.v0.5.0.json), [actual integrity receipt](../../results/benchmarks/b07-d1-full-snapshot-actual-v0.1.0.json). Explicit one-time execution draft [#110](https://github.com/edithatogo/Iatonoesis/pull/110), closed unmerged; run [47593261069](https://github.com/edithatogo/Iatonoesis/actions/runs/47593261069) passed with 36 members / 3,854,728,008 bytes; actual safetensors and tokenizer payloads match pinned SHA-256. Independently verified aggregate ZIP and JSON digest; no retained snapshot or model code import. Receiving main manual-only workflow unchanged. Native runtime packages absent on runner; fresh snapshot, package lock, security/isolation, applicable licence/use and resource qualification still required. No native inference, clinical fit or canonical acceptance.
