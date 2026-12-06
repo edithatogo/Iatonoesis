@@ -1822,9 +1822,9 @@
         "00"
       ],
       "issue": 10,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "hosted_executed",
       "tasks": [
         {
           "id": "T09.001",
@@ -1835,9 +1835,18 @@
             "T00.002"
           ],
           "issue": 10,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "4703136fa16d342e5cebca11f8efb3b35ba80a50",
+              "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.component_contracts --cov-report=term-missing tests/test_component_contracts.py (44 passed, 69/69 statements); exact source/test Git blobs verified; hosted CI run 47654999350 job 146099284102 (734 passed, 6 skipped; programme validation and readiness passed)",
+              "outcome": "pass",
+              "receipt": "contracts/component-exchange.v0.1.0.md",
+              "job": 146099284102,
+              "scope": "Bounded versioned synthetic component request/result structural schema, exact identity binding and abstention propagation only; no source-byte proof, dispatch, clinical or integrated workflow qualification."
+            }
+          ]
         },
         {
           "id": "T09.002",

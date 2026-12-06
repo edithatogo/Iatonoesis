@@ -3,13 +3,22 @@
   "track_id": "09",
   "slug": "09-orchestration",
   "title": "Integrated multi-model workflows",
-  "status": "planned",
-  "implementation_state": "not_started",
-  "evidence_level": "contracted",
+  "status": "in_progress",
+  "implementation_state": "in_progress",
+  "evidence_level": "hosted_executed",
   "dependencies": [
     "00"
   ],
   "issue": 10,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-06",
+  "evidence": [
+    {
+      "commit": "4703136fa16d342e5cebca11f8efb3b35ba80a50",
+      "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.component_contracts --cov-report=term-missing tests/test_component_contracts.py (44 passed, 69/69 statements); exact source/test Git blobs verified; hosted CI run 47654999350 job 146099284102 (734 passed, 6 skipped; programme validation and readiness passed)",
+      "outcome": "pass",
+      "receipt": "contracts/component-exchange.v0.1.0.md",
+      "job": 146099284102,
+      "scope": "Bounded versioned synthetic component request/result structural schema, exact identity binding and abstention propagation only; no source-byte proof, dispatch, clinical or integrated workflow qualification."
+    }
+  ]
 }
