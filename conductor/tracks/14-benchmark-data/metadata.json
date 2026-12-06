@@ -3,15 +3,23 @@
   "track_id": "14",
   "slug": "14-benchmark-data",
   "title": "Public data, reference standards and comparative benchmark",
-  "status": "planned",
-  "implementation_state": "not_started",
-  "evidence_level": "contracted",
+  "status": "in_progress",
+  "implementation_state": "in_progress",
+  "evidence_level": "source_verified",
   "dependencies": [
     "00",
     "10",
     "12"
   ],
   "issue": 15,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-06",
+  "evidence": [
+    {
+      "commit": "e63390919af9670c0c575809e648a53e30629174",
+      "command": "Inspect exact public PubMedQA source key set; exclude 500 author-test keys; numeric-sort 500 remaining keys, select every 25th; PubMed copyright-status lookup in two batches of 10; preserve aggregate metadata and proposed independent-reference protocol",
+      "outcome": "partial",
+      "receipt": "datasets/qualification/t20-medhallu-independent-reference-protocol-v0.1.0.md",
+      "scope": "Metadata-only article rights pilot; explicit licence lead on 1/20 PubMedQA development-pool IDs; 19 no positive open-reuse metadata, not legal prohibitions; no corpus admission."
+    }
+  ]
 }
