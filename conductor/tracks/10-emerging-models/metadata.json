@@ -25,6 +25,13 @@
       "outcome": "partial",
       "receipt": "literature/search-protocol-v0.2.0.md",
       "scope": "84/84 unique PMIDs, one DOI collision group, no title collision groups; 0 screened; 22 role queries not executed, other databases and full review pending."
+    },
+    {
+      "commit": "427d770bf797aa2125ee3fd1889ab5e021e71af6",
+      "command": "Retrieve 10 exact PubMed PMIDs, verify no missing or clipped abstract fields, single-reviewer title/abstract screen with candidate role and limitation mapping, verify all 84 frozen retrieval identities",
+      "outcome": "partial",
+      "receipt": "literature/search-screening-v0.3.0.md",
+      "scope": "10 screened, 10 full-text candidates, 74 unscreened, 0 full text assessed/included; one DOI collision unresolved, no independent review, rights or systematic completeness."
     }
   ]
 }
