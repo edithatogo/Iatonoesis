@@ -50,3 +50,7 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 ## T00.003 replay follow-up — 6 December
 
 [Execution receipt](runner-replay-20261206.md) accepts the existing runner for bounded synthetic repeatability. T00.004–.007 remain open; no native model or clinical acceptance.
+
+## T00.004 synthetic freeze follow-up — 6 December
+
+[Partition freeze and rights-ledger increment](partition-freeze-20261206.md): tested synthetic payload/ledger binding, disjoint groups, temporal separation and explicit non-confirmatory scope. External reference/rights admission still held; no canonical acceptance or dependency bypass.
