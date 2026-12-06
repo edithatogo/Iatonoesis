@@ -25,7 +25,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 - [ ] **T20.001** — Reconcile pinned LFM and d1 candidates and B07 runtime evidence (#113)
   - Depends on: T00.002.
   - Accept: Start with pinned B07 d1-2B text Choice; consume the verified snapshot receipt from #112 after receiving integration, reverify exact local bytes before use, resolve licence and isolated runtime compatibility. Other candidates are separate optional fit-gap branches, not prerequisites.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [runtime readiness receipt](runtime-preflight-20261206.md); partial only at `def8cdb0cd51a6c3ff6a74b54973bc1a07b17092`. Native execution and licence-use determination remain held.
 
 - [ ] **T20.002** — Qualify Tier 1 data and leakage-safe decision JSONL (#113)
   - Depends on: T14.001, T00.004.
@@ -65,9 +65,13 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 - [ ] **T20.009** — Freeze model-free release envelope and downstream fixture interface early (#113)
   - Depends on: T00.002, T11.001.
   - Accept: Align with rcagent Track 17 DM02 and Track 13; synthetic-only contract fixtures for manifest/hash/version/expiry, malformed results, mandatory review and zero-call hard holds; distinguish base from adapted artifacts. Require shared owner allocation before touching shared ports. No model, weights, registry writes, distribution or activation.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [model-free producer fixture](receiving-fixture.md) received via #116; independent consumer controls and allocation pending.
 
 - [ ] **T20.010** — Qualify one text-only zero-shot decision and matched baseline before training (#113)
   - Depends on: T20.001, T20.002, T20.004, T00.006, T14.004.
   - Accept: After explicit native-execution admission and local immutable snapshot verification, run one bounded synthetic Choice probe, then matched rights-cleared text development/calibration comparison with deterministic and conventional controls; freeze thresholds, assess on untouched holdout only after adaptation decision is fixed, or reserve separate final holdout for optional adaptation. Record complete attempt/abstention, calibration, latency and memory receipts; stop or advance per prespecified harm/coverage/resource margins. Images, LFM3 and other candidates separate optional arms.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+
+## T20.001 runtime readiness follow-up — 6 December
+
+[Exact source and negative environment receipt](runtime-preflight-20261206.md). B07 full-snapshot integrity is received; no retained weights or native execution. Current 4 GiB CPU executor and absent compatible runtime block native loading; no connected owner device. Licence-use, dependency/security and enforced local isolation remain open. T20.009 producer fixture received via #116; shared receiver allocation and independent controls still pending. No canonical task acceptance or activation.

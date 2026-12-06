@@ -1980,9 +1980,9 @@
         "00"
       ],
       "issue": 12,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "source_verified",
       "tasks": [
         {
           "id": "T11.001",
@@ -1993,9 +1993,18 @@
             "T00.002"
           ],
           "issue": 12,
-          "status": "planned",
+          "status": "accepted",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "def8cdb0cd51a6c3ff6a74b54973bc1a07b17092",
+              "command": "Inspect exact GitHub source blobs for hazard register and intended-use design; parse JSON, check 13 unique IDs, controls, verification, owners, design-only status, default deny and explicit clinical responsibility/unsafe completion/under-triage boundaries",
+              "outcome": "pass",
+              "receipt": "conductor/tracks/11-assurance/hazard-register-20261206.md",
+              "register_blob": "1ee06bf960de1d08cc33f9361763cccc7f575bcb",
+              "scope": "design register only; no empirical validation, clinical authority or residual-risk acceptance"
+            }
+          ]
         },
         {
           "id": "T11.002",
@@ -2667,9 +2676,9 @@
         "14"
       ],
       "issue": 113,
-      "status": "planned",
-      "implementation_state": "not_started",
-      "evidence_level": "contracted",
+      "status": "in_progress",
+      "implementation_state": "in_progress",
+      "evidence_level": "source_verified",
       "tasks": [
         {
           "id": "T20.001",
@@ -2682,7 +2691,15 @@
           "issue": 113,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "def8cdb0cd51a6c3ff6a74b54973bc1a07b17092",
+              "command": "Inspect pinned B07 source/receipt and HF publisher text; local package metadata and cgroup resource inventory; remote-device availability check",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/20-lfm-health-decisions/runtime-preflight-20261206.md",
+              "scope": "snapshot integrity received; native runtime, licence-use decision, dependencies and isolation remain unresolved"
+            }
+          ]
         },
         {
           "id": "T20.002",
@@ -2797,7 +2814,15 @@
           "issue": 113,
           "status": "planned",
           "application": null,
-          "evidence": []
+          "evidence": [
+            {
+              "commit": "a60ec2c47b894f85b577cdbf7d6fbdb68e0cf9f7",
+              "command": "Receive #116 model-free producer fixture and detached digest verification",
+              "outcome": "partial",
+              "receipt": "conductor/tracks/20-lfm-health-decisions/receiving-fixture.md",
+              "scope": "producer-only fixture, no shared receiving allocation or runtime activation"
+            }
+          ]
         },
         {
           "id": "T20.010",
