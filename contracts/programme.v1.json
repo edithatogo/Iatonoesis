@@ -1955,6 +1955,13 @@
               "outcome": "partial",
               "receipt": "literature/search-protocol-v0.1.0.md",
               "scope": "20 unique PMIDs, zero screened; full taxonomy and retrieval open"
+            },
+            {
+              "commit": "ac1140eb87479aa08bae956368a8f12efde5fc11",
+              "command": "PubMed metadata retrieval of frozen selective-prediction query with publication date 2019/01/01–2026/12/06, relevance pages offsets 0/50, 50+34 results; verify identity, paging and normalized DOI/title collisions; freeze 22 prospective role queries",
+              "outcome": "partial",
+              "receipt": "literature/search-protocol-v0.2.0.md",
+              "scope": "84/84 unique PMIDs, one DOI collision group, no title collision groups; 0 screened; 22 role queries not executed, other databases and full review pending."
             }
           ]
         },
