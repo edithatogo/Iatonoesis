@@ -13,7 +13,7 @@ Issue [#12](https://github.com/edithatogo/Iatonoesis/issues/12). Stable task IDs
 - [ ] **T11.003** — Test counterfactuals, missingness, OOD, prompt injection and leakage (#12)
   - Depends on: T11.002.
   - Accept: Source-bound outputs, explicit abstentions; holdout invariance and adversarial fixtures.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Frozen source and complete-attempt binding](../../../research/methods/selective-source-binding-v0.1.0.md); 17 local tests and exact source/test blobs; partial engineering only, actual model counterfactual/OOD/adversarial robustness remains held.
 - [ ] **T11.004** — Assess rural, regional and underserved setting performance (#12)
   - Depends on: T11.003.
   - Accept: Predefined subgroup denominators and uncertainty; no invented demographic identity.
