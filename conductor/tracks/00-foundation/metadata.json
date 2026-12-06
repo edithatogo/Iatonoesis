@@ -31,6 +31,27 @@
       "outcome": "pass",
       "receipt": "conductor/tracks/00-foundation/runner-replay-20261206.md",
       "scope": "two same-seed deterministic synthetic runs; identical prediction/failure digests; observed elapsed times and failed/unavailable arms"
+    },
+    {
+      "commit": "ac3302d528aa85a7ee0da84efe4488cba15ab776",
+      "command": "Receive #120 synthetic partition freeze; 18 isolated tests, exact tested blobs verified; required PR checks passed",
+      "outcome": "partial",
+      "receipt": "conductor/tracks/00-foundation/partition-freeze-20261206.md",
+      "scope": "Synthetic partition and rights binding only; external independent reference/rights unqualified"
+    },
+    {
+      "commit": "8d20afc7fdc069a5cf914ecce53e8d3d2a2a1d58",
+      "command": "Receive #124 SciPy/sklearn differential numerical receipt; 2/3/5-class synthetic cases",
+      "outcome": "partial",
+      "receipt": "research/methods/selective-choice-assurance-v0.1.0.md",
+      "scope": "Synthetic differential agreement, prerequisite T00.004 held"
+    },
+    {
+      "commit": "cf9618d35b487f8e9168b75ff9a39ebed836d796",
+      "command": "PYTHONPATH=src python -m pytest -q tests/test_selective_interval_oracle.py (22 passed, isolated exact dependency blobs)",
+      "outcome": "partial",
+      "receipt": "research/methods/selective-interval-oracle-v0.1.0.md",
+      "scope": "Exact arithmetic cluster interval oracle; prerequisite T00.004 held"
     }
   ]
 }

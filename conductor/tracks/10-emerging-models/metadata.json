@@ -3,13 +3,21 @@
   "track_id": "10",
   "slug": "10-emerging-models",
   "title": "Emerging models and literature discovery",
-  "status": "planned",
-  "implementation_state": "not_started",
-  "evidence_level": "contracted",
+  "status": "in_progress",
+  "implementation_state": "in_progress",
+  "evidence_level": "source_verified",
   "dependencies": [
     "00"
   ],
   "issue": 11,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-06",
+  "evidence": [
+    {
+      "commit": "7eef199c0d8f6a301240c8bdeeb1287d5abf3ccf",
+      "command": "Receive #121 prospective protocol and actual bounded PubMed first-page search",
+      "outcome": "partial",
+      "receipt": "literature/search-protocol-v0.1.0.md",
+      "scope": "20 unique PMIDs, zero screened; full taxonomy and retrieval open"
+    }
+  ]
 }
