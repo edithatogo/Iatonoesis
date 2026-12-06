@@ -15,3 +15,7 @@ T14/#15 supplies common reference and evaluation contracts before full benchmark
 ## Core comparative study
 
 [Protocol supplement](../research/comparative-study.md) crosswalks the 24 discussion hypotheses to existing E and T IDs and defines B01–B16 (two placements per original family). T14/#15 prioritises [TrialGPT initial qualification](../datasets/qualification/trialgpt.v0.1.0.md) and rights-cleared synthetic pilots after foundational contracts. No data acquisition or learned inference before gates.
+
+## T20 LFM extension (planned)
+
+T20.001 reuses B07 source/runtime qualification; T20.002, T20.004 and early model-free receiving T20.009 prepare in parallel. T20.010 establishes one qualified text zero-shot baseline before conditional local-only T20.003/T20.005 adaptation. T20.006 schema-only lane and further modalities do not block initial text work. T20.007 packages only independently qualified exact tuples (adapted requires T20.005); T20.008 is final downstream receiving, not activation. See [optimised dispatch](tracks/20-lfm-health-decisions/plan.md). No change to E01–E38 or accepted evidence.

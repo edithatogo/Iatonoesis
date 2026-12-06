@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "status": "unqualified_local_only",
+  "trainer_for_d1": "publisher typed-decision objective or independently verified custom loss; no generic SFT",
+  "trainer_for_lfm3": "PEFT/TRL candidate",
+  "profiles": {
+    "cuda-8gb": {
+      "hardware": "RTX 4060 8 GB; 128 GB host RAM",
+      "device": "cuda",
+      "method": "QLoRA candidate",
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "float16_or_qualified_bfloat16",
+      "optimizer": "paged_adamw_8bit",
+      "gradient_checkpointing": true,
+      "micro_batch": 1,
+      "gradient_accumulation": 16,
+      "max_sequence_tokens": 512,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "trainable_modules": "discover_and_verify",
+      "max_steps_initial": 1,
+      "public_ci": false
+    },
+    "mps-32gb": {
+      "hardware": "M1 Max 32 GB unified",
+      "device": "mps",
+      "method": "16-bit LoRA candidate",
+      "load_in_4bit": false,
+      "compute_dtype": "float16",
+      "optimizer": "adamw",
+      "gradient_checkpointing": true,
+      "micro_batch": 1,
+      "gradient_accumulation": 8,
+      "max_sequence_tokens": 2048,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "trainable_modules": "discover_and_verify",
+      "max_steps_initial": 1,
+      "public_ci": false
+    }
+  },
+  "requirements": [
+    "Separate pinned local environment; explicit approval to load weights and reviewed code",
+    "One-step finite loss and gradient check; native device and memory receipt; no silent CPU fallback",
+    "Freeze vision/audio encoders initially; verify head/slot/pointer gradient and export parity; no claimed universal target module names",
+    "Re-evaluate quantised artifact and calibration after export; no public runner GPU or automatic publication"
+  ]
+}

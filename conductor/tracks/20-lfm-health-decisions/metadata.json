@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "track_id": "20",
+  "slug": "20-lfm-health-decisions",
+  "title": "Local Foundation Models and Healthcare Decision Gates",
+  "status": "planned",
+  "implementation_state": "not_started",
+  "evidence_level": "contracted",
+  "dependencies": [
+    "00",
+    "11",
+    "14"
+  ],
+  "issue": 113,
+  "updated": "2026-12-06",
+  "evidence": []
+}

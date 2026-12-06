@@ -2631,6 +2631,167 @@
           "evidence": []
         }
       ]
+    },
+    {
+      "id": "20",
+      "slug": "20-lfm-health-decisions",
+      "title": "Local Foundation Models and Healthcare Decision Gates",
+      "depends_on": [
+        "00",
+        "11",
+        "14"
+      ],
+      "issue": 113,
+      "status": "planned",
+      "implementation_state": "not_started",
+      "evidence_level": "contracted",
+      "tasks": [
+        {
+          "id": "T20.001",
+          "key": "source-runtime",
+          "title": "Reconcile pinned LFM and d1 candidates and B07 runtime evidence",
+          "acceptance": "Start with pinned B07 d1-2B text Choice; consume the verified snapshot receipt from #112 after receiving integration, reverify exact local bytes before use, resolve licence and isolated runtime compatibility. Other candidates are separate optional fit-gap branches, not prerequisites.",
+          "depends_on": [
+            "T00.002"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.002",
+          "key": "data-format",
+          "title": "Qualify Tier 1 data and leakage-safe decision JSONL",
+          "acceptance": "Qualify one text cohort first (MedHal, MedHallu only if rights/schema/lineage satisfied); separate source admission and grouped train/calibration/test, cross-source overlap, hashes. Subsequent cohorts independently gated; image rights and modalities cannot block first text study. No restricted/public-CI real data.",
+          "depends_on": [
+            "T14.001",
+            "T00.004"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.003",
+          "key": "local-profiles",
+          "title": "Qualify local training toolchains and resource profiles for justified adaptation",
+          "acceptance": "After frozen zero-shot development/calibration analysis identifies a material unmet target, qualify only the necessary device/trainer and model objective (d1 typed loss; LFM3 generative LoRA); exact versions, gradients, peak memory and one-step native smoke. If adaptation not justified, record deferred scope and rationale; no public CI training.",
+          "depends_on": [
+            "T20.001",
+            "T20.010",
+            "T00.006"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.004",
+          "key": "calibration",
+          "title": "Implement model-independent evaluation, calibration protocol and abstention policy",
+          "acceptance": "Independent numeric and malformed/all-abstain fixtures, prespecified severity endpoints, risk/coverage, confidence intervals, calibration split and policy selection protocol; no data acquisition, model execution or operational threshold inferred. Dataset-specific fitted calibration and observed latency are required under T20.010 or T20.005 for each tuple.",
+          "depends_on": [
+            "T00.005",
+            "T11.001"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.005",
+          "key": "tier1-benchmark",
+          "title": "Run matched Tier 1 fine-tuning comparison when justified",
+          "acceptance": "If adaptation is justified on development/calibration evidence, compare matched deterministic, conventional, frozen zero-shot and adapted arms on prospectively reserved independent test data; no tuning on revealed holdout. Record hardware/runtime, calibration, severe error and transport evidence. Required for any adapted artifact; negative findings retained, no clinical qualification.",
+          "depends_on": [
+            "T20.003",
+            "T20.010",
+            "T14.004"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.006",
+          "key": "tier2-schema",
+          "title": "Prepare credentialed dataset contracts and access gates",
+          "acceptance": "Synthetic schema placeholders for MIMIC-IV-ED, TriageSim, MedNLI, i2b2/n2c2 and OpenDeID v2. Separate workstream, no dependency on model training and no gate on Tier 1; no actual access or derivative transfer without permission.",
+          "depends_on": [
+            "T14.001",
+            "T11.001"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.007",
+          "key": "bundle",
+          "title": "Qualify portable local decision-gate release bundle for selected tuple",
+          "acceptance": "Per-artifact qualification: zero-shot bundle may use no adapter; adapted bundle requires accepted T20.005 for exact tuple. Require frozen benchmark/calibration receipts, licence and redistribution rights, model/runtime hashes, SBOM, expiry/rollback and independent admission; no automatic distribution. GGUF only if semantic parity independently proven. Failed or unqualified benchmark is not a release pass.",
+          "depends_on": [
+            "T20.009",
+            "T20.010",
+            "T11.001"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.008",
+          "key": "receiving",
+          "title": "Qualify downstream receiving through existing owners",
+          "acceptance": "Map selected qualified bundle to rcagent DM02 and Track 13 receiving gates, exact-head consumer validation and agent review. User authorises bounded engineering/synthetic work on 6 Dec 2026; shared allocation remains independently required. Default disabled, no private data, activation or clinical deployment; separate release authority.",
+          "depends_on": [
+            "T20.007",
+            "T20.009"
+          ],
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.009",
+          "key": "receiving-fixtures",
+          "title": "Freeze model-free release envelope and downstream fixture interface early",
+          "depends_on": [
+            "T00.002",
+            "T11.001"
+          ],
+          "acceptance": "Align with rcagent Track 17 DM02 and Track 13; synthetic-only contract fixtures for manifest/hash/version/expiry, malformed results, mandatory review and zero-call hard holds; distinguish base from adapted artifacts. Require shared owner allocation before touching shared ports. No model, weights, registry writes, distribution or activation.",
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        },
+        {
+          "id": "T20.010",
+          "key": "zero-shot-first",
+          "title": "Qualify one text-only zero-shot decision and matched baseline before training",
+          "depends_on": [
+            "T20.001",
+            "T20.002",
+            "T20.004",
+            "T00.006",
+            "T14.004"
+          ],
+          "acceptance": "After explicit native-execution admission and local immutable snapshot verification, run one bounded synthetic Choice probe, then matched rights-cleared text development/calibration comparison with deterministic and conventional controls; freeze thresholds, assess on untouched holdout only after adaptation decision is fixed, or reserve separate final holdout for optional adaptation. Record complete attempt/abstention, calibration, latency and memory receipts; stop or advance per prespecified harm/coverage/resource margins. Images, LFM3 and other candidates separate optional arms.",
+          "issue": 113,
+          "status": "planned",
+          "application": null,
+          "evidence": []
+        }
+      ]
     }
   ],
   "applications": [

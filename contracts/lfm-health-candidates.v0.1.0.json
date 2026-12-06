@@ -1,0 +1,129 @@
+{
+  "schema_version": "0.1.0",
+  "status": "candidate_only",
+  "default_admission": "deny",
+  "models": [
+    {
+      "repo": "LiquidAI/d1-2B",
+      "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+      "role": "primary_decision",
+      "source": "research/runtime/b07-d1-2b-source-manifest-v0.1.0.json"
+    },
+    {
+      "repo": "LiquidAI/d1-omni-600M",
+      "revision": null,
+      "role": "decision_comparator"
+    },
+    {
+      "repo": "LiquidAI/d1-3B",
+      "revision": null,
+      "role": "decision_comparator"
+    },
+    {
+      "repo": "LiquidAI/d1-Omni-2B",
+      "revision": null,
+      "role": "decision_comparator"
+    },
+    {
+      "repo": "LiquidAI/LFM3-1.7B",
+      "revision": null,
+      "role": "generative_comparator"
+    },
+    {
+      "repo": "LiquidAI/LFM3-Omni-2B",
+      "revision": null,
+      "role": "generative_comparator"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "medhal",
+      "tier": 1,
+      "locator": "https://huggingface.co/datasets/LAMA-WeST/medhal-lf_qafil_bal",
+      "native_labels": [
+        "factual",
+        "non_factual"
+      ],
+      "status": "rights_and_split_pending",
+      "group": "source+inner_id",
+      "note": "Apache-2.0 dataset card; check underlying rights/synthetic lineage; no MedNLI rows in published variant."
+    },
+    {
+      "id": "medhallu",
+      "tier": 1,
+      "locator": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu",
+      "native_labels": [
+        "grounded",
+        "hallucinated"
+      ],
+      "status": "rights_and_split_pending",
+      "group": "original PubMedQA question",
+      "note": "MIT card; paired answers and underlying PubMedQA lineage; synthetic examples not independent gold."
+    },
+    {
+      "id": "eyeq",
+      "tier": 1,
+      "locator": "https://github.com/HzFu/EyeQ",
+      "native_labels": [
+        "good",
+        "usable",
+        "reject"
+      ],
+      "status": "rights_and_split_pending",
+      "group": "patient",
+      "note": "Annotations over EyePACS; code licence not image/label licence."
+    },
+    {
+      "id": "uwf_iqa",
+      "tier": 1,
+      "locator": "https://doi.org/10.1038/s41597-024-04113-2",
+      "native_labels": [
+        "good",
+        "poor"
+      ],
+      "status": "rights_and_split_pending",
+      "group": "patient",
+      "note": "Binary five dimensions; 700 images/602 patients; verify Figshare terms; external validation only."
+    },
+    {
+      "id": "mimic_iv_ed",
+      "tier": 2,
+      "locator": "https://physionet.org/content/mimic-iv-ed/",
+      "task": "acuity",
+      "status": "restricted_schema_only",
+      "note": "No source data, access, training or transfer; verify rights and exact revision separately."
+    },
+    {
+      "id": "triagesim",
+      "tier": 2,
+      "locator": "https://physionet.org/content/mimic-iv-ed-ext-triagesim/1.0.0/",
+      "task": "acuity",
+      "status": "restricted_schema_only",
+      "note": "No source data, access, training or transfer; verify rights and exact revision separately."
+    },
+    {
+      "id": "mednli",
+      "tier": 2,
+      "locator": "https://physionet.org/content/mednli/",
+      "task": "nli",
+      "status": "restricted_schema_only",
+      "note": "No source data, access, training or transfer; verify rights and exact revision separately."
+    },
+    {
+      "id": "i2b2_n2c2_2014",
+      "tier": 2,
+      "locator": "https://portal.dbmi.hms.harvard.edu/",
+      "task": "phi_spans",
+      "status": "restricted_schema_only",
+      "note": "No source data, access, training or transfer; verify rights and exact revision separately."
+    },
+    {
+      "id": "opendeid_v2",
+      "tier": 2,
+      "locator": null,
+      "task": "phi_spans",
+      "status": "restricted_schema_only",
+      "note": "No source data, access, training or transfer; verify rights and exact revision separately."
+    }
+  ]
+}

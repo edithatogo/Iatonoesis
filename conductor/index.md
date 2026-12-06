@@ -9,7 +9,7 @@
 Contracted, implemented, executed, scientifically validated and externally authorised are separate states.
 
 - [Functional taxonomy](../taxonomy/roles.v0.1.0.json), [candidate data register](../datasets/registry.md), [protocol supplement](../research/functional-specialisation.v0.1.0.md).
-- 20 owning issues, 38 applications. Original T00–T13 and E01–E24 retained. T14 shared data/benchmark; T15–T19 extensions. No scientific execution claimed.
+- 21 owning issues, 38 applications. Original T00–T13 and E01–E24 retained. T14 shared data/benchmark; T15–T19 extensions. No scientific execution claimed.
 
 - [Comparative benchmark protocol](../research/comparative-study.md), [B01–B16 candidate registry](../contracts/benchmark-candidates.v1.json), [TrialGPT initial qualification](../datasets/qualification/trialgpt.v0.1.0.md). T14/#15 coordinates; T01–T08 own component experiments.
 
@@ -34,3 +34,7 @@ Contracted, implemented, executed, scientifically validated and externally autho
 ## B07 optional hospital outcomes, OMOP and cross-cohort extension (not accepted)
 
 [Protocol](../research/protocols/b07-hospital-outcomes-omop-v0.1.0.md), [source/task contract](../contracts/b07-hospital-outcomes.v0.1.0.json). Original B07-P/B07-J preserved. Optional outcomes/cohorts only when qualified; no dependency on missing endpoints. T14 qualifies source-specific OMOP/projections, T18.004 compares transport and eligible pooling, T04/T11/T15/T12 consume qualified evidence. Catalogue v0.3.0 (27 source pointers). No clinical admission or canonical task acceptance.
+
+## T20 Local Foundation Models (planned)
+
+[Track specification](tracks/20-lfm-health-decisions/spec.md), [plan](tracks/20-lfm-health-decisions/plan.md), [candidate registry](../contracts/lfm-health-candidates.v0.1.0.json), [receiving proposal](tracks/20-lfm-health-decisions/downstream.md). Owns LFM-specific engineering; existing B07 and role-specific tracks retain scientific ownership. The 6 December follow-up authorises bounded downstream engineering only. See the plan for early synthetic receiving, zero-shot first and conditional adaptation; no native execution or clinical activation authorised by registration.

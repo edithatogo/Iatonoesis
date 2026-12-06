@@ -17,7 +17,9 @@ def test_initial_programme():
     data = programme()
     validate(data)
     assert [a["id"] for a in data["applications"]] == [f"E{i:02}" for i in range(1, 39)]
-    assert len(data["tracks"]) == 20
+    assert len(data["tracks"]) == 21
+    assert data["tracks"][-1]["id"] == "20"
+    assert data["tracks"][-1]["issue"] == 113
     assert [x["id"] for x in ready(data)] == ["T00.001"]
 
 

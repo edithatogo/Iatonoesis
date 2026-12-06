@@ -25,4 +25,6 @@ All tracks contracted; no experiments run. [Programme](../contracts/programme.v1
 | 18 | [Counterexamples, failure attribution and transportability](tracks/18-system-assurance/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 4 | [#19](https://github.com/edithatogo/Iatonoesis/issues/19) | planned |
 | 19 | [Clinical commitment stewardship](tracks/19-commitment-memory/spec.md) | T00 (#1), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 2 | [#20](https://github.com/edithatogo/Iatonoesis/issues/20) | planned |
 
+| 20 | [Local Foundation Models and Healthcare Decision Gates](tracks/20-lfm-health-decisions/spec.md) | T00 (#1), T11 (#12), T14 (#15) | T00 (#1), T11 (#12), T14 (#15) | 10 | [#113](https://github.com/edithatogo/Iatonoesis/issues/113) | planned |
+
 Original IDs retained. See [roadmap](roadmap.md).
