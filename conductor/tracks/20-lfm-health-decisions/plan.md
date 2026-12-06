@@ -75,3 +75,7 @@ Prefer deterministic checks first; do not invoke a decision model for an already
 ## T20.001 runtime readiness follow-up — 6 December
 
 [Exact source and negative environment receipt](runtime-preflight-20261206.md). B07 full-snapshot integrity is received; no retained weights or native execution. Current 4 GiB CPU executor and absent compatible runtime block native loading; no connected owner device. Licence-use, dependency/security and enforced local isolation remain open. T20.009 producer fixture received via #116; shared receiver allocation and independent controls still pending. No canonical task acceptance or activation.
+
+## T20.004 preparatory calibration follow-up — 6 December
+
+[Shared T11.002 binary assurance increment](../../../research/methods/selective-binary-assurance-v0.1.0.md) reuses common reliability/identity contracts; no duplicate evaluator. T00.005 prerequisite and real task admission remain open. No model calls, fitted clinical calibrator or threshold selection on test.
