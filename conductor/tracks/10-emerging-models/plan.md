@@ -62,3 +62,7 @@ Issue [#11](https://github.com/edithatogo/Iatonoesis/issues/11). Stable task IDs
 ### B07-J native request/replay and source preflight (not accepted)
 
 [Contract v0.2.0](../../../contracts/b07-decision.v0.2.0.json), [local receipt](../../../results/benchmarks/b07-j-transport-preflight-v0.1.0.json). One offline path for Liquid d1.3-ultra and Bison 1, exact fixture/ordered request hashes, unverified saved response replay, no live HTTP. Pinned Liquid d1-2B metadata manifest and bounded raw-pointer workflow; execution blocked pending complete rights/custom-code/dependency/weight/resource qualification. Five isolated local tests passed. No inference, patient records, canonical task acceptance or new core dependency.
+
+### B07-J d1-2B full snapshot verification and partial review (not accepted)
+
+[Contract v0.4.0](../../../contracts/b07-decision.v0.4.0.json), [review](../../../research/runtime/b07-d1-2b-code-review-v0.1.0.md), [local receipt](../../../results/benchmarks/b07-d1-full-snapshot-engineering-v0.1.0.json). Exact 26 source Python blobs matched; targeted static risk review, not execution clearance. Tested offline full-payload verifier reuses pinned evidence and existing streaming digests, no import/execution, reports installed versions. Actual snapshot acquisition, dependency/rights/security and resource approval, isolated native one-case/full fixture execution remain open. No clinical data, hosted calls, paid compute or canonical acceptance.

@@ -1,0 +1,197 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark": "B07-J",
+  "scope": "offline_integrity_engineering_and_partial_static_review",
+  "base_commit": "0fa9a8de755e2062ed20121428d31df0b4075229",
+  "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+  "custom_python_files": [
+    {
+      "path": "api.py",
+      "bytes": 11734,
+      "git_oid": "265c7ccddf1afbf029853b7bc71b9ece1f474271",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "attention.py",
+      "bytes": 19450,
+      "git_oid": "e32bcb395c0f78d5504edc9965fbedbea4dc74de",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "box.py",
+      "bytes": 7747,
+      "git_oid": "557c2383a9f5283fa1f6af0b28ea3fadf1a3576a",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "calibration.py",
+      "bytes": 2867,
+      "git_oid": "d073c97bb22912def140abc6992b6d72bec80768",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "configuration_lfm3_vl.py",
+      "bytes": 9892,
+      "git_oid": "94d3b91a89c7f6f3cb7e56b9a02e7e547bea11b5",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "configuration_lfm3.py",
+      "bytes": 7136,
+      "git_oid": "b819fbc141cfc5fce395796ed11909566ae8dc06",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "depthwise.py",
+      "bytes": 3119,
+      "git_oid": "e4e71ba9c7f1e8e5c33a67fc3b41bbc0477b6dc5",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "grid.py",
+      "bytes": 1714,
+      "git_oid": "6c0dffb4312df2ac08367fb22f89cf04454ae6e6",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "image_processing_lfm3_vl.py",
+      "bytes": 13085,
+      "git_oid": "c7d532fe5e6270c4f21f1dc8e60192750ff40860",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "integrations_lfm3.py",
+      "bytes": 8739,
+      "git_oid": "d94304387f0293940fc43301453d5150450b21d2",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "json_spans.py",
+      "bytes": 2060,
+      "git_oid": "6c1beb857264514e4254084892c8a071c8136b37",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "lfm3.py",
+      "bytes": 11046,
+      "git_oid": "12d62822cf168d3d2253ef6dc3638ba8e2622818",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "media.py",
+      "bytes": 13064,
+      "git_oid": "b04bda21bb89e56289570a3f87f15f9283ae1d15",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "modeling_d1_lfm3_vl.py",
+      "bytes": 369,
+      "git_oid": "9b04189d6998523dd31b5a300dd9ae6fef656e5f",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "modeling_d1.py",
+      "bytes": 3914,
+      "git_oid": "ac833b12e5dcccfd88b0c972a3a0c2fe8aea7cbf",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "modeling_lfm3_vl.py",
+      "bytes": 46052,
+      "git_oid": "645e76a12f9a68aa339d050ac20d925f70ef9137",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "modeling_lfm3.py",
+      "bytes": 43385,
+      "git_oid": "39c7bd1df17762c4d4dde4e099bf8b18725f41f9",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "native_lfm3_vl.py",
+      "bytes": 1383,
+      "git_oid": "d8e16a161eab6d0b7f6bfb85e6f958436cb3a6e0",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "native_lfm3.py",
+      "bytes": 1573,
+      "git_oid": "3e843ca86c41e4722175c2685f9df0b8b8fdc5e0",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "parsing.py",
+      "bytes": 16157,
+      "git_oid": "374585e9c1e04682e2c54b025913812c70da6e55",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "pointer.py",
+      "bytes": 7700,
+      "git_oid": "32050b50c1dbf0b4174f2421bbe39ed088d9acfd",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "processing_lfm3_vl.py",
+      "bytes": 13012,
+      "git_oid": "4ada79babf0080d4e16fae915253058cadf0a3cd",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "prompt.py",
+      "bytes": 34780,
+      "git_oid": "2aee9fac7bf269fac5968f321c461143aaff622a",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "runner.py",
+      "bytes": 22950,
+      "git_oid": "681ed9b38f15dc19143c27496d454804b0f46bb2",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "slots.py",
+      "bytes": 2463,
+      "git_oid": "1e679ec6811531261bcb2bccfd296840f878c9e9",
+      "connector_text_matches_pinned_blob": true
+    },
+    {
+      "path": "video_processing_lfm3_vl.py",
+      "bytes": 18210,
+      "git_oid": "ad34d7061b7c0ee31574fd06ab307781ba5a81ea",
+      "connector_text_matches_pinned_blob": true
+    }
+  ],
+  "source_review": "All 26 connector-delivered UTF-8 source files matched exact pinned Git blob and byte size; no truncation. Lexical sensitive-call inspection and targeted source reading, not complete code/security approval.",
+  "review": "research/runtime/b07-d1-2b-code-review-v0.1.0.md",
+  "execution": {
+    "python": "3.13.5",
+    "environment": "Isolated local package with exact verify_member and verify_bytes function definitions and REVISION copied from inspected repository, not full checkout. No model source import or actual weight acquisition.",
+    "red": "ImportError during test collection before module",
+    "green": "10 passed in 0.10s; 56/59 statements (95% rounded)",
+    "command": "PYTHONPATH=src python -m pytest -q --cov=iatonoesis.readmission_d1_snapshot --cov-report=term-missing tests/test_readmission_d1_snapshot.py",
+    "sha256": {
+      "module": "aa4f030d50e3d884f7db18ace71987b31a1182a610296361b1b30f3ea79f0cbe",
+      "tests": "66c16a17f61a09f5b01c4d2e93975d9a37d67f3930050fd7fc4915e5bac64aa0"
+    }
+  },
+  "local_runtime_inventory": {
+    "transformers": null,
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "pillow": "12.3.0",
+    "safetensors": "0.7.0",
+    "tokenizers": null,
+    "huggingface-hub": "1.16.1",
+    "numpy": "2.3.5"
+  },
+  "actual_model_bytes_verified": false,
+  "custom_code_execution": false,
+  "native_execution": "blocked",
+  "qualification": "not_admitted",
+  "limitations": [
+    "Fixture files only; tests monkeypatch evidence pins for generated test files; no full actual snapshot available.",
+    "No package artifact verification, full custom-code security approval, enforced sandbox, resource measurement or rights determination. No native loader implemented, no external AI calls or paid compute.",
+    "Local source host DNS failure, container download of original UCI ZIP failed, manual source workflow dispatch unavailable. No new clinical data access or canonical acceptance."
+  ]
+}
