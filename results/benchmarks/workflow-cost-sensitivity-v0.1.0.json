@@ -1,0 +1,80 @@
+{
+  "central": {
+    "assisted": {
+      "administrator_seconds": 8400,
+      "clinician_seconds": 22800,
+      "cost_minor": 78600,
+      "cpu_ns": null,
+      "transport_metres": null,
+      "transport_seconds": null,
+      "verification_seconds": 4800,
+      "wall_ns": null
+    },
+    "assisted_workflow": {
+      "assumed_model_attempts": 80,
+      "candidate_reviews": 40,
+      "hard_holds": 20,
+      "manual_reviews": 60,
+      "planned": 100,
+      "residual_fallbacks": 40
+    },
+    "assumptions": {
+      "administrator_minor_per_second": 1,
+      "administrator_seconds": 60,
+      "candidates": 40,
+      "cases": 100,
+      "clinician_minor_per_second": 3,
+      "compute_minor_per_attempt": 10,
+      "extra_administrator_seconds": 30,
+      "hard_holds": 20,
+      "manual_seconds": 300,
+      "review_seconds": 120,
+      "setup_minor": 1000
+    },
+    "break_even_candidates": 8,
+    "clinical_eligible": false,
+    "clinical_outcomes": null,
+    "conventional": {
+      "administrator_seconds": 6000,
+      "clinician_seconds": 30000,
+      "cost_minor": 96000,
+      "cpu_ns": null,
+      "transport_metres": null,
+      "transport_seconds": null,
+      "verification_seconds": 0,
+      "wall_ns": null
+    },
+    "incremental": {
+      "administrator_seconds": 2400,
+      "clinician_seconds": -7200,
+      "cost_minor": -17400,
+      "cpu_ns": null,
+      "transport_metres": null,
+      "transport_seconds": null,
+      "verification_seconds": 4800,
+      "wall_ns": null
+    },
+    "money": {
+      "currency": "AUD",
+      "minor_unit_exponent": 2,
+      "perspective": "provider",
+      "price_year": 2026
+    },
+    "resource_receipt_sha256": "2b556da8f9c69d812559ab4913e9573e7ef3fe2c178ea1b45973f496bf222969",
+    "scenario_sha256": "fb20ce7cccf752dbb7ec979a7bef06e96dbdb4ffc1b78d951f5a97d328406dd3",
+    "scope": "synthetic_cost_consequence"
+  },
+  "clinical_eligible": false,
+  "equal_cost": 0,
+  "grid_sha256": "a8e23462595b2809e30079789870ad851908d9189978e90fb854d109b62483c2",
+  "higher_cost": 22,
+  "incremental_cost_minor_range": [
+    -54200,
+    25800
+  ],
+  "lower_cost": 23,
+  "scenarios": 45,
+  "schema_version": "0.1.0",
+  "scope": "synthetic_cost_consequence_only",
+  "source_commit": "c57c0f7ad0570548d13904b24c869919330735fa"
+}
