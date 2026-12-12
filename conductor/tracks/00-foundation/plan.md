@@ -29,7 +29,7 @@ Issue [#1](https://github.com/edithatogo/Iatonoesis/issues/1). Stable task IDs; 
 - [ ] **T00.007** — Enable CI, one-command assurance, results storage and issue reconciliation (#1)
   - Depends on: T00.006, T00.004.
   - Accept: Required hosted checks, exact-head receipt and bidirectional plan/issue check; no false success on skip.
-  - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+  - Evidence: [Versioned experiment evidence](../../../contracts/experiment-evidence.v0.1.0.md): partial content-addressed input/pipeline/output capture, synthetic bundle retention and generated views; original T00.004/.006 prerequisites and full T00.007 acceptance remain held.
 
 ## 26 November measured-value and integration addendum (not accepted)
 

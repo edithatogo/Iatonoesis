@@ -1,0 +1,43 @@
+flowchart LR
+    data_checksums["Output checksums"]
+    data_followup["Followup raw result"]
+    data_followup_code["Followup implementation"]
+    data_followup_protocol["Followup protocol"]
+    data_frozen["frozen"]
+    data_original["Original raw result"]
+    data_package["Package entry"]
+    data_pilot_code["Original finite domain implementation"]
+    data_pilot_protocol["Original protocol"]
+    data_recorder["Evidence recorder"]
+    data_runtime["Runtime and checkout"]
+    data_workflow["Hosted replay workflow"]
+    step_freeze["Freeze code and protocols"]
+    data_package --> step_freeze
+    data_recorder --> step_freeze
+    data_pilot_code --> step_freeze
+    data_followup_code --> step_freeze
+    data_pilot_protocol --> step_freeze
+    data_followup_protocol --> step_freeze
+    data_workflow --> step_freeze
+    step_freeze --> data_frozen
+    step_environment["Record runtime and checkout"]
+    data_frozen --> step_environment
+    data_workflow --> step_environment
+    step_environment --> data_runtime
+    step_pilot["Run original twice and compare bytes"]
+    data_frozen --> step_pilot
+    data_runtime --> step_pilot
+    data_pilot_code --> step_pilot
+    data_pilot_protocol --> step_pilot
+    step_pilot --> data_original
+    step_followup["Run followup twice and compare bytes"]
+    data_frozen --> step_followup
+    data_runtime --> step_followup
+    data_pilot_code --> step_followup
+    data_followup_code --> step_followup
+    data_followup_protocol --> step_followup
+    step_followup --> data_followup
+    step_checksums["Record output checksums"]
+    data_original --> step_checksums
+    data_followup --> step_checksums
+    step_checksums --> data_checksums

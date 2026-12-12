@@ -1,0 +1,97 @@
+{
+  "experiment_id": "T12.002-cost-sensitivity",
+  "inputs": [
+    {
+      "id": "package",
+      "label": "Package entry",
+      "path": "src/iatonoesis/__init__.py"
+    },
+    {
+      "id": "recorder",
+      "label": "Evidence recorder",
+      "path": "src/iatonoesis/experiment_evidence.py"
+    },
+    {
+      "id": "cost_code",
+      "label": "Cost consequence implementation",
+      "path": "src/iatonoesis/workflow_cost.py"
+    },
+    {
+      "id": "instrument",
+      "label": "Resource use instrument",
+      "path": "src/iatonoesis/resource_use.py"
+    },
+    {
+      "id": "contracts",
+      "label": "Common run contracts",
+      "path": "src/iatonoesis/run_contracts.py"
+    },
+    {
+      "id": "protocol",
+      "label": "Cost sensitivity protocol",
+      "path": "research/methods/workflow-cost-consequence-v0.1.0.md"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "grid",
+      "label": "Full sensitivity grid",
+      "path": "artifacts/workflow-cost/grid.json",
+      "retention": "git"
+    }
+  ],
+  "schema_version": "0.1.0",
+  "scope": "synthetic_only",
+  "steps": [
+    {
+      "id": "freeze",
+      "label": "Freeze assumptions and source",
+      "produces": [
+        "frozen"
+      ],
+      "uses": [
+        "package",
+        "recorder",
+        "cost_code",
+        "instrument",
+        "contracts",
+        "protocol"
+      ]
+    },
+    {
+      "id": "scenario_grid",
+      "label": "Generate fixed 45 scenario grid",
+      "produces": [
+        "scenarios"
+      ],
+      "uses": [
+        "frozen",
+        "cost_code"
+      ]
+    },
+    {
+      "id": "account",
+      "label": "Compute paired resource use and costs",
+      "produces": [
+        "paired"
+      ],
+      "uses": [
+        "scenarios",
+        "instrument",
+        "contracts"
+      ]
+    },
+    {
+      "id": "summarize",
+      "label": "Summarize all scenarios and limitations",
+      "produces": [
+        "grid"
+      ],
+      "uses": [
+        "paired"
+      ]
+    }
+  ],
+  "track_task": "T12.002",
+  "version": "0.1.0"
+}
