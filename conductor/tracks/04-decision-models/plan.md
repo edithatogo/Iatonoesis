@@ -146,3 +146,21 @@ No completion state or acceptance claim changed.
 ### B07-J actual full Liquid snapshot integrity (not admitted)
 
 [Decision contract v0.5.0](../../../contracts/b07-decision.v0.5.0.json), [actual integrity receipt](../../../results/benchmarks/b07-d1-full-snapshot-actual-v0.1.0.json). Explicit one-time execution draft [#110](https://github.com/edithatogo/Iatonoesis/pull/110), closed unmerged; run [47593261069](https://github.com/edithatogo/Iatonoesis/actions/runs/47593261069) passed with 36 members / 3,854,728,008 bytes; actual safetensors and tokenizer payloads match pinned SHA-256. Independently verified aggregate ZIP and JSON digest; no retained snapshot or model code import. Receiving main manual-only workflow unchanged. Native runtime packages absent on runner; fresh snapshot, package lock, security/isolation, applicable licence/use and resource qualification still required. No native inference, clinical fit or canonical acceptance.
+
+## 14 December 2026 — versioned guard and modular reasoning increment
+
+[Guard contract v0.2.0](../../../research/protocols/core-neural-guard-v0.2.0.md)
+implements source-uncertainty and mandatory-escalation boundaries for new
+exploratory runs. The pure module is testable without Torch; explicit v1 replay
+preserves historical outcomes. See #5 / #7 with #12 / #15. Canonical programme
+task states, independent references, source admission and scientific acceptance
+remain unchanged. Rust-first provider reuse is preferred for new shared code;
+existing Python/Torch and domain oracles remain justified local adapters.
+
+- [x] Implement v2 guard and explicit v1 replay path.
+- [x] Run focused source-independent synthetic guard tests locally.
+- [ ] Verify exact candidate through ordinary CI and the historical native replay.
+- [ ] Receive qualified source and retain exact receiving-head evidence.
+- [ ] Freeze and execute a separately versioned empirical comparison if needed.
+- [ ] Qualify any optional Lemmalog, Kolibrie or Scallop challenger against the
+  named semantic contract; no package or model is activated by this plan.

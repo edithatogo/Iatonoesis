@@ -40,6 +40,8 @@ def test_full_eight_family_contracts_and_ablation():
     for key, result in results.items():
         data, _, _, _ = frozen[key]
         validate_result(result['manifest'], result['experiment'], data)
+        assert result['experiment']['neural_design']['guard_contract'] == 'neural-guard.v2'
+        assert result['experiment']['experiment_id'].endswith('-guard-v2')
         assert {a['id'] for a in result['manifest']['arms']} >= {'rules', 'classical', 'neural', 'guarded', 'fallback', 'agreement'}
         assert all(a['status'] == 'executed' for a in result['manifest']['arms'])
         assert result['manifest']['arms'][2]['model']['training_split'] == 'development'

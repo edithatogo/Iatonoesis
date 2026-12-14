@@ -9,6 +9,8 @@ import torch
 from torch import nn
 
 from . import core_suite as core
+from .neural_guards import GUARD_VERSION, GUARD_VERSIONS, guard as guard, guard_for
+from .neural_guards import unresolved as unresolved, unresolved_for
 from .run_contracts import canonical_sha256, validate_experiment
 from .runner import paired_f1_interval, run_experiment
 
@@ -168,25 +170,6 @@ def train(key, data, inputs, refs, *, seed, epochs, messages=True):
     return predict, meta
 
 
-def guard(key, inp, pred, rule):
-    """Hard evidence/capability boundaries; not a clinical authorisation system."""
-    if pred is None:
-        return None
-    if key == 'E04' and ((rule is None and not pred) or (rule == [] and pred)):
-        return None
-    if key == 'E11' and pred == ['supported'] and rule != pred:
-        return None
-    if key == 'E13' and not all(any(c['id'] == i and c['approved'] and c['site'] == inp['site'] and c['population'] == inp['population'] for c in inp['candidates']) for i in pred):
-        return None
-    if key == 'E17' and any(i != 'escalate' and i not in inp['allowed'] for i in pred):
-        return None
-    if key == 'E20' and rule == ['insufficient'] and pred != rule:
-        return None
-    if key == 'E22' and ((pred in (['completed'], ['late']) and pred != rule) or (rule == ['unverifiable'] and pred != rule)):
-        return None
-    return pred
-
-
 def calibrate(examples):
     """Exploratory threshold: >=4 retained calibration proposals, zero observed errors."""
     for threshold in (0.5, 0.6, 0.7, 0.8, 0.9, 0.95):
@@ -196,11 +179,9 @@ def calibrate(examples):
     return None
 
 
-def unresolved(key, rule):
-    return rule is None or (key == 'E17' and rule == ['escalate']) or (key == 'E22' and rule == ['unverifiable'])
-
-
-def run(frozen, revision, *, epochs=60, draws=200):
+def run(frozen, revision, *, epochs=60, draws=200, guard_contract=GUARD_VERSION):
+    check_prediction = guard_for(guard_contract)
+    is_unresolved = unresolved_for(guard_contract)
     if set(frozen) != set(core.TASKS):
         raise ValueError('incomplete core suite')
     for data, exp, inputs, refs in frozen.values():
@@ -222,20 +203,20 @@ def run(frozen, revision, *, epochs=60, draws=200):
                 i = row['id']
                 inp, r = inputs[i], rule(inputs[i])
                 p, confidence = predict(inp)
-                p = guard(key, inp, p, r)
-                if unresolved(key, r) and p is not None and not _same(p, r):
+                p = check_prediction(key, inp, p, r)
+                if is_unresolved(key, r) and p is not None and not _same(p, r):
                     calibration.append((confidence, _same(p, refs[i])))
         threshold = calibrate(calibration)
 
         def guarded(inp):
-            return guard(key, inp, predict(inp)[0], rule(inp))
+            return check_prediction(key, inp, predict(inp)[0], rule(inp))
 
         def fallback(inp):
             r = rule(inp)
-            if not unresolved(key, r) or threshold is None:
+            if not is_unresolved(key, r) or threshold is None:
                 return r
             p, c = predict(inp)
-            p = guard(key, inp, p, r)
+            p = check_prediction(key, inp, p, r)
             return p if p is not None and c >= threshold else r
 
         def agreement(inp):
@@ -254,8 +235,11 @@ def run(frozen, revision, *, epochs=60, draws=200):
             roles.append('specialist')
         exp = copy.deepcopy(base_exp)
         exp['experiment_id'] += '-neural-followup'
+        if guard_contract != 'neural-guard.v1':
+            exp['experiment_id'] += '-guard-v2'
         exp['arms'] = [dict(id=a, role=role) for a, role in zip(predictors, roles)]
-        exp['neural_design'] = dict(epochs=epochs, draws=draws, calibration='zero errors among >=4 retained calibration proposals')
+        exp['neural_design'] = dict(epochs=epochs, draws=draws, calibration='zero errors among >=4 retained calibration proposals',
+                                    guard_contract=guard_contract)
         result = run_experiment(exp, data, inputs, refs, predictors=predictors, models=models, source_commit=revision)
         raw = result['predictions']
         result['experiment'] = exp
@@ -271,8 +255,9 @@ def main():
     parser.add_argument('--revision', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--epochs', type=int, default=60)
+    parser.add_argument('--guard-contract', choices=GUARD_VERSIONS, default=GUARD_VERSION)
     args = parser.parse_args()
-    result = run(json.loads(args.freeze.read_text()), args.revision, epochs=args.epochs)
+    result = run(json.loads(args.freeze.read_text()), args.revision, epochs=args.epochs, guard_contract=args.guard_contract)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True)+'\n')
 
 

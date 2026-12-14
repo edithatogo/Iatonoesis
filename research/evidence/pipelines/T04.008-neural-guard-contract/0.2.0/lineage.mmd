@@ -1,0 +1,22 @@
+flowchart LR
+    data_acceptance["Engineering acceptance receipt"]
+    data_fixtures["Independent acceptance fixtures"]
+    data_frozen["frozen"]
+    data_guard["Versioned guard"]
+    data_package["Package entry"]
+    data_protocol["Prospective guard protocol"]
+    data_recorder["Existing evidence recorder"]
+    data_suite["Optional neural caller"]
+    data_workflow["Native compatibility workflow"]
+    step_freeze["Freeze guard sources and fixtures"]
+    data_package --> step_freeze
+    data_recorder --> step_freeze
+    data_guard --> step_freeze
+    data_suite --> step_freeze
+    data_fixtures --> step_freeze
+    data_protocol --> step_freeze
+    data_workflow --> step_freeze
+    step_freeze --> data_frozen
+    step_check["Check guard boundaries and legacy compatibility"]
+    data_frozen --> step_check
+    step_check --> data_acceptance

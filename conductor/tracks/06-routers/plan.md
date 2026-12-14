@@ -54,3 +54,21 @@ Issue [#7](https://github.com/edithatogo/Iatonoesis/issues/7). Stable task IDs; 
   - Depends on: T06.012, T11.001.
   - Accept: unsafe cheap route; hard constraint and human escalation; paired uncertainty, calibration/abstentions, latency, workload and compute cost; retain negative findings.
   - Evidence: pending; record exact revision, commands, fixtures and outcomes.
+
+## 14 December 2026 — versioned guard and modular reasoning increment
+
+[Guard contract v0.2.0](../../../research/protocols/core-neural-guard-v0.2.0.md)
+implements source-uncertainty and mandatory-escalation boundaries for new
+exploratory runs. The pure module is testable without Torch; explicit v1 replay
+preserves historical outcomes. See #5 / #7 with #12 / #15. Canonical programme
+task states, independent references, source admission and scientific acceptance
+remain unchanged. Rust-first provider reuse is preferred for new shared code;
+existing Python/Torch and domain oracles remain justified local adapters.
+
+- [x] Implement v2 guard and explicit v1 replay path.
+- [x] Run focused source-independent synthetic guard tests locally.
+- [ ] Verify exact candidate through ordinary CI and the historical native replay.
+- [ ] Receive qualified source and retain exact receiving-head evidence.
+- [ ] Freeze and execute a separately versioned empirical comparison if needed.
+- [ ] Qualify any optional Lemmalog, Kolibrie or Scallop challenger against the
+  named semantic contract; no package or model is activated by this plan.
