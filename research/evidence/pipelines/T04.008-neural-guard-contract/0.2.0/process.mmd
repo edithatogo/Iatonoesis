@@ -1,0 +1,8 @@
+flowchart LR
+    event_start([Start])
+    event_end([End])
+    step_freeze["Freeze guard sources and fixtures"]
+    step_check["Check guard boundaries and legacy compatibility"]
+    event_start --> step_freeze
+    step_freeze --> step_check
+    step_check --> event_end

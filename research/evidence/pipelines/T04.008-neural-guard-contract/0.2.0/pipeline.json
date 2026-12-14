@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T04.008-neural-guard-contract",
+  "track_task": "T04.008",
+  "version": "0.2.0",
+  "scope": "synthetic_only",
+  "inputs": [
+    {
+      "id": "package",
+      "path": "src/iatonoesis/__init__.py",
+      "label": "Package entry"
+    },
+    {
+      "id": "recorder",
+      "path": "src/iatonoesis/experiment_evidence.py",
+      "label": "Existing evidence recorder"
+    },
+    {
+      "id": "guard",
+      "path": "src/iatonoesis/neural_guards.py",
+      "label": "Versioned guard"
+    },
+    {
+      "id": "suite",
+      "path": "src/iatonoesis/neural_suite.py",
+      "label": "Optional neural caller"
+    },
+    {
+      "id": "fixtures",
+      "path": "tests/test_neural_guards.py",
+      "label": "Independent acceptance fixtures"
+    },
+    {
+      "id": "protocol",
+      "path": "research/protocols/core-neural-guard-v0.2.0.md",
+      "label": "Prospective guard protocol"
+    },
+    {
+      "id": "workflow",
+      "path": ".github/workflows/neural-hybrid-replay.yml",
+      "label": "Native compatibility workflow"
+    }
+  ],
+  "steps": [
+    {
+      "id": "freeze",
+      "label": "Freeze guard sources and fixtures",
+      "uses": [
+        "package",
+        "recorder",
+        "guard",
+        "suite",
+        "fixtures",
+        "protocol",
+        "workflow"
+      ],
+      "produces": [
+        "frozen"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Check guard boundaries and legacy compatibility",
+      "uses": [
+        "frozen"
+      ],
+      "produces": [
+        "acceptance"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "acceptance",
+      "path": "artifacts/neural-guard/acceptance.txt",
+      "label": "Engineering acceptance receipt",
+      "retention": "git"
+    }
+  ]
+}

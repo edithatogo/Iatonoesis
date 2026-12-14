@@ -1,0 +1,33 @@
+erDiagram
+    EXPERIMENT ||--o{ PIPELINE_VERSION : defines
+    PIPELINE_VERSION ||--o{ RUN : executed_as
+    PIPELINE_VERSION ||--|{ STEP : specifies
+    RUN ||--|{ INPUT_ARTIFACT : binds
+    RUN ||--o{ OUTPUT_ARTIFACT : records
+    OUTPUT_ARTIFACT ||--o{ CLAIM_LINK : supports
+    EXPERIMENT {
+        string experiment_id PK
+        string track_task
+    }
+    PIPELINE_VERSION {
+        string pipeline_sha256 PK
+        string version
+    }
+    RUN {
+        string run_sha256 PK
+        string source_commit
+        string status
+    }
+    INPUT_ARTIFACT {
+        string sha256
+        string path
+    }
+    OUTPUT_ARTIFACT {
+        string sha256
+        string retention
+        string state
+    }
+    CLAIM_LINK {
+        string claim_id
+        string evidence_locator
+    }
