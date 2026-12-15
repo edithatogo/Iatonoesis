@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from . import mondo_temporal as mt
+from .metric_extensions import validate_calibration_pairs
 
 SOURCES={
     'MONDO':('monarch-initiative/mondo','mondo.obo',{
@@ -103,6 +104,7 @@ def pool(nodes,child,channels,arm,cap,salt,index=None):
 
 def gate(fit,confirm,min_count=60,target=.20):
     """Select a confidence cutoff on fit; test it once on disjoint confirmation rows."""
+    validate_calibration_pairs(fit, confirm, min_count=min_count, target=target)
     for t in (0.,.05,.1,.2,.4,.8):
         a=[ok for s,ok in fit if s>=t]
         if len(a)>=min_count and mt._upper(a.count(False),len(a))<=target:

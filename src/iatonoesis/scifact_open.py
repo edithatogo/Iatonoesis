@@ -9,9 +9,7 @@ import urllib.request
 from collections import Counter,defaultdict
 from pathlib import Path
 from .mondo_temporal import digest,_upper
-
-PINS=[('cross-encoder/nli-distilroberta-base','b14d131f9d32668a5e6a982729b57ff6ed5dfcbd','9df3eb5d37118f952f4ba4fb46fde6889e3a9ccedeee0bad09b0110fc64c5c29'),('cross-encoder/ms-marco-MiniLM-L6-v2','233902d25c440f23af6f7d6e94d2946bac0bee0a','821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae')]
-
+from .metric_extensions import validate_calibration_pairs
 
 def words(s): return re.findall(r'[a-z0-9]+',s.lower())
 
@@ -60,6 +58,7 @@ def evaluate(refs,pred,budget):
 
 
 def fit_gate(fit,check,min_count=60,target=.20):
+    validate_calibration_pairs(fit, check, min_count=min_count, target=target)
     for t in (.5,.6,.7,.8,.9,.95):
         a=[ok for s,ok in fit if s>=t]
         if len(a)>=min_count and _upper(a.count(False),len(a))<=target:
@@ -79,14 +78,8 @@ def sentence_ids(sentences,claim):
 
 
 def pin_models():
-    from huggingface_hub import HfApi
-    pins=[]
-    for repo,rev,sha in PINS:
-        info=HfApi().model_info(repo,revision=rev,files_metadata=True,token=False)
-        ws=[f for f in info.siblings if f.rfilename=='model.safetensors']
-        if info.sha!=rev or getattr(info.card_data,'license',None)!='apache-2.0' or len(ws)!=1 or getattr(ws[0].lfs,'sha256',None)!=sha or not 0<ws[0].size<=400000000: raise ValueError('model source mismatch')
-        pins.append(dict(repo=repo,revision=rev,weights_sha256=sha,weights_bytes=ws[0].size,licence='Apache-2.0'))
-    return pins
+    from .scifact_pipeline import MODELS, pin_model
+    return [dict(pin_model(repo), licence='Apache-2.0') for repo in MODELS]
 
 
 def stage(corpus,claims,ranker,nli,mlp,rules,cap=8):

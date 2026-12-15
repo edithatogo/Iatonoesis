@@ -6,6 +6,23 @@ def _finite(x):
     return type(x) in (int, float) and math.isfinite(x)
 
 
+def validate_calibration_pairs(*partitions, min_count, target):
+    """Check materialized score/boolean evidence and gate limits without coercion."""
+    try:
+        valid = (type(min_count) is int and min_count > 0 and _finite(target)
+                 and 0 <= target <= 1)
+        for rows in partitions:
+            if type(rows) not in (list, tuple) or any(
+                type(row) not in (list, tuple) or len(row) != 2
+                or not _finite(row[0]) or type(row[1]) is not bool for row in rows
+            ):
+                valid = False
+    except OverflowError:
+        valid = False
+    if not valid:
+        raise ValueError('invalid calibration scores, outcomes or limits')
+
+
 def _paired(a, b):
     if not a or len(a) != len(b) or not all(_finite(x) for x in (*a, *b)):
         raise ValueError('nonempty paired finite values required')

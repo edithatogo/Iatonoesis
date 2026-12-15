@@ -11,12 +11,19 @@ import time
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
+from .metric_extensions import validate_calibration_pairs
 
 SOURCE = 'https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz'
 SOURCE_BYTES = 3115079
 SOURCE_SHA256 = '11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be'
 LABELS = ('CONTRADICT', 'SUPPORT', 'NO_EVIDENCE')
-MODELS = ('cross-encoder/nli-distilroberta-base', 'cross-encoder/ms-marco-MiniLM-L6-v2')
+PINS = (
+    ('cross-encoder/nli-distilroberta-base', 'b14d131f9d32668a5e6a982729b57ff6ed5dfcbd',
+     '9df3eb5d37118f952f4ba4fb46fde6889e3a9ccedeee0bad09b0110fc64c5c29', 328499560),
+    ('cross-encoder/ms-marco-MiniLM-L6-v2', '233902d25c440f23af6f7d6e94d2946bac0bee0a',
+     '821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae', 90870598),
+)
+MODELS = tuple(pin[0] for pin in PINS)
 THRESHOLDS = (.5, .6, .7, .8, .9, .95)
 
 
@@ -161,6 +168,7 @@ def paired_budget(rows, pred, retain):
 
 def fallback_gate(examples):
     """Fixed conservative exploratory Wilson upper bound; calibration labels only."""
+    validate_calibration_pairs(examples, min_count=30, target=.20)
     for threshold in THRESHOLDS:
         kept = [correct for conf, correct in examples if conf >= threshold]
         n = len(kept)
@@ -239,19 +247,20 @@ def fit_small(train, *, neural):
 
 
 def pin_model(repo):
-    """Resolve immutable revision and published safetensors digest before any inference."""
+    """Verify the previously executed immutable model before any inference."""
     from huggingface_hub import HfApi
     if repo not in MODELS:
         raise ValueError('unapproved model source')
-    info=HfApi().model_info(repo,files_metadata=True,token=False)
+    _,revision,expected_sha,expected_bytes=next(p for p in PINS if p[0]==repo)
+    info=HfApi().model_info(repo,revision=revision,files_metadata=True,token=False)
     if getattr(info.card_data,'license',None) != 'apache-2.0':
         raise ValueError('model licence differs from reviewed card')
     weights=[x for x in info.siblings if x.rfilename=='model.safetensors']
-    if not re.fullmatch(r'[0-9a-f]{40}',info.sha or '') or len(weights)!=1:
+    if info.sha!=revision or len(weights)!=1:
         raise ValueError('immutable safetensors source missing')
     w=weights[0]
     sha=getattr(w.lfs,'sha256',None)
-    if not sha or not re.fullmatch(r'[0-9a-f]{64}',sha) or not 0<w.size<=400000000:
+    if sha!=expected_sha or w.size!=expected_bytes:
         raise ValueError('model weights metadata invalid')
     return dict(repo=repo,revision=info.sha,weights_sha256=sha,weights_bytes=w.size,licence='Apache-2.0 (model card)')
 
