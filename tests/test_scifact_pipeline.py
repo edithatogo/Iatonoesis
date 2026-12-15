@@ -74,3 +74,65 @@ def test_archive_integrity_and_safe_members(tmp_path,monkeypatch):
         s.read_release(archive(payloads|{'../bad':'x'}))
     with pytest.raises(ValueError,match='missing'):
         s.read_release(archive({'data/corpus.jsonl':payloads['data/corpus.jsonl']}))
+
+
+@pytest.fixture
+def pinned_hub(monkeypatch):
+    import json, sys
+    from pathlib import Path
+    from types import ModuleType, SimpleNamespace
+    # Existing executed receipt, not a new model or a live Hub dependency.
+    models = json.loads((Path(__file__).parents[1] / 'results/benchmarks/scifact-external-v0.1.0-summary.json').read_text())['models']
+    sizes = (328499560, 90870598)
+    calls = []
+    metadata = {
+        p['repo']: SimpleNamespace(sha=p['revision'], card_data=SimpleNamespace(license='apache-2.0'),
+            siblings=[SimpleNamespace(rfilename='model.safetensors', size=size,
+                       lfs=SimpleNamespace(sha256=p['weights_sha256']))])
+        for p, size in zip(models, sizes, strict=True)
+    }
+    def model_info(repo, **kwargs):
+        calls.append((repo, kwargs))
+        return metadata[repo]
+    module = ModuleType('huggingface_hub')
+    module.HfApi = lambda: SimpleNamespace(model_info=model_info)
+    module.snapshot_download = lambda *a, **kw: pytest.fail('metadata preflight must not download weights')
+    monkeypatch.setitem(sys.modules, 'huggingface_hub', module)
+    return models, sizes, calls, metadata
+
+
+@pytest.mark.parametrize('consumer', ['pipeline', 'open'])
+def test_scifact_requests_prior_immutable_model_revisions(pinned_hub, consumer):
+    from iatonoesis import scifact_pipeline as s, scifact_open as o
+    models, sizes, calls, _ = pinned_hub
+    pins = [s.pin_model(repo) for repo in s.MODELS] if consumer == 'pipeline' else o.pin_models()
+    licence = 'Apache-2.0 (model card)' if consumer == 'pipeline' else 'Apache-2.0'
+    assert pins == [dict(p, weights_bytes=size, licence=licence)
+                    for p, size in zip(models, sizes, strict=True)]
+    assert calls == [(p['repo'], dict(revision=p['revision'], files_metadata=True, token=False))
+                     for p in models]
+
+
+def test_scifact_refuses_unlisted_model_before_metadata(pinned_hub):
+    from iatonoesis.scifact_pipeline import pin_model
+    with pytest.raises(ValueError, match='unapproved model'):
+        pin_model('unlisted/model')
+    assert pinned_hub[2] == []
+
+
+@pytest.mark.parametrize('consumer', ['pipeline', 'open'])
+@pytest.mark.parametrize('index', [0, 1])
+@pytest.mark.parametrize('mismatch', ['revision', 'digest', 'size', 'licence'])
+def test_scifact_rejects_changed_model_metadata_before_loading(pinned_hub, consumer, index, mismatch, monkeypatch):
+    from iatonoesis import scifact_pipeline as s, scifact_open as o
+    models, _, _, metadata = pinned_hub
+    info = metadata[models[index]['repo']]
+    if mismatch == 'revision': info.sha = 'f' * 40
+    elif mismatch == 'digest': info.siblings[0].lfs.sha256 = 'e' * 64
+    elif mismatch == 'size': info.siblings[0].size -= 1
+    else: info.card_data.license = 'unknown'
+    monkeypatch.setattr(s, 'load_model', lambda *a, **kw: pytest.fail('changed model reached loading'))
+    with pytest.raises(ValueError):
+        pins = [s.pin_model(repo) for repo in s.MODELS] if consumer == 'pipeline' else o.pin_models()
+        for pin in pins:
+            s.load_model(pin, 'unused')

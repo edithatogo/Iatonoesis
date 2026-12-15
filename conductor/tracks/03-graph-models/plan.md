@@ -64,3 +64,43 @@ Issue [#4](https://github.com/edithatogo/Iatonoesis/issues/4). Stable task IDs; 
 [PR #67](https://github.com/edithatogo/Iatonoesis/pull/67) owns the existing historical MONDO/HPO lexical-semantic-graph factorial, unchanged controls and GNN transfer. The [v0.1.1 source-admission erratum](../../../research/protocols/ontology-factorial-transfer-v0.1.1.md) restores a truncated HPO publisher digest and rejects malformed pins before model/network work; all other source pins, design and original results remain unchanged. Eight new RED cases preceded the fix; 25 focused CPU tests then passed, and actual HPO source-only verification matched all three publisher byte/hash pins.
 
 [Corrected hosted run 49441489777](https://github.com/edithatogo/Iatonoesis/actions/runs/49441489777) completed the existing experiment from reviewed head `cabcc3cd7516b70eaf0435e3d31b61a606ce4242` / actual checkout `ed795f1dcb91a4d5cea24acd364982ed92fbdc31`, sharing tree `b811f65fa5e12adda7d742b755bd9c070e93e516`. The [executed receipt](../../../research/results/T03-ontology-factorial-transfer-v0.1.1.md) links exact successful and prior failed archives plus the derived summary. LSG:32 retrieved 16/47 MONDO and 22/29 HPO test assertions; all 14 fallback thresholds remained null, with no activations. Candidate-channel dilution and weak GNN transfer are retained, including G:32 outperforming LSG:32 on MONDO and the GNN falling below the HPO hybrid scorer. Hosted execution is observed; additive receiving-commit checks in [PR #146](https://github.com/edithatogo/Iatonoesis/pull/146) remain separate. Coordination: [repository-standards #458](https://github.com/edithatogo/repository-standards/issues/458). No Scallop dependency, new experiment, clinical/model admission, test-selected policy or canonical acceptance is implied.
+
+## Calibration boundary engineering and retained-support audit (not acceptance)
+
+Refs #4, #12, #15 and [repository-standards #460](https://github.com/edithatogo/repository-standards/issues/460). Base `e7bf69ad4126e5776379bba4f449d55302c7571c` receives #146. The reusable ontology and open-SciFact gates counted any outcome unequal to `False` as confirmed: 100 `None` or `"unconfirmed"` outcomes could qualify exactly as 100 `True` outcomes. The existing scientific callers produce native booleans; this boundary defect does not establish that either retained ontology run used invalid labels.
+
+One preflight in the existing `metric_extensions` module now serves the ontology, open-SciFact and cited-pair SciFact gates; external NER already imports the last gate. Inputs are materialized lists or tuples of two-item score/outcome pairs: finite native `int`/`float` scores excluding booleans, and exact boolean outcomes. Empty partitions remain valid and withhold selection. Missing/malformed pairs, nonfinite scores, numeric/string/missing outcomes and one-shot iterators raise `ValueError`; iterators are rejected without consumption. Public `min_count` is a positive native integer excluding booleans; `target` is a finite native number in `[0,1]`, excluding booleans. Both fit and confirmation are checked before any cutoff is considered, including when fit would select nothing. No unknown outcome is coerced into either confirmation state.
+
+The separate cutoff grids, Wilson formulas, minimum counts, target defaults, selection order and return shapes for valid inputs are unchanged. No threshold retry is introduced after failed confirmation. The original six-arm MONDO outputs, both retained ontology ZIPs and all 14 disabled factorial fallback records remain intact. This is an engineering repair; a change to sources, candidates, split assignments or calibration policy would require a separately reviewed experiment amendment and pre-execution freeze.
+
+The [prospective replay amendment](../../../research/protocols/calibration-boundary-replay-20261215.md) binds this repair to the existing protocols and exact prior models before automatic PR execution. Twenty invalid-label cases first failed; after the repair, 1,452 synthetic valid-input comparisons against the received source produced exactly equal gate outputs. Final local verification: 914 repository tests passed with six optional-dependency skips and three subtests under Python 3.15.2; 175 focused tests passed without skips under the established Python 3.13.5 CPU environment, including the existing small synthetic tensor fixtures. Programme validation, readiness and diff checks passed. No pretrained model was loaded or external scientific replay executed locally; hosted/source-freeze and receiving checks remain separate.
+
+### Necessary support bound from the retained aggregate
+
+This retrospective arithmetic uses only `result.json` in the [retained factorial ZIP](../../../results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip), whose archive SHA-256 is `sha256:3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65` and result SHA-256 is `sha256:d342105984d25060fc26d28900ec7638d9fbdc734eabdb6c08404dfbeb1d500a`. The unchanged `mondo_temporal._upper` implementation and original gate require at least 60 retained proposals in each disjoint fit/confirmation half and Wilson upper unconfirmed fraction at most .20. At 60 proposals, five unconfirmed give .1806894202; six give .2014946472. Enumerating all possible retained sizes through the observed calibration population gives a minimum of 55 confirmed queries per half, hence at least 110 in total.
+
+| Calibration population | Queries | Retrieved reference edges in LSG:32 | Necessary confirmed-query count across both halves |
+| --- | ---: | ---: | ---: |
+| MONDO | 182 | 49 | At least 110 |
+| HPO (`HP` key) | 296 | 107 | At least 110 |
+
+Exact locators are `/results/MONDO/factorial/calibration/LSG:32` and `/results/HP/factorial/calibration/LSG:32`, fields `queries` and `hits`. A confirmed top-one query requires at least one retrieved reference edge, so edge hits upper-bound the number of confirmable queries. Even perfect ordering of these fixed pools cannot satisfy both halves. The bound is conservative: multiple reference edges can belong to one query, and fallback eligibility and hash allocation can reduce support further. It is a necessary condition only, not a sufficient sample-size, calibration or clinical guarantee. Published absence remains unconfirmed rather than a clinical negative.
+
+Reproduce from the repository root without acquiring data or executing a model:
+
+```sh
+PYTHONPATH=src python - <<'PY'
+import json
+from zipfile import ZipFile
+from iatonoesis.mondo_temporal import _upper
+with ZipFile('results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip') as z:
+    result = json.loads(z.read('result.json'))
+for ontology, output in result['results'].items():
+    pool = output['factorial']['calibration']['LSG:32']
+    needed = min(c for n in range(60, pool['queries'] + 1)
+                 for c in range(n + 1) if _upper(n - c, n) <= .20)
+    print(ontology, pool['queries'], pool['hits'], needed, 2 * needed)
+PY
+```
+
+Improving this feasibility requires a prospectively declared reference/candidate and calibration design with enough independent eligible support. More complex scorers cannot repair the current count ceiling. No larger pool, later source, relaxed bound or winning test arm is selected here; T03 and T14 remain open.
