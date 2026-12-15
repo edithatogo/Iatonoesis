@@ -137,3 +137,33 @@ def test_source_timeout_retries_are_bounded(tmp_path,monkeypatch):
     monkeypatch.setattr(m.urllib.request,'urlopen',corrupt)
     with pytest.raises(ValueError): m.acquire('HP',tmp_path)
     assert len(calls)==1
+
+
+def test_hpo_release_pin_matches_publisher_metadata():
+    from iatonoesis import ontology_factorial as m
+    # Publisher asset 455569162, observed independently on 2026-12-15:
+    # https://api.github.com/repos/obophenotype/human-phenotype-ontology/releases/assets/455569162
+    assert m.SOURCES['HP'][2]['2026-06-23'] == (
+        11222341,
+        'a5092cbdf605f568403cf7380d9173014015692433b2cc631bc5c1b053876b1b',
+    )
+    m.validate_sources()
+
+
+@pytest.mark.parametrize('size,sha', [
+    (11222341, 'a5092cbdf605f568403cf7380d9173015692433b2cc631bc5c1b053876b1b'),
+    (11222341, 'g' * 64), (11222341, None),
+    (0, '0' * 64), (-1, '0' * 64), (True, '0' * 64), ('1', '0' * 64),
+])
+def test_invalid_source_pin_stops_before_model_or_network(size, sha, monkeypatch, tmp_path):
+    from iatonoesis import ontology_factorial as m
+    monkeypatch.setattr(m, 'SOURCES', {
+        'HP': ('publisher/source', 'hp.obo', {'2026-06-23': (size, sha)}),
+    })
+    monkeypatch.setattr(m, 'load_encoder', lambda _: pytest.fail('model work before pin validation'))
+    monkeypatch.setattr(m.urllib.request, 'urlopen',
+                        lambda *a, **kw: pytest.fail('network work before pin validation'))
+    for operation in (lambda: m.run(tmp_path), lambda: m.acquire('HP', tmp_path)):
+        with pytest.raises(ValueError, match='invalid source pin: HP 2026-06-23'):
+            operation()
+    assert list(tmp_path.iterdir()) == []

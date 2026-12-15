@@ -1,0 +1,1190 @@
+{
+  "archive": {
+    "bytes": 13063,
+    "path": "results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip",
+    "sha256": "3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65"
+  },
+  "archive_members": {
+    "SHA256SUMS": {
+      "bytes": 97,
+      "sha256": "6ebf4d5e1ebf655669a725162736c8ed6ffea1b37d9b0a3fbd14691f927b3e5c"
+    },
+    "coverage.xml": {
+      "bytes": 14582,
+      "sha256": "c1628f94e888d87992f2a67e88d164115c59993c17bf8ff98f4cea8a9774d0e9"
+    },
+    "environment.txt": {
+      "bytes": 568,
+      "sha256": "3930af93a5de53085e8b103005d738a0d3c6a573c7d15ca013546a3402958027"
+    },
+    "result.json": {
+      "bytes": 69827,
+      "sha256": "d342105984d25060fc26d28900ec7638d9fbdc734eabdb6c08404dfbeb1d500a"
+    }
+  },
+  "earlier_failed_run_ids": [
+    45836012517,
+    45837674026
+  ],
+  "execution": {
+    "artifact_id": 16833867045,
+    "conclusion": "success",
+    "declared_runtime_packages": {
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.2.6",
+      "pytest": "9.0.2",
+      "pytest-cov": "7.0.0",
+      "safetensors": "0.6.2",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.6"
+    },
+    "dedicated_tests_passed": 18,
+    "job_id": 152191783439,
+    "post_replay_coverage": {
+      "branch_coverage_measured": false,
+      "includes_test_module": true,
+      "line_rate": 1.0,
+      "lines_covered": 379,
+      "lines_valid": 379
+    },
+    "pre_replay_test_and_module_line_coverage_percent": 94.46,
+    "python": "3.13.5",
+    "run_id": 49441489777,
+    "workflow": "ontology-factorial-transfer.yml"
+  },
+  "limitations": [
+    "Retrospective query population includes all eligible changed terms and hash-sampled unchanged terms; not assertion-change incidence or prospective clinical prediction.",
+    "MRR averages changed plus unchanged queries; recall divides by all eligible new assertions, including candidate-pool misses.",
+    "MONDO and HPO share underlying knowledge and may overlap public pretraining material; frozen-weight HPO transfer is not biological or pretraining independence.",
+    "Only five temporal transitions and small test edge counts; results are descriptive with no independent source-family inference or retained paired uncertainty.",
+    "Absent subsequent assertions are unconfirmed, not biological or clinical negatives; no calibration gate was relaxed and no fallback activated.",
+    "Candidate and review budgets are matched within each ontology/cap; compute and human review time are not matched or measured as workflow benefit.",
+    "Partition elapsed_seconds combines embedding, retrieval and comparison work and excludes source acquisition/initial model loading; it is not per-arm latency.",
+    "The archive retains aggregates, source/model/prediction hashes, environment and coverage; it does not retain per-query predictions, raw ontologies or trained model tensors.",
+    "Original six-arm MONDO results use different windows and changed-only queries, so their MRR is not directly comparable.",
+    "This source repair and exploratory run do not admit a clinical model, choose a test-selected deployment policy, or accept canonical T03/T14 tasks."
+  ],
+  "metric_locators": {
+    "factorial_effect": "/results/{ontology}/test_factorial_effects/{cap}/{factor}",
+    "fallback": "/results/{ontology}/arms/{arm}/fallback",
+    "population": "/results/{ontology}/partitions/{partition}",
+    "ranking": "/results/{ontology}/arms/{arm}/metrics",
+    "result_member": "result.json",
+    "retrieval": "/results/{ontology}/factorial/test/{factor}:{cap}",
+    "review": "/results/{ontology}/arms/{arm}/review/{index}"
+  },
+  "model": {
+    "bytes": 437955508,
+    "files": {
+      "README.md": "sha256:377c2a56de9d04fe7c33691e24da24d585c077681a16bce1917a6cc140a99ed1",
+      "config.json": "sha256:c0fa35def52bf7d81865d23dba0417fdbb67d416fdde70cae5c7beab476b584e",
+      "special_tokens_map.json": "sha256:303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer_config.json": "sha256:76eb84b4b5b0d1bdba02906d7fae249be541c41d72e2024094aea513f98f2be7",
+      "vocab.txt": "sha256:79489a52be45e6fa033521e8ce8e4f62aedc0a742ee2aa6fc04667e5b0b1454d"
+    },
+    "id": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+    "revision": "090663c3ae57bf35ffe4d0d468a2a88d03051a4d",
+    "sha256": "a4696930afef9aab296196d3d2142216c44cba24f21b4f285ceca7af21025614"
+  },
+  "populations": {
+    "HP": {
+      "calibration": {
+        "changed": 148,
+        "elapsed_seconds": 173.60572969600003,
+        "eligible_edges": 153,
+        "excluded_new_endpoints": 817,
+        "manifest_sha256": "4ed290e50de06a3a86dea99a963617f4fe75543eb0ed5a199c144c5c584bb694",
+        "queries": 296,
+        "unchanged": 148
+      },
+      "test": {
+        "changed": 29,
+        "elapsed_seconds": 13.985284554000032,
+        "eligible_edges": 29,
+        "excluded_new_endpoints": 78,
+        "manifest_sha256": "f5b50dbf1f156a9a0dd8917360f72881c95e98b68a36fdf21155fe62cab8c71a",
+        "queries": 58,
+        "unchanged": 29
+      }
+    },
+    "MONDO": {
+      "calibration": {
+        "changed": 91,
+        "elapsed_seconds": 26.007047322999995,
+        "eligible_edges": 106,
+        "excluded_new_endpoints": 205,
+        "manifest_sha256": "da3c9f2d27a41ed7d00e6dda0a8f7fbc5314695d393628c0fd2a08ad97a41057",
+        "queries": 182,
+        "unchanged": 91
+      },
+      "development": {
+        "changed": 168,
+        "elapsed_seconds": 309.682799036,
+        "eligible_edges": 188,
+        "excluded_new_endpoints": 174,
+        "manifest_sha256": "94210f1b45a8de51ee1c5421fa0c77bc02e899a40fe87aae2b769765932b8fec",
+        "queries": 336,
+        "unchanged": 168
+      },
+      "test": {
+        "changed": 42,
+        "elapsed_seconds": 14.295070210000063,
+        "eligible_edges": 47,
+        "excluded_new_endpoints": 55,
+        "manifest_sha256": "61abe30d7f4dae9c45270b8eaeb02985d193980d87fb6a2bd7140f8f726b8371",
+        "queries": 84,
+        "unchanged": 42
+      }
+    }
+  },
+  "prior_failed_attempt": {
+    "actual_checkout": "c224446f79333ee7c93e15d398f198e7cb0ac484",
+    "archive": {
+      "bytes": 2094,
+      "path": "results/benchmarks/ontology-factorial-transfer-47486568796-failed.zip",
+      "sha256": "28fb0321bb157a9ff8533b93c1bc0a5101c959c4b59bc56f8c77f3095ffb0e96"
+    },
+    "archive_members": {
+      "coverage.xml": {
+        "bytes": 13840,
+        "sha256": "77dc009f21816d841118ca3e24668e94ef808418938b00f88ae0ac27afbc9c09"
+      },
+      "environment.txt": {
+        "bytes": 567,
+        "sha256": "374402ff982d89dd53acf22a7fdf90a839bf3d0ea6ca7afa5d1f7dbceab75690"
+      },
+      "result.json": {
+        "bytes": 49,
+        "sha256": "54bec78ab1038333f1ab69c0b17399ae1254f7320aa89892c577e0d968b98a1f"
+      }
+    },
+    "artifact_id": 15918569683,
+    "log_failure": "source integrity mismatch",
+    "metrics": null,
+    "payload": {
+      "error_type": "ValueError",
+      "status": "failed"
+    },
+    "pr_head": "874726acfbbed920048bac8f43a114d2e817d140",
+    "run_id": 47486568796
+  },
+  "privacy_receipt": {
+    "actual_staged_gate": "A separate required receiving check; this supplemental/manual receipt does not declare it passed.",
+    "archive_members": [
+      {
+        "archive": "results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip",
+        "archive_sha256": "sha256:3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65",
+        "bytes": 97,
+        "member": "SHA256SUMS",
+        "member_sha256": "sha256:6ebf4d5e1ebf655669a725162736c8ed6ffea1b37d9b0a3fbd14691f927b3e5c"
+      },
+      {
+        "archive": "results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip",
+        "archive_sha256": "sha256:3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65",
+        "bytes": 568,
+        "member": "environment.txt",
+        "member_sha256": "sha256:3930af93a5de53085e8b103005d738a0d3c6a573c7d15ca013546a3402958027"
+      },
+      {
+        "archive": "results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip",
+        "archive_sha256": "sha256:3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65",
+        "bytes": 14582,
+        "member": "coverage.xml",
+        "member_sha256": "sha256:c1628f94e888d87992f2a67e88d164115c59993c17bf8ff98f4cea8a9774d0e9"
+      },
+      {
+        "archive": "results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip",
+        "archive_sha256": "sha256:3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65",
+        "bytes": 69827,
+        "member": "result.json",
+        "member_sha256": "sha256:d342105984d25060fc26d28900ec7638d9fbdc734eabdb6c08404dfbeb1d500a"
+      },
+      {
+        "archive": "results/benchmarks/ontology-factorial-transfer-47486568796-failed.zip",
+        "archive_sha256": "sha256:28fb0321bb157a9ff8533b93c1bc0a5101c959c4b59bc56f8c77f3095ffb0e96",
+        "bytes": 567,
+        "member": "environment.txt",
+        "member_sha256": "sha256:374402ff982d89dd53acf22a7fdf90a839bf3d0ea6ca7afa5d1f7dbceab75690"
+      },
+      {
+        "archive": "results/benchmarks/ontology-factorial-transfer-47486568796-failed.zip",
+        "archive_sha256": "sha256:28fb0321bb157a9ff8533b93c1bc0a5101c959c4b59bc56f8c77f3095ffb0e96",
+        "bytes": 49,
+        "member": "result.json",
+        "member_sha256": "sha256:54bec78ab1038333f1ab69c0b17399ae1254f7320aa89892c577e0d968b98a1f"
+      },
+      {
+        "archive": "results/benchmarks/ontology-factorial-transfer-47486568796-failed.zip",
+        "archive_sha256": "sha256:28fb0321bb157a9ff8533b93c1bc0a5101c959c4b59bc56f8c77f3095ffb0e96",
+        "bytes": 13840,
+        "member": "coverage.xml",
+        "member_sha256": "sha256:77dc009f21816d841118ca3e24668e94ef808418938b00f88ae0ac27afbc9c09"
+      }
+    ],
+    "classification_source": {
+      "repository_path": "src/iatonoesis/ontology_factorial.py",
+      "sha256": "sha256:c1e792e6fc9a567ef7dba7c49e2019de6d9aeaa466c6570868d34b1a39a0b6d8",
+      "source_commit": "cabcc3cd7516b70eaf0435e3d31b61a606ce4242"
+    },
+    "derived_format": "Only summary model.files uses explicit sha256:<hex> identifiers; removing exactly sha256: recovers every raw companion digest. No metrics or raw archive bytes changed.",
+    "manual_public_byte_review": {
+      "checked_files": 2,
+      "checks": [
+        {
+          "archive": "results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip",
+          "archive_sha256": "sha256:3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65",
+          "content_is_json_object": true,
+          "http_status": 200,
+          "immutable_upstream_url": "https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext/resolve/090663c3ae57bf35ffe4d0d468a2a88d03051a4d/special_tokens_map.json",
+          "json_pointer": "/model/files/special_tokens_map.json",
+          "member": "result.json",
+          "member_line": 7,
+          "member_sha256": "sha256:d342105984d25060fc26d28900ec7638d9fbdc734eabdb6c08404dfbeb1d500a",
+          "recomputed_sha256_matches_archived_field": true,
+          "upstream_bytes": 112
+        },
+        {
+          "archive": "results/benchmarks/ontology-factorial-transfer-v0.1.1-aggregate.zip",
+          "archive_sha256": "sha256:3a3f42ec5eeb19a8e15f3e2ec0c7e78fcca5a9835cfe5178d6a53b91dba36b65",
+          "content_is_json_object": true,
+          "http_status": 200,
+          "immutable_upstream_url": "https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext/resolve/090663c3ae57bf35ffe4d0d468a2a88d03051a4d/tokenizer_config.json",
+          "json_pointer": "/model/files/tokenizer_config.json",
+          "member": "result.json",
+          "member_line": 8,
+          "member_sha256": "sha256:d342105984d25060fc26d28900ec7638d9fbdc734eabdb6c08404dfbeb1d500a",
+          "recomputed_sha256_matches_archived_field": true,
+          "upstream_bytes": 198
+        }
+      ],
+      "disposition": "Both flagged fields are public model-companion content digests verified against immutable publisher bytes. The original supplemental exit 1 and zero admissions are preserved.",
+      "matched_files": 2,
+      "model_revision": "090663c3ae57bf35ffe4d0d468a2a88d03051a4d"
+    },
+    "non_utf8_members": 0,
+    "privacy": {
+      "blocking_findings": 0,
+      "engine": "presidio",
+      "numeric_advisories": 15,
+      "value_free_context": [
+        {
+          "classification": "numeric model size",
+          "json_paths": [
+            "model.bytes"
+          ],
+          "member": "result.json",
+          "member_line": 3
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.HP.arms.no_graph.metrics.recall_at_10"
+          ],
+          "member": "result.json",
+          "member_line": 377
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.HP.arms.semantic.metrics.recall_at_5"
+          ],
+          "member": "result.json",
+          "member_line": 444
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.HP.factorial.calibration.G:32.recall"
+          ],
+          "member": "result.json",
+          "member_line": 503
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.HP.factorial.test.LG:16.recall"
+          ],
+          "member": "result.json",
+          "member_line": 737
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.HP.factorial.test.LS:16.recall"
+          ],
+          "member": "result.json",
+          "member_line": 761
+        },
+        {
+          "classification": "numeric factorial-effect statistic",
+          "json_paths": [
+            "results.HP.test_factorial_effects.16.G"
+          ],
+          "member": "result.json",
+          "member_line": 911
+        },
+        {
+          "classification": "numeric factorial-effect statistic",
+          "json_paths": [
+            "results.HP.test_factorial_effects.16.SG"
+          ],
+          "member": "result.json",
+          "member_line": 917
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.MONDO.factorial.calibration.LG:16.recall"
+          ],
+          "member": "result.json",
+          "member_line": 1460
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.MONDO.factorial.calibration.LG:64.recall",
+            "results.MONDO.factorial.calibration.SG:32.recall"
+          ],
+          "member": "result.json",
+          "member_line": 1476
+        },
+        {
+          "classification": "numeric retrieval-recall statistic",
+          "json_paths": [
+            "results.MONDO.factorial.calibration.LG:64.recall",
+            "results.MONDO.factorial.calibration.SG:32.recall"
+          ],
+          "member": "result.json",
+          "member_line": 1564
+        },
+        {
+          "classification": "numeric run duration",
+          "json_paths": [
+            "results.MONDO.partitions.development.elapsed_seconds"
+          ],
+          "member": "result.json",
+          "member_line": 1999
+        },
+        {
+          "classification": "numeric factorial-effect statistic",
+          "json_paths": [
+            "results.MONDO.test_factorial_effects.16.G"
+          ],
+          "member": "result.json",
+          "member_line": 2034
+        },
+        {
+          "classification": "numeric factorial-effect statistic",
+          "json_paths": [
+            "results.MONDO.test_factorial_effects.32.SG"
+          ],
+          "member": "result.json",
+          "member_line": 2049
+        },
+        {
+          "classification": "numeric factorial-effect statistic",
+          "json_paths": [
+            "results.MONDO.test_factorial_effects.64.S"
+          ],
+          "member": "result.json",
+          "member_line": 2057
+        }
+      ]
+    },
+    "provider_repository": "edithatogo/repository-standards",
+    "provider_revision": "b30b07bcdaa6aebad2c6a57a4d0adc3616dabfe4",
+    "raw_archives_unchanged": true,
+    "report_sha256": "sha256:2c87df11d317f10edba681335bfc9dc2eeefa352bb02b3e5e4ad441904e5e2d7",
+    "review_registry_changes": false,
+    "scanner_or_rule_changes": false,
+    "scope": "Supplemental scan of all seven UTF-8 members from the two retained ZIPs; complements manual review of archive coverage.",
+    "secrets": {
+      "automatic_clean_claim": false,
+      "detected_findings": 2,
+      "registry_admissions": 0,
+      "reviewed_nonsecret_count": 0,
+      "rule": "generic-api-key",
+      "scanner": "gitleaks"
+    },
+    "supplemental_exit_code": 1,
+    "text_members_scanned": 7,
+    "text_members_selected": 7
+  },
+  "protocol": "research/protocols/ontology-factorial-transfer-v0.1.0.md",
+  "receiving_pr": "https://github.com/edithatogo/Iatonoesis/pull/146",
+  "reception_checks": {
+    "actual_confirmation_wilson_bounds_present": false,
+    "all_actual_fallback_records_have_no_fit_threshold": true,
+    "population_retrieval_ranking_review_and_fallback_counts_consistent": true,
+    "result_digest_matches_internal_sha256sums": true,
+    "scientific_or_clinical_acceptance": false,
+    "source_and_model_pins_match": true,
+    "zip_digest_matches_artifact_metadata": true
+  },
+  "schema_version": "0.1.1",
+  "scope": "retrospective_temporal_assertion_prediction_not_clinical_truth",
+  "source_admission_erratum": "research/protocols/ontology-factorial-transfer-v0.1.1.md",
+  "source_freeze": {
+    "actual_checkout": "ed795f1dcb91a4d5cea24acd364982ed92fbdc31",
+    "original_experiment_design_unchanged": true,
+    "reviewed_head": "cabcc3cd7516b70eaf0435e3d31b61a606ce4242",
+    "tree_sha1": "b811f65fa5e12adda7d742b755bd9c070e93e516"
+  },
+  "sources": {
+    "HP": {
+      "2025-11-24": {
+        "bytes": 10323898,
+        "sha256": "d1f3e411add1a1bbe68c00b628f7a2c8210433de1e478c6b79924a7c1e4dc737"
+      },
+      "2026-06-23": {
+        "bytes": 11222341,
+        "sha256": "a5092cbdf605f568403cf7380d9173014015692433b2cc631bc5c1b053876b1b"
+      },
+      "2026-09-01": {
+        "bytes": 10863613,
+        "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22"
+      }
+    },
+    "MONDO": {
+      "2025-06-03": {
+        "bytes": 52369032,
+        "sha256": "2942bfc8713f93d038c9f2659f1a8200197e32e244f45b071ba8d14c4073b808"
+      },
+      "2025-09-02": {
+        "bytes": 52649281,
+        "sha256": "0f359c53ea36750aef1c7619588b8ee4c3e6daebe9ccdfebb04d7da29d04ef30"
+      },
+      "2025-12-02": {
+        "bytes": 50592949,
+        "sha256": "7d0927e652f0a5af4af94478f7bc9484e183df0c4621ba933833244bb72bd738"
+      },
+      "2026-02-03": {
+        "bytes": 50723023,
+        "sha256": "7ee951f9dd83b561179d6e588e8a753e1d7c8e1bba4d67535a39efc294c52d09"
+      }
+    }
+  },
+  "test_results": {
+    "HP": {
+      "arms": {
+        "gnn": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 183,
+            "confirmation_eligible": 91,
+            "confirmed": 0,
+            "fit_eligible": 92,
+            "test_eligible": 41,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 58,
+            "candidate_reviews_at_10": 580,
+            "candidate_reviews_at_5": 290,
+            "gold_edges": 29,
+            "mrr": 0.05751639752422029,
+            "pool_candidates": 1856,
+            "pool_hits": 22,
+            "pool_recall": 0.7586206896551724,
+            "prediction_sha256": "fa351aa73d19077e9ccbcaa87efc53431b825d819c22bffe172c4f38537749a3",
+            "queries": 58,
+            "recall_at_1": 0.034482758620689655,
+            "recall_at_10": 0.3448275862068966,
+            "recall_at_5": 0.20689655172413793,
+            "top1_confirmed": 1
+          }
+        },
+        "gnn_zero": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 183,
+            "confirmation_eligible": 91,
+            "confirmed": 0,
+            "fit_eligible": 92,
+            "test_eligible": 41,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 58,
+            "candidate_reviews_at_10": 580,
+            "candidate_reviews_at_5": 290,
+            "gold_edges": 29,
+            "mrr": 0.029831413267539634,
+            "pool_candidates": 1856,
+            "pool_hits": 22,
+            "pool_recall": 0.7586206896551724,
+            "prediction_sha256": "4d45bc5466305fde4f9aedf82f8e111e4a75a590ddd29169efc7839846d6a586",
+            "queries": 58,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.10344827586206896,
+            "recall_at_5": 0.034482758620689655,
+            "top1_confirmed": 0
+          }
+        },
+        "hybrid_rule": {
+          "confirmed_at_review_budgets": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 0,
+            "confirmation_eligible": 0,
+            "confirmed": 0,
+            "fit_eligible": 0,
+            "test_eligible": 0,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 58,
+            "candidate_reviews_at_10": 580,
+            "candidate_reviews_at_5": 290,
+            "gold_edges": 29,
+            "mrr": 0.07894604192612856,
+            "pool_candidates": 1856,
+            "pool_hits": 22,
+            "pool_recall": 0.7586206896551724,
+            "prediction_sha256": "ab8853178a293f0a464520176290a626da6fe2b7daecfee4e7a3c72769c8eba2",
+            "queries": 58,
+            "recall_at_1": 0.06896551724137931,
+            "recall_at_10": 0.27586206896551724,
+            "recall_at_5": 0.20689655172413793,
+            "top1_confirmed": 2
+          }
+        },
+        "linear": {
+          "confirmed_at_review_budgets": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 149,
+            "confirmation_eligible": 76,
+            "confirmed": 0,
+            "fit_eligible": 73,
+            "test_eligible": 32,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 58,
+            "candidate_reviews_at_10": 580,
+            "candidate_reviews_at_5": 290,
+            "gold_edges": 29,
+            "mrr": 0.0898463035309086,
+            "pool_candidates": 1856,
+            "pool_hits": 22,
+            "pool_recall": 0.7586206896551724,
+            "prediction_sha256": "be8aa73bbd185444d1be926f7f92b00ba3381e3d90c8251e0a138e4e839bdb76",
+            "queries": 58,
+            "recall_at_1": 0.10344827586206896,
+            "recall_at_10": 0.3448275862068966,
+            "recall_at_5": 0.2413793103448276,
+            "top1_confirmed": 3
+          }
+        },
+        "neural": {
+          "confirmed_at_review_budgets": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 155,
+            "confirmation_eligible": 77,
+            "confirmed": 0,
+            "fit_eligible": 78,
+            "test_eligible": 33,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 58,
+            "candidate_reviews_at_10": 580,
+            "candidate_reviews_at_5": 290,
+            "gold_edges": 29,
+            "mrr": 0.1141824411220963,
+            "pool_candidates": 1856,
+            "pool_hits": 22,
+            "pool_recall": 0.7586206896551724,
+            "prediction_sha256": "c8b465eb6b6c956adc88c20c0bb288ebc5d820b5fb004fcd62c5f4a2fff01ef0",
+            "queries": 58,
+            "recall_at_1": 0.10344827586206896,
+            "recall_at_10": 0.4827586206896552,
+            "recall_at_5": 0.3448275862068966,
+            "top1_confirmed": 3
+          }
+        },
+        "no_graph": {
+          "confirmed_at_review_budgets": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 133,
+            "confirmation_eligible": 67,
+            "confirmed": 0,
+            "fit_eligible": 66,
+            "test_eligible": 25,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 58,
+            "candidate_reviews_at_10": 580,
+            "candidate_reviews_at_5": 290,
+            "gold_edges": 29,
+            "mrr": 0.071730870361702,
+            "pool_candidates": 1856,
+            "pool_hits": 22,
+            "pool_recall": 0.7586206896551724,
+            "prediction_sha256": "e8f0a404f85144334cf4ce9dbee7555e247dd50b451b9d51c54ea4f3d32aec44",
+            "queries": 58,
+            "recall_at_1": 0.06896551724137931,
+            "recall_at_10": 0.3103448275862069,
+            "recall_at_5": 0.1724137931034483,
+            "top1_confirmed": 2
+          }
+        },
+        "semantic": {
+          "confirmed_at_review_budgets": [
+            2,
+            2,
+            3,
+            4
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 151,
+            "confirmation_eligible": 74,
+            "confirmed": 0,
+            "fit_eligible": 77,
+            "test_eligible": 38,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 58,
+            "candidate_reviews_at_10": 580,
+            "candidate_reviews_at_5": 290,
+            "gold_edges": 29,
+            "mrr": 0.11530883953036364,
+            "pool_candidates": 1856,
+            "pool_hits": 22,
+            "pool_recall": 0.7586206896551724,
+            "prediction_sha256": "e516574bac9d92b0e28547654b1d05fed3e9a18eafd04a69ab16a5ac4d420d6f",
+            "queries": 58,
+            "recall_at_1": 0.13793103448275862,
+            "recall_at_10": 0.3793103448275862,
+            "recall_at_5": 0.3103448275862069,
+            "top1_confirmed": 4
+          }
+        }
+      },
+      "eligible_edges": 29,
+      "factorial_effects": {
+        "16": {
+          "G": 0.17241379310344826,
+          "L": -0.017241379310344813,
+          "LG": -0.08620689655172414,
+          "LS": -0.05172413793103447,
+          "LSG": 0.12068965517241381,
+          "S": 0.27586206896551724,
+          "SG": -0.10344827586206898
+        },
+        "32": {
+          "G": 0.28448275862068967,
+          "L": 0.1293103448275862,
+          "LG": -0.043103448275862086,
+          "LS": -0.1293103448275862,
+          "LSG": -0.02586206896551725,
+          "S": 0.37068965517241376,
+          "SG": -0.18103448275862072
+        },
+        "64": {
+          "G": 0.22413793103448282,
+          "L": 0.2068965517241379,
+          "LG": -0.034482758620689655,
+          "LS": -0.29310344827586204,
+          "LSG": 0.05172413793103446,
+          "S": 0.41379310344827586,
+          "SG": -0.1724137931034483
+        }
+      },
+      "fixed_reranking_pool": {
+        "candidates": 1856,
+        "cap": 32,
+        "factor": "LSG",
+        "gold": 29,
+        "hits": 22,
+        "missed_edges": 7,
+        "pool_sha256": "5480ed27335b5a58fd3e69082abcbfc9500b985e01ecff81724379d7542c9512",
+        "queries": 58,
+        "recall": 0.7586206896551724
+      },
+      "queries": 58,
+      "retrieval_columns": [
+        "factor",
+        "hits_at_cap16",
+        "hits_at_cap32",
+        "hits_at_cap64"
+      ],
+      "retrieval_rows": [
+        [
+          "none",
+          0,
+          0,
+          0
+        ],
+        [
+          "L",
+          7,
+          8,
+          17
+        ],
+        [
+          "S",
+          16,
+          19,
+          27
+        ],
+        [
+          "LS",
+          13,
+          21,
+          24
+        ],
+        [
+          "G",
+          14,
+          14,
+          14
+        ],
+        [
+          "LG",
+          9,
+          21,
+          26
+        ],
+        [
+          "SG",
+          17,
+          24,
+          28
+        ],
+        [
+          "LSG",
+          16,
+          22,
+          26
+        ]
+      ],
+      "review_upper_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "reviewed_query_budgets": [
+        14,
+        29,
+        43,
+        58
+      ],
+      "total_candidates_by_cap": {
+        "16": 928,
+        "32": 1856,
+        "64": 3712
+      }
+    },
+    "MONDO": {
+      "arms": {
+        "gnn": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 128,
+            "confirmation_eligible": 59,
+            "confirmed": 0,
+            "fit_eligible": 69,
+            "test_eligible": 48,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 84,
+            "candidate_reviews_at_10": 840,
+            "candidate_reviews_at_5": 420,
+            "gold_edges": 47,
+            "mrr": 0.03378502502092727,
+            "pool_candidates": 2688,
+            "pool_hits": 16,
+            "pool_recall": 0.3404255319148936,
+            "prediction_sha256": "f61bdb1a3502e26beee8c0cd05882d0e142d18f4f17b9d518460c2d1871c13ad",
+            "queries": 84,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.2127659574468085,
+            "recall_at_5": 0.1276595744680851,
+            "top1_confirmed": 0
+          }
+        },
+        "gnn_zero": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 124,
+            "confirmation_eligible": 57,
+            "confirmed": 0,
+            "fit_eligible": 67,
+            "test_eligible": 46,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 84,
+            "candidate_reviews_at_10": 840,
+            "candidate_reviews_at_5": 420,
+            "gold_edges": 47,
+            "mrr": 0.02995901805425615,
+            "pool_candidates": 2688,
+            "pool_hits": 16,
+            "pool_recall": 0.3404255319148936,
+            "prediction_sha256": "75043bf03bbf328a46469b25b648fd5a63370160976f937260b8fdf430a9b75f",
+            "queries": 84,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.2127659574468085,
+            "recall_at_5": 0.10638297872340426,
+            "top1_confirmed": 0
+          }
+        },
+        "hybrid_rule": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 0,
+            "confirmation_eligible": 0,
+            "confirmed": 0,
+            "fit_eligible": 0,
+            "test_eligible": 0,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 84,
+            "candidate_reviews_at_10": 840,
+            "candidate_reviews_at_5": 420,
+            "gold_edges": 47,
+            "mrr": 0.019833397650515876,
+            "pool_candidates": 2688,
+            "pool_hits": 16,
+            "pool_recall": 0.3404255319148936,
+            "prediction_sha256": "63b051ea26ef90c628d2fb792613bf261a24c6fe3e4792129afdf4f6c0281f90",
+            "queries": 84,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.1276595744680851,
+            "recall_at_5": 0.02127659574468085,
+            "top1_confirmed": 0
+          }
+        },
+        "linear": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 92,
+            "confirmation_eligible": 44,
+            "confirmed": 0,
+            "fit_eligible": 48,
+            "test_eligible": 40,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 84,
+            "candidate_reviews_at_10": 840,
+            "candidate_reviews_at_5": 420,
+            "gold_edges": 47,
+            "mrr": 0.021901534736701696,
+            "pool_candidates": 2688,
+            "pool_hits": 16,
+            "pool_recall": 0.3404255319148936,
+            "prediction_sha256": "257b8e6e790fb6ae5289679974f4e8ffa0f79aff01a6a667b2322c09faec5720",
+            "queries": 84,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.14893617021276595,
+            "recall_at_5": 0.06382978723404255,
+            "top1_confirmed": 0
+          }
+        },
+        "neural": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 90,
+            "confirmation_eligible": 42,
+            "confirmed": 0,
+            "fit_eligible": 48,
+            "test_eligible": 40,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 84,
+            "candidate_reviews_at_10": 840,
+            "candidate_reviews_at_5": 420,
+            "gold_edges": 47,
+            "mrr": 0.03771161873840445,
+            "pool_candidates": 2688,
+            "pool_hits": 16,
+            "pool_recall": 0.3404255319148936,
+            "prediction_sha256": "01b627e66fcb37ff601edb72110acb88747f5f4260057896d34a1fc2b74b4da6",
+            "queries": 84,
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.23404255319148937,
+            "recall_at_5": 0.14893617021276595,
+            "top1_confirmed": 0
+          }
+        },
+        "no_graph": {
+          "confirmed_at_review_budgets": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 86,
+            "confirmation_eligible": 41,
+            "confirmed": 0,
+            "fit_eligible": 45,
+            "test_eligible": 36,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 84,
+            "candidate_reviews_at_10": 840,
+            "candidate_reviews_at_5": 420,
+            "gold_edges": 47,
+            "mrr": 0.036640047210924835,
+            "pool_candidates": 2688,
+            "pool_hits": 16,
+            "pool_recall": 0.3404255319148936,
+            "prediction_sha256": "3aabc6ef123b610500260a5c080403fd27bd97c3238ec130fe1154115e310812",
+            "queries": 84,
+            "recall_at_1": 0.02127659574468085,
+            "recall_at_10": 0.19148936170212766,
+            "recall_at_5": 0.06382978723404255,
+            "top1_confirmed": 1
+          }
+        },
+        "semantic": {
+          "confirmed_at_review_budgets": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "fallback": {
+            "activated": 0,
+            "baseline_confirmed": 0,
+            "calibration_eligible": 107,
+            "confirmation_eligible": 53,
+            "confirmed": 0,
+            "fit_eligible": 54,
+            "test_eligible": 45,
+            "threshold": null
+          },
+          "metrics": {
+            "candidate_reviews_at_1": 84,
+            "candidate_reviews_at_10": 840,
+            "candidate_reviews_at_5": 420,
+            "gold_edges": 47,
+            "mrr": 0.04028649366237288,
+            "pool_candidates": 2688,
+            "pool_hits": 16,
+            "pool_recall": 0.3404255319148936,
+            "prediction_sha256": "dccc64d193a37933f2ad7d4832622705775eb620c069104f1331a4a963b78838",
+            "queries": 84,
+            "recall_at_1": 0.0425531914893617,
+            "recall_at_10": 0.1276595744680851,
+            "recall_at_5": 0.0851063829787234,
+            "top1_confirmed": 2
+          }
+        }
+      },
+      "eligible_edges": 47,
+      "factorial_effects": {
+        "16": {
+          "G": 0.12765957446808512,
+          "L": 0.010638297872340424,
+          "LG": -0.04255319148936171,
+          "LS": 3.469446951953614e-18,
+          "LSG": 0.03191489361702128,
+          "S": 0.06382978723404255,
+          "SG": -0.07446808510638298
+        },
+        "32": {
+          "G": 0.21808510638297873,
+          "L": 0.026595744680851074,
+          "LG": -0.0478723404255319,
+          "LS": -0.015957446808510647,
+          "LSG": 0.037234042553191474,
+          "S": 0.05851063829787234,
+          "SG": -0.10106382978723405
+        },
+        "64": {
+          "G": 0.2925531914893617,
+          "L": 0.09042553191489361,
+          "LG": -0.026595744680851068,
+          "LS": -0.03723404255319151,
+          "LSG": 0.015957446808510627,
+          "S": 0.11170212765957446,
+          "SG": -0.06914893617021275
+        }
+      },
+      "fixed_reranking_pool": {
+        "candidates": 2688,
+        "cap": 32,
+        "factor": "LSG",
+        "gold": 47,
+        "hits": 16,
+        "missed_edges": 31,
+        "pool_sha256": "23182d8aee17a2511208f970cb1279cb161ebf6b811070cc5f267716ae22d689",
+        "queries": 84,
+        "recall": 0.3404255319148936
+      },
+      "queries": 84,
+      "retrieval_columns": [
+        "factor",
+        "hits_at_cap16",
+        "hits_at_cap32",
+        "hits_at_cap64"
+      ],
+      "retrieval_rows": [
+        [
+          "none",
+          0,
+          0,
+          0
+        ],
+        [
+          "L",
+          4,
+          6,
+          8
+        ],
+        [
+          "S",
+          8,
+          10,
+          11
+        ],
+        [
+          "LS",
+          9,
+          11,
+          14
+        ],
+        [
+          "G",
+          13,
+          19,
+          19
+        ],
+        [
+          "LG",
+          10,
+          17,
+          23
+        ],
+        [
+          "SG",
+          11,
+          16,
+          22
+        ],
+        [
+          "LSG",
+          11,
+          16,
+          24
+        ]
+      ],
+      "review_upper_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "reviewed_query_budgets": [
+        21,
+        42,
+        63,
+        84
+      ],
+      "total_candidates_by_cap": {
+        "16": 1344,
+        "32": 2688,
+        "64": 5376
+      }
+    }
+  },
+  "trained_model_sha256": {
+    "gnn": "1144db3bebde36cc5530d165f72f6bbc1448a5c613ae3877ea1a76db066c312b",
+    "gnn_zero": "90f687d6d0ce866ab3b6ca29c49d371855e215699d84063df3bc8287c0e7cbed",
+    "linear": "902e5d2ed1d93c9fd4c8449b14ccad8257e955fb00c8ad17ca0801d7d7649366",
+    "neural": "e19e22eed8efd6001a2add39f677a74ae04e096d3134ecdb3fc06c02b97bb654",
+    "no_graph": "b8e50865ea0c4830ad8d46c5d97de90bfa21dc0868be34b6003102e299dad2c7"
+  }
+}

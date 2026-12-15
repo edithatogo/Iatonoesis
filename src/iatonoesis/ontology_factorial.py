@@ -20,11 +20,20 @@ SOURCES={
         '2026-02-03':mt.PINS['2026-02-03']}),
     'HP':('obophenotype/human-phenotype-ontology','hp.obo',{
         '2025-11-24':(10323898,'d1f3e411add1a1bbe68c00b628f7a2c8210433de1e478c6b79924a7c1e4dc737'),
-        '2026-06-23':(11222341,'a5092cbdf605f568403cf7380d9173015692433b2cc631bc5c1b053876b1b'),
+        '2026-06-23':(11222341,'a5092cbdf605f568403cf7380d9173014015692433b2cc631bc5c1b053876b1b'),
         '2026-09-01':(10863613,'93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22')})}
 MODEL='cambridgeltl/SapBERT-from-PubMedBERT-fulltext'
 MODEL_REF='090663c'
 WEIGHTS='a4696930afef9aab296196d3d2142216c44cba24f21b4f285ceca7af21025614'
+
+
+def validate_sources():
+    """Reject unusable byte/hash pins before model loading or source acquisition."""
+    for prefix,(_,_,pins) in SOURCES.items():
+        for date,(size,sha) in pins.items():
+            if (type(size) is not int or size <= 0 or type(sha) is not str
+                    or re.fullmatch(r'[0-9a-f]{64}', sha) is None):
+                raise ValueError(f'invalid source pin: {prefix} {date}')
 
 
 def parse(path,version,prefix):
@@ -239,6 +248,7 @@ def load_encoder(root):
 
 
 def acquire(prefix,root):
+    validate_sources()
     repo,name,pins=SOURCES[prefix]; snapshots=[]; receipts={}
     for date,(size,sha) in pins.items():
         p=root/name; url=f'https://github.com/{repo}/releases/download/v{date}/{name}'
@@ -262,6 +272,7 @@ def acquire(prefix,root):
 
 
 def run(root):
+    validate_sources()
     encode,model_receipt=load_encoder(root/'model'); cache={}; output={}; trained=None
     for prefix in SOURCES:
         snapshots,receipts=acquire(prefix,root); splits=('development','calibration','test') if prefix=='MONDO' else ('calibration','test')
