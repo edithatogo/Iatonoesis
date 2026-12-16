@@ -1,0 +1,5 @@
+# Preserve the raw byte identities consumed by the prospective native freeze.
+/research/protocols/b07-native-v1/protocol.json text eol=lf
+/research/protocols/b07-native-v1/fixture.json text eol=lf
+/src/iatonoesis/readmission_native_v1.py text eol=lf
+/pyproject.toml text eol=lf
