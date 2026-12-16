@@ -10,6 +10,17 @@
     "00"
   ],
   "issue": 5,
-  "updated": "2026-11-26",
-  "evidence": []
+  "updated": "2026-12-16",
+  "evidence": [],
+  "candidate_trial_queue": {
+    "path": "contracts/b07-decision-trials.v0.1.0.json",
+    "candidate_matrix_ids": [
+      "M19",
+      "M20",
+      "M21"
+    ],
+    "status": "queued_for_qualification",
+    "execution_enabled": false,
+    "model_runs": 0
+  }
 }

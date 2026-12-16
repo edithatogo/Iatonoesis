@@ -171,6 +171,42 @@
       "source": "https://github.com/PriorLabs/TabPFN",
       "reported_licence": "Version-specific weight and code terms; qualify before downloading",
       "comparison": "Matched structured input; fit/calibrate on development/calibration only; model revision pending"
+    },
+    {
+      "id": "M19",
+      "role": "dedicated_decision_local",
+      "model": "baselabs/mammoth-1",
+      "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "source": "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/README.md",
+      "reported_licence": "MIT AND Apache-2.0; task-specific rights and runtime qualification pending",
+      "comparison": "Prospective B07-J categorical evidence-state comparison using the same synthetic state, choice and noul questions; E10/E11/E12 only after their existing protocol and baseline gates.",
+      "trial_queue": "contracts/b07-decision-trials.v0.1.0.json",
+      "status": "queued_for_qualification",
+      "restriction": "No inference admission, patient records, autonomous decisions or implicit hosted calls. A new native probability adapter and frozen prospective protocol are required; historical B07-J evidence is unchanged."
+    },
+    {
+      "id": "M20",
+      "role": "dedicated_decision_local",
+      "model": "baselabs/elephant-1",
+      "revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "source": "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/README.md",
+      "reported_licence": "MIT AND Apache-2.0; task-specific rights and runtime qualification pending",
+      "comparison": "Prospective B07-J categorical evidence-state comparison using the same synthetic state, choice and noul questions; E10/E11/E12 only after their existing protocol and baseline gates.",
+      "trial_queue": "contracts/b07-decision-trials.v0.1.0.json",
+      "status": "queued_for_qualification",
+      "restriction": "No inference admission, patient records, autonomous decisions or implicit hosted calls. A new native probability adapter and frozen prospective protocol are required; historical B07-J evidence is unchanged."
+    },
+    {
+      "id": "M21",
+      "role": "dedicated_decision_local",
+      "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+      "reported_licence": "OpenMDW-1.1; task-specific rights and runtime qualification pending",
+      "comparison": "Prospective B07-J categorical evidence-state comparison using the same synthetic state, choice and noul questions; E10/E11/E12 only after their existing protocol and baseline gates.",
+      "trial_queue": "contracts/b07-decision-trials.v0.1.0.json",
+      "status": "queued_for_qualification",
+      "restriction": "No inference admission, patient records, autonomous decisions or implicit hosted calls. A new native probability adapter and frozen prospective protocol are required; historical B07-J evidence is unchanged."
     }
   ],
   "framings": [
