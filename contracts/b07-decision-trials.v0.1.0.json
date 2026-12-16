@@ -1,0 +1,167 @@
+{
+  "schema_version": "0.1.0",
+  "as_of": "2026-12-16",
+  "status": "queued_for_qualification",
+  "execution_enabled": false,
+  "model_runs": 0,
+  "catalogue_reference": {
+    "repository": "edithatogo/models_lang",
+    "revision": "6282148d545656a55f91b1c610e31f6bec6339fb",
+    "catalogue": "catalog/candidates.json",
+    "trial_queue": "catalog/decision-trials.json",
+    "url": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/decision-trials.json",
+    "purpose": "Shared source and runtime inventory. Consumer task admission and empirical qualification remain local."
+  },
+  "owners": {
+    "intake": "T04.001 #5",
+    "model_qualification": "T00.006 #1",
+    "framing": "T10.003 #11",
+    "benchmark": "T14.003 #15"
+  },
+  "candidate_matrix": "contracts/model-framing-candidates.v0.1.0.json",
+  "first_trial": {
+    "benchmark": "B07-J",
+    "baseline_contract": "contracts/b07-decision.v0.5.0.json",
+    "baseline_contract_git_blob": "2f1a6894b30cc43cf2d003f545412d1886a8dc4a",
+    "fixture_sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+    "cases": 54,
+    "families": 27,
+    "questions_per_case": 4,
+    "decision_types": [
+      "choice",
+      "noul"
+    ],
+    "input_modality": "text",
+    "allowed_data_classes": [
+      "synthetic"
+    ],
+    "reference": "Existing factorial template assignment; not independent clinical adjudication.",
+    "fixture_source": "src/iatonoesis/readmission_decisions.py",
+    "existing_transport": "src/iatonoesis/readmission_decision_transport.py",
+    "prospective_protocol_status": "not_frozen",
+    "native_adapter_status": "pending",
+    "historical_contract_and_request_digests_changed": false,
+    "existing_openrouter_model_list_changed": false
+  },
+  "later_task_mapping": [
+    {
+      "application": "E10",
+      "challenger_task": "T04.004",
+      "scope": "Referral-priority categories under a frozen rubric and existing protocol/baseline dependencies"
+    },
+    {
+      "application": "E11",
+      "challenger_task": "T04.008",
+      "scope": "Bounded credentialing evidence support with conditional/insufficient options"
+    },
+    {
+      "application": "E12",
+      "challenger_task": "T04.012",
+      "scope": "Bounded justified-variation evidence labels with unresolved options"
+    }
+  ],
+  "scope_boundary": "Candidate intake only. Keep B07-P continuous/tabular readmission prediction and general text generation separate. No canonical task acceptance, clinical recommendation or qualification.",
+  "wire_contract": {
+    "protocol": "systemone-decisions",
+    "http_path": "/v1/systemone",
+    "request_shape": "state plus named questions; model identifier depends on the selected runtime",
+    "noul": "Preserve the native P(true) scalar. Do not replace the task with a binary choice without a separately versioned comparison.",
+    "choice": "Preserve the full label-to-probability mapping, selected label, candidate order and explicit unknown/abstention options.",
+    "score": "An expected zero-based ordinal index with an index-string probability mapping; it is not a continuous risk prediction or typed numeric extraction.",
+    "confidence": "Retain native provider confidence separately from selected-option probability. Derive probabilistic metrics from the probability vector or noul scalar; calibration is unmeasured.",
+    "endpoint_compatibility": "A selected System One adapter must be qualified. SGLang /v1/decisions uses a different schema; these HF IDs have no verified OpenRouter mapping.",
+    "sources": [
+      "https://github.com/OmniJev/OneJev/blob/81ce62f1597c91e46767d4d02d6ac2e18534fe94/qev/schema.py",
+      "https://github.com/huggingface/transformers/blob/v5.23.0/src/transformers/decision/template_utils.py"
+    ]
+  },
+  "compatibility_prerequisites": [
+    "The historical B07-J parser requires choice confidence to equal the selected-option probability. Native confidence semantics must be handled in a separately versioned, tested adapter or prospective scoring contract before these candidates can be evaluated.",
+    "Nemotron native choice confidence is chance-normalised: max(0, (p_max - 1/K) / (1 - 1/K)) for K > 1. Preserve that original value and score the probability vector; do not relabel it as calibrated correctness.",
+    "Preserve native noul for all_assessed. B07-J does not use score; an ordinal-score experiment requires its own frozen rubric.",
+    "Pin and verify the prospective request/probability-adapter hashes while retaining the historical fixture and old replay digests. The current OpenRouter planner is not an executable transport for these HF IDs."
+  ],
+  "required_before_inference": [
+    "Verify the exact local weights and source/dependency hashes, applicable licences and runtime implementation before inference.",
+    "Use the publisher OneJev commit and checkpoint serve.patch for Mammoth/Elephant block-bidirectional attention; generic Qwen chat serving is not equivalent.",
+    "Review Nemotron custom model code and pin the native decision runtime. Record state_sees_own_question; test alternative attention layouts as separate conditions.",
+    "Qualify target-device memory, isolation, input limits, timeouts and failure handling without silently truncating task evidence.",
+    "Freeze a prospective task/probability adapter, fixture, baselines and request hashes; retain unavailable and malformed cases in denominators.",
+    "Keep hosted processing separately opt-in. Mutable Baseten aliases do not establish execution of the pinned local checkpoint.",
+    "Measure task-specific accuracy, calibration, abstention, severe errors, latency and memory before any promotion."
+  ],
+  "candidates": [
+    {
+      "hf_model_id": "baselabs/mammoth-1",
+      "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "precision": "bf16",
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/README.md",
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/LICENSE",
+        "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/NOTICE"
+      ],
+      "supported_decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "trial_modality": "text",
+      "status": "queued_for_qualification",
+      "model_qualified": false,
+      "execution_enabled": false,
+      "runtime_admission": "pending_native_adapter_and_device_qualification",
+      "runtime_source": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json",
+      "matrix_id": "M19"
+    },
+    {
+      "hf_model_id": "baselabs/elephant-1",
+      "revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "precision": "bf16",
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/README.md",
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/LICENSE",
+        "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/NOTICE"
+      ],
+      "supported_decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "trial_modality": "text",
+      "status": "queued_for_qualification",
+      "model_qualified": false,
+      "execution_enabled": false,
+      "runtime_admission": "pending_native_adapter_and_device_qualification",
+      "runtime_source": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json",
+      "matrix_id": "M20"
+    },
+    {
+      "hf_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "precision": "bf16",
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+      "licence_expression": "OpenMDW-1.1",
+      "licence_sources": [
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/LICENSE",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/NOTICE"
+      ],
+      "supported_decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "trial_modality": "text",
+      "status": "queued_for_qualification",
+      "model_qualified": false,
+      "execution_enabled": false,
+      "runtime_admission": "pending_native_adapter_and_device_qualification",
+      "runtime_source": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json",
+      "matrix_id": "M21"
+    }
+  ]
+}

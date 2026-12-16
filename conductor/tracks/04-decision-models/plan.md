@@ -164,3 +164,24 @@ existing Python/Torch and domain oracles remain justified local adapters.
 - [ ] Freeze and execute a separately versioned empirical comparison if needed.
 - [ ] Qualify any optional Lemmalog, Kolibrie or Scallop challenger against the
   named semantic contract; no package or model is activated by this plan.
+
+## 16 December 2026 — prospective specialist decision candidates
+
+[Trial queue v0.1.0](../../../contracts/b07-decision-trials.v0.1.0.json) adds
+Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B BF16 as M19–M21 in the
+[model/framing matrix](../../../contracts/model-framing-candidates.v0.1.0.json).
+It pins publisher revisions, links the shared `models_lang` qualification queue
+and maps the first proposed comparison to B07-J's 54 synthetic renderings and
+existing native `choice`/`noul` questions. E10, E11 and E12 retain their original
+protocol, baseline, qualification and reviewer dependencies. B07-P tabular risk
+prediction remains a separate experiment.
+
+These entries are source-verified candidates; no model was run or admitted. The
+current B07-J parser equates confidence with selected-option probability, while
+Nemotron's native confidence is chance-normalised. A separately versioned and
+tested native adapter or prospective scoring contract must preserve provider
+confidence and score the actual probability vector. The new HF identifiers are
+not added to the historical OpenRouter planner. Before inference, freeze the
+prospective adapter/request hashes and complete the existing rights, source,
+runtime and device gates. Contracts v0.1.0–v0.5.0, fixture bytes, saved-response
+digests, canonical task states and prior evidence remain unchanged.
