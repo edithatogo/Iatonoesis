@@ -54,7 +54,7 @@ def mock_run(bundle, unavailable=()):
 def test_native_confidence_is_distinct_from_selected_probability():
     bundle = native.build_bundle(MODEL)
     run = mock_run(bundle)
-    with pytest.raises(ValueError, match="confidence"):
+    with pytest.raises(ValueError, match="^inconsistent choice probabilities$"):
         readmission_decisions.parse_response(
             bundle["requests"][0]["request"]["questions"], run["records"][0]["response"])
     result = native.score_run(native.bundle_bytes(bundle), run)

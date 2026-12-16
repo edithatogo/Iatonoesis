@@ -22,5 +22,14 @@
     "status": "queued_for_qualification",
     "execution_enabled": false,
     "model_runs": 0
+  },
+  "native_trial_adapter": {
+    "protocol": "research/protocols/b07-native-v1/protocol.json",
+    "adapter": "src/iatonoesis/readmission_native_v1.py",
+    "evidence_pipeline": "research/evidence/pipelines/T04.001-native-decision/0.1.0/pipeline.json",
+    "status": "offline_implementation_pending_ci",
+    "consumer_model_runs": 0,
+    "execution_enabled": false,
+    "qualification_status": "unqualified"
   }
 }

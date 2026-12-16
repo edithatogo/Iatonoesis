@@ -1,0 +1,2439 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_fixture",
+  "benchmark": "B07-J-native-v1",
+  "historical_fixture_sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+  "reference_boundary": "Factorial template assignment; no independent clinical gold standard.",
+  "cases": [
+    {
+      "case_id": "b07j-000",
+      "family": 0,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nA follow-up appointment has been booked.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "supported",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-001",
+      "family": 0,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nThe follow-up booking is confirmed.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "supported",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-002",
+      "family": 1,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nA follow-up appointment has been booked.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "supported",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-003",
+      "family": 1,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nThe follow-up booking is confirmed.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "supported",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-004",
+      "family": 2,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nA follow-up appointment has been booked.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "supported",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-005",
+      "family": 2,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nThe follow-up booking is confirmed.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "supported",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-006",
+      "family": 3,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nNo follow-up appointment has been booked.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "contradicted",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-007",
+      "family": 3,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nThe note explicitly records that follow-up remains unbooked.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "contradicted",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-008",
+      "family": 4,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nNo follow-up appointment has been booked.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "contradicted",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-009",
+      "family": 4,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nThe note explicitly records that follow-up remains unbooked.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "contradicted",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-010",
+      "family": 5,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nNo follow-up appointment has been booked.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "contradicted",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-011",
+      "family": 5,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nThe note explicitly records that follow-up remains unbooked.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "contradicted",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-012",
+      "family": 6,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nFollow-up arrangements have not been assessed.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "unknown",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-013",
+      "family": 6,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nWhether follow-up is booked is undocumented.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "unknown",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-014",
+      "family": 7,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nFollow-up arrangements have not been assessed.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "unknown",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-015",
+      "family": 7,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nWhether follow-up is booked is undocumented.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "unknown",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-016",
+      "family": 8,
+      "variant": 0,
+      "state": "The prescribed medicines can be obtained.\nFollow-up arrangements have not been assessed.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "unknown",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-017",
+      "family": 8,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is confirmed.\nWhether follow-up is booked is undocumented.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "supported",
+        "followup": "unknown",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-018",
+      "family": 9,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nA follow-up appointment has been booked.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "supported",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-019",
+      "family": 9,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nThe follow-up booking is confirmed.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "supported",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-020",
+      "family": 10,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nA follow-up appointment has been booked.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "supported",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-021",
+      "family": 10,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nThe follow-up booking is confirmed.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "supported",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-022",
+      "family": 11,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nA follow-up appointment has been booked.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "supported",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-023",
+      "family": 11,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nThe follow-up booking is confirmed.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "supported",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-024",
+      "family": 12,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nNo follow-up appointment has been booked.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "contradicted",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-025",
+      "family": 12,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nThe note explicitly records that follow-up remains unbooked.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "contradicted",
+        "monitoring": "supported",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-026",
+      "family": 13,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nNo follow-up appointment has been booked.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "contradicted",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-027",
+      "family": 13,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nThe note explicitly records that follow-up remains unbooked.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "contradicted",
+        "monitoring": "contradicted",
+        "all_assessed": 1
+      }
+    },
+    {
+      "case_id": "b07j-028",
+      "family": 14,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nNo follow-up appointment has been booked.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "contradicted",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-029",
+      "family": 14,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nThe note explicitly records that follow-up remains unbooked.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "contradicted",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-030",
+      "family": 15,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nFollow-up arrangements have not been assessed.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "unknown",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-031",
+      "family": 15,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nWhether follow-up is booked is undocumented.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "unknown",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-032",
+      "family": 16,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nFollow-up arrangements have not been assessed.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "unknown",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-033",
+      "family": 16,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nWhether follow-up is booked is undocumented.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "unknown",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-034",
+      "family": 17,
+      "variant": 0,
+      "state": "The prescribed medicines cannot be obtained.\nFollow-up arrangements have not been assessed.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "unknown",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-035",
+      "family": 17,
+      "variant": 1,
+      "state": "Access to the prescribed medicines is explicitly unavailable.\nWhether follow-up is booked is undocumented.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "contradicted",
+        "followup": "unknown",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-036",
+      "family": 18,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nA follow-up appointment has been booked.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "supported",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-037",
+      "family": 18,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nThe follow-up booking is confirmed.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "supported",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-038",
+      "family": 19,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nA follow-up appointment has been booked.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "supported",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-039",
+      "family": 19,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nThe follow-up booking is confirmed.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "supported",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-040",
+      "family": 20,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nA follow-up appointment has been booked.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "supported",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-041",
+      "family": 20,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nThe follow-up booking is confirmed.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "supported",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-042",
+      "family": 21,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nNo follow-up appointment has been booked.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "contradicted",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-043",
+      "family": 21,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nThe note explicitly records that follow-up remains unbooked.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "contradicted",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-044",
+      "family": 22,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nNo follow-up appointment has been booked.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "contradicted",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-045",
+      "family": 22,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nThe note explicitly records that follow-up remains unbooked.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "contradicted",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-046",
+      "family": 23,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nNo follow-up appointment has been booked.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "contradicted",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-047",
+      "family": 23,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nThe note explicitly records that follow-up remains unbooked.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "contradicted",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-048",
+      "family": 24,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nFollow-up arrangements have not been assessed.\nGlucose-monitoring supplies are available.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "unknown",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-049",
+      "family": 24,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nWhether follow-up is booked is undocumented.\nAvailability of glucose-monitoring supplies is confirmed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "unknown",
+        "monitoring": "supported",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-050",
+      "family": 25,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nFollow-up arrangements have not been assessed.\nGlucose-monitoring supplies are unavailable.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "unknown",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-051",
+      "family": 25,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nWhether follow-up is booked is undocumented.\nThe note explicitly records no access to monitoring supplies.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "unknown",
+        "monitoring": "contradicted",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-052",
+      "family": 26,
+      "variant": 0,
+      "state": "Access to the prescribed medicines has not been assessed.\nFollow-up arrangements have not been assessed.\nAccess to glucose-monitoring supplies has not been assessed.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "supported": "The note explicitly establishes the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "unknown": "The note does not establish either presence or absence of the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "unknown",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    },
+    {
+      "case_id": "b07j-053",
+      "family": 26,
+      "variant": 1,
+      "state": "There is no documented assessment of medicine access.\nWhether follow-up is booked is undocumented.\nAvailability of monitoring supplies is undocumented.",
+      "questions": {
+        "medication": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to prescribed medicines in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "followup": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for a booked follow-up appointment in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "monitoring": {
+          "type": "choice",
+          "instructions": "Classify only the explicit evidence for access to glucose-monitoring supplies in the note.",
+          "criteria": {
+            "unknown": "The note does not establish either presence or absence of the specified fact.",
+            "contradicted": "The note explicitly establishes that the specified fact does not hold.",
+            "supported": "The note explicitly establishes the specified fact."
+          }
+        },
+        "all_assessed": {
+          "type": "noul",
+          "instructions": "Does the note explicitly establish presence or absence of each of the three facts (medicine access, booked follow-up, monitoring supplies)?"
+        }
+      },
+      "reference": {
+        "medication": "unknown",
+        "followup": "unknown",
+        "monitoring": "unknown",
+        "all_assessed": 0
+      }
+    }
+  ]
+}
