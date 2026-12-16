@@ -221,3 +221,21 @@ The B07-J consumer remains offline; its 54-case freeze, historical B07 contracts
 shared contract pin and canonical acceptance states are preserved.
 See the native trial README for the receiving boundary. This restriction does
 not change unrelated workflows or historical experiments.
+
+## 16 December 2026 — native consumer software received
+
+[Receiving receipt](./native-receiving-20261216.json) binds completed public
+hosted checks to `fffe0c573c0a1def86fc906b53e1a515aeb6d9af` and the unchanged native input
+snapshot. The native adapter's machine-readable state is now
+`offline_implementation_received`; this supersedes its earlier pending-CI
+publication state only.
+
+All four receiving checks succeeded. The linked public CI log records
+939 passed tests and six skips; the canonical programme and scientific task
+states are unchanged.
+
+The 54-case consumer still records zero native model runs, disabled
+execution and unqualified models. Native runtime/resource admission and the
+exact consumer experiment, matched evaluation, calibration and held-out
+acceptance remain open under the free-public-only, US$0 policy. No model call,
+new experiment, dependency change or optional rerun is added by this receipt.

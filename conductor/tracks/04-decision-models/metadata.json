@@ -27,9 +27,11 @@
     "protocol": "research/protocols/b07-native-v1/protocol.json",
     "adapter": "src/iatonoesis/readmission_native_v1.py",
     "evidence_pipeline": "research/evidence/pipelines/T04.001-native-decision/0.1.0/pipeline.json",
-    "status": "offline_implementation_pending_ci",
+    "status": "offline_implementation_received",
     "consumer_model_runs": 0,
     "execution_enabled": false,
-    "qualification_status": "unqualified"
+    "qualification_status": "unqualified",
+    "receiving_commit": "fffe0c573c0a1def86fc906b53e1a515aeb6d9af",
+    "receiving_receipt": "conductor/tracks/04-decision-models/native-receiving-20261216.json"
   }
 }
