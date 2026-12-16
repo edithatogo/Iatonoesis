@@ -20,8 +20,8 @@
       "id": "adapter",
       "path": "src/iatonoesis/readmission_native_v1.py",
       "label": "Offline consumer adapter",
-      "bytes": 11363,
-      "sha256": "b5e30e49102502cf39cb75762ecfb2c4b6d0a1856f0c7d329146dcc6a908e749"
+      "bytes": 11367,
+      "sha256": "1acb35dd6ef355f81a6b7a6907b0a26e971dac27f8efbfbeb968c1063ae05c3b"
     },
     {
       "id": "dependency",

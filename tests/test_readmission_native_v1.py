@@ -241,3 +241,12 @@ def test_native_usage_counters_are_preserved_without_generation_inference():
     result = native.score_run(native.bundle_bytes(bundle), run)
     assert result["cases"][0]["usage"]["output_tokens"] == 4
     assert result["inference_executed_by_consumer"] is False
+
+
+def test_successful_record_may_omit_optional_error_field():
+    bundle = native.build_bundle(MODEL)
+    run = mock_run(bundle)
+    del run["records"][0]["error"]
+    result = native.score_run(native.bundle_bytes(bundle), run)
+    assert result["available"] == 54
+    assert result["cases"][0]["error"] is None
