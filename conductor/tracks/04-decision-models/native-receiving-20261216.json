@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "native_consumer_software_receiving",
+  "repository": "edithatogo/Iatonoesis",
+  "track": "04-decision-models",
+  "scope": "Offline request planning, native-response validation and saved-response scoring software only.",
+  "status": "offline_implementation_received",
+  "receiving_commit": "fffe0c573c0a1def86fc906b53e1a515aeb6d9af",
+  "receiving_pull_request": "https://github.com/edithatogo/Iatonoesis/pull/152",
+  "receiving_checks_observed_at_utc": "2026-12-16T20:56:24Z",
+  "default_branch_head_inspected": "fffe0c573c0a1def86fc906b53e1a515aeb6d9af",
+  "frozen_input_snapshot": {
+    "path": "research/protocols/b07-native-v1/frozen-inputs.json",
+    "git_blob_sha": "20a7dfd251578a10f0c8632bb3da52b1c13a3e13",
+    "url": "https://github.com/edithatogo/Iatonoesis/blob/fffe0c573c0a1def86fc906b53e1a515aeb6d9af/research/protocols/b07-native-v1/frozen-inputs.json",
+    "shared_package_revision": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+    "preserved_files": [
+      {
+        "path": "research/protocols/b07-native-v1/protocol.json",
+        "frozen_sha256": "ad263f7e22dff80591bdb3d700defe771f9f548e9d5a09856f5df31e82d219e5",
+        "git_blob_sha": "f2d22101c7469f11da18bfa78d57667abe715369"
+      },
+      {
+        "path": "research/protocols/b07-native-v1/fixture.json",
+        "frozen_sha256": "912887c8f9e18d38eea20627e93fc1dfbf9c48e88a6d703e2cfc89a0c4b41afc",
+        "git_blob_sha": "37174200813e557b511345ce7217a669430e0fc5"
+      },
+      {
+        "path": "src/iatonoesis/readmission_native_v1.py",
+        "frozen_sha256": "e2b875dd0badb59e45c06bc6a7f2133d8b167eff12fc39c354e22dba08d4179e",
+        "git_blob_sha": "9ffd0d2aa32d6df994e3b6308c976fbd356d2126"
+      },
+      {
+        "path": "pyproject.toml",
+        "frozen_sha256": "0529cbf8718c6c659653446a343ab556d37afa8a0e0536c7fabbceb3af780fe7",
+        "git_blob_sha": "5f6aafcb063fc1a504cc4358d55ceb476c4f035f"
+      }
+    ]
+  },
+  "receiving_checks": {
+    "successful": 4,
+    "failed": 0,
+    "running": 0,
+    "queued": 0,
+    "checks": [
+      {
+        "name": "ci / test",
+        "check_id": 153475091858,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/Iatonoesis/actions/runs/49813098687/job/153475091858"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "check_id": 153475091187,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/Iatonoesis/actions/runs/49813098378/job/153475091187"
+      },
+      {
+        "name": "analysis",
+        "check_id": 153475090404,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/Iatonoesis/actions/runs/49813098319/job/153475090404"
+      },
+      {
+        "name": "community-standards",
+        "check_id": 153475089720,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/Iatonoesis/actions/runs/49813098323/job/153475089720"
+      }
+    ]
+  },
+  "software_test_jobs": [
+    {
+      "name": "ci / test",
+      "job_id": 153475091858,
+      "url": "https://github.com/edithatogo/Iatonoesis/actions/runs/49813098687/job/153475091858",
+      "conclusion": "success",
+      "passed": 939,
+      "skipped": 6
+    }
+  ],
+  "execution_boundary": {
+    "planned_consumer_cases": 54,
+    "consumer_model_runs": 0,
+    "native_inference_executed": false,
+    "execution_enabled": false,
+    "qualification_status": "unqualified",
+    "public_runners_only": true,
+    "maximum_spend_usd": 0,
+    "policy": "https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md"
+  },
+  "limits": [
+    "These are completed hosted software checks, not native inference or model performance measurements.",
+    "Authored probability vectors and replay fixtures do not establish independent references, calibration or task qualification.",
+    "This reconciliation changes no experiment identifier, frozen source/protocol/fixture/request bytes or shared dependency pin.",
+    "No new test run or native inference is claimed by creating this receipt; source-specific checks remain required for future changes.",
+    "Canonical T04/E10-E12 programme tasks, clinical acceptance and historical B07 contracts remain unchanged."
+  ],
+  "outstanding": [
+    "Qualify the exact native runtime, checkpoint assets, attention layout, rights and resources on an eligible free public runner.",
+    "Execute and retain the exact frozen 54-case consumer bundle under its own prospective protocol, including unavailable, error and unknown outcomes.",
+    "Complete matched task evaluation, calibration/abstention and independent held-out evidence before any promotion or operational claim."
+  ]
+}
