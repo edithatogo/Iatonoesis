@@ -1,6 +1,6 @@
-# B07-J-native-v1 pipeline 0.1.0
+# T04.001-native-decision pipeline 0.1.0
 
-Generated from `pipeline.json`; planned logical stage order, not an execution trace. Pipeline SHA-256 `22a7e0d957832c1647602d0f77fdbbda144c6eb29710e396ade1fc4229a8f2cf`.
+Generated from `pipeline.json`; planned logical stage order, not an execution trace. Pipeline SHA-256 `d7d95fd40f28cb92b45854cea3cbb2dc0085ff434e4e1264a3677c16532b73a1`.
 
 ## Process
 
