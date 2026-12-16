@@ -185,3 +185,19 @@ not added to the historical OpenRouter planner. Before inference, freeze the
 prospective adapter/request hashes and complete the existing rights, source,
 runtime and device gates. Contracts v0.1.0–v0.5.0, fixture bytes, saved-response
 digests, canonical task states and prior evidence remain unchanged.
+
+
+## 16 December 2026 - prospective native replay adapter
+
+[Native v1 protocol](../../../research/protocols/b07-native-v1/README.md) and
+[single evidence pipeline](../../../research/evidence/pipelines/T04.001-native-decision/0.1.0/README.md)
+add an offline request export and saved-response scoring path for the three
+registered candidates. The immutable shared package validates native responses;
+provider confidence remains separate from selected probability. All 54 synthetic
+renderings remain in denominators and all_assessed remains native noul.
+
+The new version freezes exact inputs before consumer inference. Historical B07
+contracts, parser and results remain intact. Tests use authored vectors and do
+not measure the models. Exact-head CI is required before receiving this source;
+no consumer inference, runtime admission, clinical fit or canonical acceptance
+is recorded by this increment.

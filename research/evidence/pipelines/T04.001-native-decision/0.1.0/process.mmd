@@ -1,0 +1,10 @@
+flowchart LR
+    event_start([Start])
+    event_end([End])
+    step_plan["Export ordered requests"]
+    step_replay["Record saved responses"]
+    step_score["Score complete ledger"]
+    event_start --> step_plan
+    step_plan --> step_replay
+    step_replay --> step_score
+    step_score --> event_end

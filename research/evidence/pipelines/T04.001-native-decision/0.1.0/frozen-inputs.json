@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "pipeline_sha256": "d7d95fd40f28cb92b45854cea3cbb2dc0085ff434e4e1264a3677c16532b73a1",
+  "inputs": [
+    {
+      "id": "protocol",
+      "path": "research/protocols/b07-native-v1/protocol.json",
+      "label": "Frozen native protocol",
+      "bytes": 4802,
+      "sha256": "ad263f7e22dff80591bdb3d700defe771f9f548e9d5a09856f5df31e82d219e5"
+    },
+    {
+      "id": "fixture",
+      "path": "research/protocols/b07-native-v1/fixture.json",
+      "label": "Synthetic paired cases",
+      "bytes": 117347,
+      "sha256": "912887c8f9e18d38eea20627e93fc1dfbf9c48e88a6d703e2cfc89a0c4b41afc"
+    },
+    {
+      "id": "adapter",
+      "path": "src/iatonoesis/readmission_native_v1.py",
+      "label": "Offline consumer adapter",
+      "bytes": 11367,
+      "sha256": "1acb35dd6ef355f81a6b7a6907b0a26e971dac27f8efbfbeb968c1063ae05c3b"
+    },
+    {
+      "id": "dependency",
+      "path": "pyproject.toml",
+      "label": "Pinned shared dependency",
+      "bytes": 713,
+      "sha256": "0529cbf8718c6c659653446a343ab556d37afa8a0e0536c7fabbceb3af780fe7"
+    }
+  ]
+}

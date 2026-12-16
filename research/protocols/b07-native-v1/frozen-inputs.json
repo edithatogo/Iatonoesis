@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "prospective_before_consumer_inference",
+  "shared_package_revision": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+  "shared_contract_sha256": "b5af763a4eeb596a2e8b484fde65c39c3f658619d6257d301ee51171bc31146c",
+  "files": {
+    "research/protocols/b07-native-v1/protocol.json": "ad263f7e22dff80591bdb3d700defe771f9f548e9d5a09856f5df31e82d219e5",
+    "research/protocols/b07-native-v1/fixture.json": "912887c8f9e18d38eea20627e93fc1dfbf9c48e88a6d703e2cfc89a0c4b41afc",
+    "src/iatonoesis/readmission_native_v1.py": "1acb35dd6ef355f81a6b7a6907b0a26e971dac27f8efbfbeb968c1063ae05c3b",
+    "pyproject.toml": "0529cbf8718c6c659653446a343ab556d37afa8a0e0536c7fabbceb3af780fe7"
+  }
+}

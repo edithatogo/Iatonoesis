@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "prepared_date": "2026-12-16",
+  "scope": "synthetic_only",
+  "execution_state": "prospective_no_consumer_inference",
+  "qualification_status": "unqualified",
+  "candidates": [
+    {
+      "candidate_id": "baselabs/mammoth-1",
+      "checkpoint_revision": "858aab610d4d124315ebf72d2f36c5e7341f758f"
+    },
+    {
+      "candidate_id": "baselabs/elephant-1",
+      "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44"
+    },
+    {
+      "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+    }
+  ],
+  "shared_package": {
+    "name": "models-lang-decisions",
+    "repository": "https://github.com/edithatogo/models_lang",
+    "git_revision": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+    "contract_sha256": "b5af763a4eeb596a2e8b484fde65c39c3f658619d6257d301ee51171bc31146c"
+  },
+  "request_serialization": {
+    "encoding": "UTF-8",
+    "ensure_ascii": false,
+    "sort_keys": false,
+    "separators": [
+      ",",
+      ":"
+    ],
+    "allow_nan": false,
+    "ordering": "State, question and criteria insertion order is part of each request digest."
+  },
+  "response_semantics": {
+    "choice": "Exclusive selected option plus complete probability vector; score probabilities directly.",
+    "noul": "Native scalar P(true), retained as noul.",
+    "score": "Expected zero-based ordinal index with complete index-keyed probabilities; never round to a class.",
+    "provider_confidence": "Preserve separately; never equate with selected probability or clinical calibration.",
+    "usage": "Preserve reported nonnegative counters. Provider output_tokens can count decision answers; absence is unknown and no counter proves generated prose."
+  },
+  "record_binding": {
+    "request_digest": "SHA256 of ordered request_bytes",
+    "bundle_digest": "SHA256 of exact bundle file bytes in run.provenance.bundle_sha256",
+    "denominator": "Complete ordered ledger required; explicit error rows remain unavailable; reject missing, duplicate or reordered rows.",
+    "invalid_response": "Retain raw evidence through shared runner as an error record; do not partially score malformed answers.",
+    "model_identity": "Require exact requested model echo. A validated echo is a provider assertion, not independent checkpoint attestation.",
+    "replay": "Saved response ingestion never becomes inference or qualification."
+  },
+  "metrics": {
+    "binary_brier": "(P(true)-reference)^2",
+    "choice_brier": "Sum of squared probability errors over all options.",
+    "accuracy": "Conditional on valid complete responses; noul threshold >= 0.5; no aggregation across unlike tasks.",
+    "availability": "Report planned, available, unavailable and coverage for each question.",
+    "joint_rendering_sensitivity": "Paired changes jointly vary wording and option order; this is not an isolated causal option-order effect.",
+    "usage": "Per-response original counters, aggregate input count only when every available response reports it."
+  },
+  "before_live_execution": [
+    "Source and use/licence review for the exact checkpoint.",
+    "Runtime, dependencies, custom code, attention-layout and device/resource qualification.",
+    "Explicit authorization for the execution environment and any external service.",
+    "Fresh runtime/source receipt and immutable consumed bundle; no production admission."
+  ],
+  "boundaries": {
+    "clinical_fit": false,
+    "production_promotion": false,
+    "default_model_change": false,
+    "network_code_in_consumer": false,
+    "mock_test_results_are_inference": false
+  },
+  "protocol_id": "B07-J-native-v1",
+  "track_task": "T04.001",
+  "fixture_path": "research/protocols/b07-native-v1/fixture.json",
+  "fixture_sha256": "912887c8f9e18d38eea20627e93fc1dfbf9c48e88a6d703e2cfc89a0c4b41afc",
+  "historical_fixture_semantic_sha256": "5a134794a1ac2e071ccd6f7e658c1d32c5811af5f6aecbe9584f531169d25b95",
+  "planned_cases": 54,
+  "planned_families": 27,
+  "renderings_per_family": 2,
+  "planned_questions_per_case": 4,
+  "planned_paired_questions": 108,
+  "question_mapping": {
+    "medication": "choice",
+    "followup": "choice",
+    "monitoring": "choice",
+    "all_assessed": "noul"
+  },
+  "reference_boundary": "The original 27 factorial template assignments and paired wordings; not independent clinical gold data.",
+  "historical_boundary": "B07 decision contracts v0.1.0-v0.5.0, historical confidence parser, fixture generator and results are unchanged. B07-P risk prediction is excluded.",
+  "excluded_native_primitive": "score has no B07-J endpoint in this version.",
+  "additional_metric": "Unsupported assurance: supported choice when reference is contradicted/unknown, or P(all_assessed)>=0.5 when reference is false."
+}
