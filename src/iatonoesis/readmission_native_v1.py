@@ -58,7 +58,10 @@ def _verify_freeze(root: Path) -> None:
             raise ValueError("frozen_input_changed")
     if _digest(Path(__file__).read_bytes()) != files[ADAPTER]:
         raise ValueError("installed_adapter_mismatch")
-    if _digest(Path(shared.__file__).read_bytes()) != frozen["shared_contract_sha256"]:
+    # Git may check out the exact pinned dependency with LF or CRLF bytes.
+    if _digest(Path(shared.__file__).read_bytes()) not in (
+        frozen["shared_contract_sha256"], frozen["shared_contract_crlf_sha256"]
+    ):
         raise ValueError("installed_shared_contract_mismatch")
 
 

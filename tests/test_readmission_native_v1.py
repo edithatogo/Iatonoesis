@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+from pathlib import Path
 
 import pytest
 from models_lang_decisions.contract import normalize_response, request_bytes
@@ -11,6 +12,50 @@ from iatonoesis import experiment_evidence, readmission_decisions
 from iatonoesis import readmission_native_v1 as native
 
 MODEL = "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+
+
+def _shared_contract_checkout_variants():
+    # Test fixture construction only: production hashes installed raw bytes.
+    installed = Path(native.shared.__file__).read_bytes()
+    lf = installed.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    assert hashlib.sha256(lf).hexdigest() == (
+        "b5af763a4eeb596a2e8b484fde65c39c3f658619d6257d301ee51171bc31146c")
+    assert hashlib.sha256(crlf).hexdigest() == (
+        "780d6c67b935dcd6df6fba4555b2b3607819d22d0a69aedc71f84a540f5f4d3e")
+    return {"lf": lf, "crlf": crlf}
+
+
+@pytest.mark.parametrize("line_endings", ["lf", "crlf"])
+def test_installed_shared_contract_accepts_exact_checkout_variants(
+    line_endings, tmp_path, monkeypatch
+):
+    variants = _shared_contract_checkout_variants()
+    installed = tmp_path / "contract.py"
+    installed.write_bytes(variants["lf"])
+    monkeypatch.setattr(native.shared, "__file__", str(installed))
+    expected = native.bundle_bytes(native.build_bundle(MODEL))
+    installed.write_bytes(variants[line_endings])
+    assert native.bundle_bytes(native.build_bundle(MODEL)) == expected
+
+
+@pytest.mark.parametrize("mutation", ["mixed_newlines", "changed_content"])
+def test_installed_shared_contract_rejects_unlisted_bytes(
+    mutation, tmp_path, monkeypatch
+):
+    variants = _shared_contract_checkout_variants()
+    changed = (
+        variants["crlf"].replace(b"\r\n", b"\n", 1)
+        if mutation == "mixed_newlines"
+        else variants["lf"] + b"\n# Unexpected source change.\n"
+    )
+    assert hashlib.sha256(changed).hexdigest() not in {
+        hashlib.sha256(value).hexdigest() for value in variants.values()}
+    installed = tmp_path / "contract.py"
+    installed.write_bytes(changed)
+    monkeypatch.setattr(native.shared, "__file__", str(installed))
+    with pytest.raises(ValueError, match="^installed_shared_contract_mismatch$"):
+        native.build_bundle(MODEL)
 
 
 def mock_run(bundle, unavailable=()):
