@@ -22,20 +22,3 @@ version-file = "src/iatonoesis/_version.py"
 
 [tool.hatch.metadata]
 allow-direct-references = true
-
-[dependency-groups]
-dev = [
-    "ruff>=0.17.8,<0.18",
-    "ty>=1.5.0,<2",
-]
-
-[tool.ruff]
-line-length = 100
-target-version = "py314"
-
-[tool.ty.environment]
-python-version = "3.14"
-python-platform = "linux"
-
-[tool.ty.src]
-include = ["src"]
